@@ -21,7 +21,7 @@ figure; they never show a threshold and never say buy, sell, hold, switch or exi
 |---|---|
 | `mf_flag_thresholds` | Every Amber / Red / Watch trigger and setting, one row per (flag ID, asset class, level, param). Filled at start-up from `defaults.py` with `ON CONFLICT DO NOTHING` (`store.migrate` seeds): a row the team changed is never overwritten. Asset class is the most specific that has a row: the sub-category key (e.g. `small-cap`), then `equity` / `hybrid` / `debt` / `liquid` / `fof` / `passive`, then `active` / `passive`, then `all`. |
 | `mf_red_flags` | One row per scheme family from the latest run: `flags` (ID, title, level, critical, the fund's value, data date, sentence; Critical first, then Red, Amber, Watch in the rulebook's order), `not_enough` (rules the fund is too young for), counts. |
-| `mf_flag_history` | Values FinLit did not keep before (direct TER, benchmark, managers, category, large / mid / small mix per portfolio month), one row each time a value is first seen or changes. Insert-only. |
+| `mf_flag_history` | Values FinLit did not keep before (direct TER, benchmark, managers, category, and `mix_amfi`, the large / mid / small mix per portfolio month by AMFI's list; `mix`, recorded 12-27 Dec 2026 by live market cap, is no longer read), one row each time a value is first seen or changes. Insert-only. |
 | `mf_meta` `mfflags:run`, `mfflags:backtest` | Counts of the latest run per category and per rule; the 5-year back-test. |
 
 ## API
@@ -29,6 +29,7 @@ figure; they never show a threshold and never say buy, sell, hold, switch or exi
 * `GET /api/mf/{code}/red-flags` (open, cached by data version): the fund's flags, `notEnough` ("Not enough history", with why), `notWorkedOut` (the rules
   FinLit cannot work out and the missing field), `readFrom` (the direct-plan growth code the figures came from), `computedAt`. No threshold is sent.
   An ISIN redirects to the code. A fund the job has not reached answers with `unavailable` and the reason.
+* Every flag carries `dataDate`, the date of the figure it rests on (2 Jan 2027; 508 flags had none before): the month-end or disclosure for portfolio, AUM and NAV rules; the TER date for cost rules; for C6 the exit-load disclosure; for I8 the last session of the 20-session average; for M3 the disclosure that names the manager; for M5 the month-end of the 3-year ranks; for H11 the run's day (the category as read); for G1 the launch date, or the first stored month-end when no launch date is held.
 * `GET /api/admin/mf-red-flags` (administrators): latest counts, the back-test, the threshold table, the rule list with states, the gap list and what
   the history has recorded.
 
@@ -47,8 +48,32 @@ figure; they never show a threshold and never say buy, sell, hold, switch or exi
 
 * Return and risk rules are read at the latest complete month-end and re-read each night (the same ruler as the screener).
 * The equity portfolio rules (E1-E15) skip index funds and ETFs: SEBI exempts index-replicating schemes from those caps.
-* E1 size buckets use FinLit's full-market-cap rank (top 100 large, 101-250 mid, 251 on small; clause 2.7 of the Master Circular), not AMFI's
-  half-yearly list, and run only when 90% of the equity weight is matched to a ranked company.
+* E1 and E2 read AMFI's half-yearly list of large, mid and small companies, as the rulebook says (`caplist.py`; one step of the nightly `refresh-facts`,
+  which asks AMFI only while the last half-year's list is not held; kept in `mf_meta` `amfi:caplist`). Until 27 Dec 2026 they used today's market-cap
+  rank: 19 of the 26 funds shown below their mandate then were not. A list is used for the portfolios after its date; in the first month (January, July)
+  the list before it counts too and the milder answer stands, because SEBI gives schemes a month to follow a new list. E1 is Red only when the fund is
+  below the minimum even if every company missing from the list (listed since, or abroad) had the size it lacks, and runs only when 90% of the equity is
+  on the list. With no list for the month E1 answers "not loaded yet".
+* REITs count towards the least equity of E1 and H1, and towards the size split: SEBI's circular of 28 Nov 2025 makes them equity-related from 1 Jan
+  2026, and AMFI's list has them. InvITs stay out. H1's upper edge reads shares alone (REIT units bought before 2026 may sit outside equity), and so does
+  H2 (tax treatment looks at shares).
+* C6 leaves out a free allowance ("not more than 12% of the original cost: Nil") and an old entry or sales load still in AMFI's text (`exitload.py`).
+  The Mutual Fund Score and the screener read the text with their own reader (`mfscore/exitload.py`), which this task does not change.
+* R4 is not read for liquid, overnight and money market funds while the risk-free rate is a fixed 6%: their return over the T-bill is a few hundredths of
+  a point, so the 6% would decide the answer (14 of 16 overnight funds were Red on it). PXY and P1 cover them.
+* Red is for serious problems only (owner, 27 Dec 2026): a broken limit or long underperformance. The rulebook's triggers are kept as written and decide
+  the level first; two settings in the table then soften what is shown. `red_shows_as_amber` (A1, A3, A4, A5, A7, R1, I4, I5, C1, C6, M3, M5): Amber at
+  most. `one_level_softer` (C5; E4 for sector / thematic funds): Red shows as Amber, Amber is not shown. Set a row to 0 to go back. Estimate on 866 live
+  funds: Red about 14% (55% before, 51% with the faults alone fixed), Amber about 62%, so the Amber triggers still need their own round.
+  Measured on the first run with it (2 Jan 2027, 2,114 funds): Red 16.2%, Amber 60.0%.
+* The Amber round (owner, 2 Jan 2027, choice 3 of the table on workspace task #655): a third setting, `shows_as_watch`, shows what is left of a Red or
+  Amber as Watch: the line stays in the fund's answer, with its sentence and date, at the lowest level. It is set for the cost, size, outflow, volatility
+  and manager rules (A1, A3, A4, A5, A7, R1, I4, I5, C1, C5, C6, M3, M5, M6) and for I8 while only NSE's traded value is read. R4, R5 and P7 get
+  `red_shows_as_amber`. Red then stays for broken limits (E1, E4, E8, H1, H2 and the others marked Critical) and the 3-year bottom tenth (P1) and
+  long excess-return gaps. Order in `engine.shown`: `one_level_softer`, `red_shows_as_amber`, `shows_as_watch`; a row set to 0 goes back one step.
+  Estimate on the 2,097 live funds of 2 Jan 2027: Red 16.1% -> 9.3%, Amber 60.0% -> 20.8% (the other choices: as Watch without I8 16.1% / 24.3%;
+  with I8 11.7% / 18.5%; choice 3 with R4 R5 P7 and E4's Amber also as Watch 9.3% / 13.1%).
+* M5 needs 3 other active schemes with a 3-year rank (`min_others`, FinLit's own setting, in the table): one other scheme is always 0% or 100%.
 * Sortino counts months below 0 as downside. The risk-free rate is the configured 6% (row `RF`); the T-bill series is not stored.
 * Equity and hybrid excess return against the benchmark TRI is not worked out (no TRI series); debt is measured against the category median, as the
   rulebook says.

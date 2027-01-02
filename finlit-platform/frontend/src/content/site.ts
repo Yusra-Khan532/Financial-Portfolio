@@ -10,25 +10,40 @@ export const COMPANY = {
     "FinLit Ventures is a technology company and is not registered with SEBI or AMFI. Research shown here is for information only and is not investment advice.",
 };
 
+/** The company that runs the website, as its certificate of incorporation of 30 December 2026 gives it. One place to edit: the terms, the privacy
+ *  notice, the disclosures, the Contact page and both footers read it, and backend/finlit/seo_pages.py COMPANY says the same to crawlers
+ *  (backend/tests/test_company_details.py keeps the two equal). Never put the PAN, the TAN or a director's details here. */
+export const REGISTERED = {
+  name: "Bodhvest Ventures Private Limited",
+  cin: "U66190MP2026PTC089185",
+  office: "P No 1040, New Adarsh Colony, Jabalpur 482002, Madhya Pradesh, India",
+  /** The person who answers complaints, named by the owner on 31 Dec 2026 (backend/finlit/seo_pages.py GRIEVANCE says the same). Empty: no line is shown. */
+  grievance: "Divyanshi Shrivastava",
+};
+export const GRIEVANCE_LINE = REGISTERED.grievance
+  ? `Complaints: ${REGISTERED.grievance}, Grievance Officer, ${COMPANY.email}. We acknowledge a complaint within 48 hours and resolve it within one month.` : "";
+
 export const SERVICES = [
   { n: "01", name: "0 → 1 investing", icon: "sprout", proposition: "Never invested? Start here.",
-    desc: "We explain stocks, ETFs and mutual funds in plain language, work out how much risk you can live with, and help you pick an amount to start with. You leave with a simple plan you can follow on your own." },
-  { n: "02", name: "Wealth planning", icon: "growth", proposition: "A plan for the money you already earn and save.",
-    desc: "We look at your income, savings and goals, then talk through how to split money between equity, debt, gold and cash you can reach in an emergency. We show the trade-offs. We do not promise returns." },
+    desc: "We explain stocks, ETFs and mutual funds in plain language: how each one works, what risk means and what it costs to start. You leave knowing the basics and the questions to ask before you invest." },
+  { n: "02", name: "Wealth planning", icon: "growth", proposition: "How planning works for the money you earn and save.",
+    desc: "We explain how equity, debt, gold and cash behave, what an emergency fund is for, and the trade-offs of different mixes, with worked examples. The mix you choose is your decision. We do not promise returns." },
   { n: "03", name: "Family financial planning", icon: "users", proposition: "One page for the whole family's money.",
-    desc: "Children's education, a home, parents' health cover, retirement. We put your goals, your investments and your insurance side by side and point out what is missing." },
+    desc: "Children's education, a home, parents' health cover, retirement. We show you how to put goals, investments and insurance side by side on one page, and explain the terms and costs you will come across." },
   { n: "04", name: "Global investing", icon: "map", proposition: "Thinking about investing outside India?",
-    desc: "We explain the ways an Indian resident can get foreign exposure, such as international funds and ETFs, what they cost and which tax questions to check with a tax professional. We also help you decide how much, if anything, belongs in your portfolio." },
-  { n: "05", name: "Portfolio review & stock selection", icon: "gauge", proposition: "Already investing? Get a second pair of eyes.",
-    desc: "Send us your holdings. We check how concentrated they are, where funds overlap, and what the numbers say about each company. Then we explain what we see and how we would research a new stock. We do not give buy or sell calls. You decide." },
+    desc: "We explain the ways an Indian resident can get foreign exposure, such as international funds and ETFs, what they cost and which tax questions to check with a tax professional. We do not suggest how much to invest." },
+  { n: "05", name: "Portfolio review & stock research", icon: "gauge", proposition: "Already investing? See what your holdings are made of.",
+    desc: "Send us your holdings. We show how concentrated they are, where funds overlap and what the filings say about each company, and explain how to research a stock yourself. We do not say what to buy, sell or keep. You decide." },
 ] as const;
 export type ServiceName = (typeof SERVICES)[number]["name"];
+// SERVICES: research and education only (the owner, 31 Dec 2026): say what is explained, never an amount, a mix or a stock for the reader. The site server accepts
+// exactly these names (site-api/backend/server.py SERVICE_NAMES; its tests read this list), so change both together.
 
 // Session prices are not decided yet: every price shows "—" until they are set here (a price is "₹…" text; per-month figures are worked out from it).
 export const PRICE_TBA = "—";
 /** `months` lets the Services page show the price per month. */
 export const PRICING = [
-  { plan: "First Session", price: PRICE_TBA, months: 0, note: "One conversation, so we can understand your goals" },
+  { plan: "First Session", price: PRICE_TBA, months: 0, note: "One conversation, so we can understand what you want to learn" },
   { plan: "1 Month", price: PRICE_TBA, months: 1, note: "" },
   { plan: "3 Months", price: PRICE_TBA, months: 3, note: "" },
   { plan: "6 Months", price: PRICE_TBA, months: 6, note: "" },
@@ -37,12 +52,22 @@ export const PRICING = [
 
 export const FOUNDER = {
   name: "Nishant Jain",
-  role: "Independent Equity Investor & Researcher",
+  role: "Founder, Independent Equity Investor & Researcher",
   credentials: ["B.Tech, IIT Kanpur", "Minor in Finance, IIT Kanpur", "CFA Level I Cleared", "NISM Certified Research Analyst"],
   bio: "Nishant studied engineering at IIT Kanpur, with a minor in finance. He looks for good businesses at sensible prices, keeps each position small enough that one mistake does not hurt, and thinks in years rather than weeks. These are his credentials, not a SEBI registration: FinLit is not registered with SEBI or AMFI.",
   linkedin: "https://www.linkedin.com/in/nishant-jain-1464071ab/",
   photo: `${import.meta.env.BASE_URL}team/nishant.webp`,
 };
+
+/** Task #784: the co-founders, named publicly with their agreement (the owner, 27 Dec 2026). The search data names the same people with the same titles:
+ *  backend/finlit/seo.py COFOUNDERS (backend/tests/test_team_784.py keeps the two equal). Add nobody without their yes; never invent a credential. */
+export const COFOUNDERS = [
+  { name: "Pranshu Mishra", role: "Co-founder and Chief Technology Officer (CTO)", background: "JEC, AI Engineer" },
+  { name: "Chinmay Jain", role: "Co-founder and Chief Operating Officer (COO)", background: "NIT Allahabad" },
+  { name: "Rochak Jain", role: "Co-founder and Chief Business Officer (CBO)", background: "IIT Roorkee, IIM Bangalore" },
+  { name: "Vedant Borse", role: "Co-founder and Chief Marketing Officer (CMO)", background: "SCMS Pune" },
+  { name: "Yusra Khan", role: "Co-founder, Product & Analytics", background: "IIT Kanpur" },
+];
 
 export const PILLARS = [
   { title: "Research", icon: "notes", text: "We read the numbers behind a company: how it earns, how much debt it carries, and whether the price asks too much." },
@@ -116,21 +141,21 @@ export const ASSISTANT: Record<string, AssistantNode> = {
   "financial-planning": { answer: "We offer two planning services: Wealth planning (your own money and goals) and Family financial planning (the whole household). Pick one to read more.", backLabel: "Back to Main Menu",
     options: [{ label: "Wealth planning", action: menu("wealth-planning") }, { label: "Family financial planning", action: menu("family-planning") }] },
   services: { answer: "We offer five services, from first-time investing to a review of what you already hold. Pick one to read more.", backLabel: "Back to Main Menu",
-    options: [{ label: "0 → 1 investing", action: menu("zero-to-one") }, { label: "Wealth planning", action: menu("wealth-planning") }, { label: "Family financial planning", action: menu("family-planning") }, { label: "Global investing", action: menu("global-service") }, { label: "Portfolio review & stock selection", action: menu("portfolio-service") }] },
-  "zero-to-one": { answer: "0 → 1 investing is for people who have not started yet. We go through your goals, how much risk you can handle and how much to put in, and end with a simple plan.", backLabel: "Back to Services",
+    options: [{ label: "0 → 1 investing", action: menu("zero-to-one") }, { label: "Wealth planning", action: menu("wealth-planning") }, { label: "Family financial planning", action: menu("family-planning") }, { label: "Global investing", action: menu("global-service") }, { label: "Portfolio review & stock research", action: menu("portfolio-service") }] },
+  "zero-to-one": { answer: "0 → 1 investing is for people who have not started yet. We explain how stocks, ETFs and mutual funds work, what risk means and what it costs to start.", backLabel: "Back to Services",
     options: [{ label: "View Services", action: nav("/services") }, { label: "Enquire About This Service", action: enq("0 → 1 investing") }] },
-  "wealth-planning": { answer: "Wealth planning matches your investments to your goals and to how much risk you can live with, and shows how the pieces fit together.", backLabel: "Back to Services",
+  "wealth-planning": { answer: "Wealth planning explains how equity, debt, gold and cash behave and the trade-offs of different mixes. The mix you choose is your decision.", backLabel: "Back to Services",
     options: [{ label: "View Services", action: nav("/services") }, { label: "Enquire", action: enq("Wealth planning") }] },
-  "family-planning": { answer: "Family financial planning puts the household's goals, investments and insurance on one page: education, a home, retirement, big expenses.", backLabel: "Back to Services",
+  "family-planning": { answer: "Family financial planning shows how to put a household's goals, investments and insurance on one page: education, a home, retirement, big expenses.", backLabel: "Back to Services",
     options: [{ label: "View Services", action: nav("/services") }, { label: "Enquire", action: enq("Family financial planning") }] },
-  "global-investing": { answer: "Global investing explains how Indian residents can get foreign exposure, what it costs, and how much of a portfolio it might make up.", backLabel: "Back to Main Menu",
+  "global-investing": { answer: "Global investing explains how Indian residents can get foreign exposure, what it costs and which tax questions to check.", backLabel: "Back to Main Menu",
     options: [{ label: "View Global investing Service", action: nav("/services") }, { label: "Enquire", action: enq("Global investing") }] },
-  "global-service": { answer: "Global investing explains how Indian residents can get foreign exposure, what it costs, and how much of a portfolio it might make up.", backLabel: "Back to Services",
+  "global-service": { answer: "Global investing explains how Indian residents can get foreign exposure, what it costs and which tax questions to check.", backLabel: "Back to Services",
     options: [{ label: "View Global investing Service", action: nav("/services") }, { label: "Enquire", action: enq("Global investing") }] },
-  "portfolio-service": { answer: "Portfolio review & stock selection looks at what you already hold, flags parts that need attention and shows how to research a new stock. We do not give buy or sell calls.", backLabel: "Back to Services",
-    options: [{ label: "View Portfolio", action: nav("/portfolio") }, { label: "Enquire About Portfolio Review", action: enq("Portfolio review & stock selection") }] },
+  "portfolio-service": { answer: "Portfolio review & stock research shows how concentrated your holdings are, where they overlap and what the filings say, and explains how to research a stock yourself. We do not give buy or sell calls.", backLabel: "Back to Services",
+    options: [{ label: "View Portfolio", action: nav("/portfolio") }, { label: "Enquire About Portfolio Review", action: enq("Portfolio review & stock research") }] },
   "portfolio-review": { answer: "We can review what you already hold: how much sits in each stock and sector, where holdings overlap, and why you own each one.", backLabel: "Back to Main Menu",
-    options: [{ label: "View Portfolio", action: nav("/portfolio") }, { label: "Explore Portfolio Review Service", action: menu("portfolio-service") }, { label: "Enquire", action: enq("Portfolio review & stock selection") }] },
+    options: [{ label: "View Portfolio", action: nav("/portfolio") }, { label: "Explore Portfolio Review Service", action: menu("portfolio-service") }, { label: "Enquire", action: enq("Portfolio review & stock research") }] },
   performance: { answer: "The Portfolio page shows our own realised trades from a broker statement: profit and loss, win rate and holding periods. Past results do not promise future returns.", backLabel: "Back to Main Menu",
     options: [{ label: "View Performance", action: nav("/portfolio") }] },
   about: { answer: "FinLit Ventures does investment research, portfolio reviews and financial planning conversations, mostly around Indian stocks, mutual funds and ETFs.", backLabel: "Back to Main Menu",

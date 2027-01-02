@@ -30,6 +30,7 @@ import "../styles/markets-today.css";
 import { capFirst } from "../lib/dots";
 import { SeasonLink } from "../p1/season/SeasonLink";   // task #621, pack 03: the one link to Seasonality and cycles (p1_season)
 import { Info } from "../components/Info";
+import { ReadDrhp } from "../components/ipo/ReadDrhp";
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const dm = (iso: string | null | undefined) => (iso ? `${+iso.slice(8, 10)} ${MON[+iso.slice(5, 7) - 1]}` : "");
@@ -117,7 +118,7 @@ function MoodCard() {
       <div className="mkt-mh"><b>{sold} of {total} {total === 1 ? "industry" : "industries"} below trend</b><span className="mkt-badge">Sector Pulse</span></div>
       <div className="mkt-bar" aria-hidden="true">{seg.map(([l, n, c]) => n ? <i key={l} style={{ width: `${(n / total) * 100}%`, background: c }} /> : null)}</div>
       <div className="mkt-lg">{seg.map(([l, n, c]) => <span key={l}><i style={{ background: c }} />{l} {n}</span>)}</div>
-      <p className="mkt-note">Bouncing now: {bouncing.length ? bouncing.join(", ") : "none"} · NSE, {d.date_label ?? dm(d.date)} close</p>
+      <p className="mkt-note">Bouncing now: {bouncing.length ? bouncing.join(", ") : "none"} · NSE, {d.date_label ?? dm(d.date)} close · Updated every morning, with the last close</p>
     </Link>
   );
 }
@@ -154,13 +155,13 @@ export function IpoCards() {   // exported for its test (task #631)
   if (!list.length) return <p className="mkt-why">No IPO is open or about to open right now. <Link to="/ipo">Every IPO since 2020</Link></p>;
   return (
     <div className="mkt-hs" role="list" aria-label="IPO">
-      {list.map((i) => <Link role="listitem" key={i.id} to={ipoHref(i)} className="mkt-card mkt-ipo">
+      {list.map((i) => <div role="listitem" key={i.id} className="mkt-card mkt-ipo"><Link to={ipoHref(i)} className="mkt-ipo-a">
         <span className="mkt-st"><i style={{ background: ST[i.status]?.[1] }} />{ST[i.status]?.[0]}</span>
         <b>{i.name.replace(/\s+(Limited|Ltd\.?)$/i, "")}</b>
         <small>{i.kind === "sme" ? "SME" : "Mainboard"} · {capFirst(dm(i.openDate))} – {dm(i.closeDate)}</small>
         <span className="mkt-kv"><span><small>Price band</small><b className="num">{i.priceLow != null && i.priceHigh != null ? `₹${nf(i.priceLow, 0)}–${nf(i.priceHigh, 0)}` : "Not announced"}</b></span>
           <span><small>Issue size</small><b className="num">{i.issueSizeCr != null ? `₹${nf(i.issueSizeCr, 0)} Cr` : "Not announced"}</b></span></span>
-      </Link>)}
+      </Link><ReadDrhp id={i.recordId} name={i.name} /></div>)}
     </div>
   );
 }

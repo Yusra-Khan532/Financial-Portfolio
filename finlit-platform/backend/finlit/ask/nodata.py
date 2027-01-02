@@ -9,8 +9,11 @@ tests/test_ask_nodata_estimates.py.
 """
 from __future__ import annotations
 
+import logging
 import re
 from typing import Any, Dict, List, Optional
+
+log = logging.getLogger("finlit.ask")
 
 ESTIMATES = re.compile(
     r"\b(?:how many|number of|no\.? of) (?:sell[- ]side )?(?:analysts?|brokers?|brokerages?)\b"
@@ -34,8 +37,21 @@ def asks_estimates(question: str) -> bool:
     return len(q) <= 300 and ESTIMATES.search(q) is not None and MACRO.search(q) is None
 
 
-def reply_for(symbol: Optional[str] = None, name: Optional[str] = None) -> Dict[str, Any]:
-    """The fixed reply. With a company (the question's or the page's), its company page is linked by name. Pure: tested."""
+async def has_claims(pool: Any, symbol: Optional[str]) -> bool:
+    """Whether the promise tracker holds a claim of this company; False when it can't be read: the reply then says where one is held, not that it is."""
+    if pool is None or not symbol:
+        return False
+    try:
+        async with pool.acquire() as conn:
+            return bool(await conn.fetchval("SELECT EXISTS (SELECT 1 FROM promise_claims WHERE symbol = $1)", symbol))
+    except Exception as e:                                 # noqa: BLE001 (the reply stands without it)
+        log.info("ask: the company's promises are not read (%s)", type(e).__name__)          # not its code: the page's comes from the browser as sent
+        return False
+
+
+def reply_for(symbol: Optional[str] = None, name: Optional[str] = None, claims: bool = False) -> Dict[str, Any]:
+    """The fixed reply. With a company (the question's or the page's), its company page is linked by name. `claims`: the promise tracker holds
+    guidance of this company (has_claims); without it the reply says only what the tracker does where it holds some. Pure: tested."""
     who = f"{name} ({symbol})" if symbol and name else (symbol or "")
     lines: List[str] = [
         "FinLit does not keep analysts' estimates" + (f" for {who}" if who else "") + ": no count of the analysts or brokers who cover a "
@@ -43,11 +59,13 @@ def reply_for(symbol: Optional[str] = None, name: Optional[str] = None) -> Dict[
         "brokers' views on the shares. FinLit describes a company from its own filings and its prices, and never passes on a broker's call. "
         "[FinLit: what FinLit keeps]",
         "What FinLit has instead" + (f" for {who}" if who else "") + ":",
-        "- The company's own guidance from its earnings calls, each point quoted with its page and date, beside what the company reported "
-        "next (the promise tracker, on the company page). [FinLit: call transcripts and quarterly results]",
+        ("- The company's own guidance from its earnings calls, each point quoted with its page and date, beside what the company reported "
+         "next (the promise tracker, on the company page). [FinLit: call transcripts and quarterly results]") if claims else
+        ("- Where FinLit has read guidance in a company's earnings calls, the promise tracker on its company page sets each point beside what "
+         "the company reported next. [FinLit: call transcripts and quarterly results]"),
         "- Its reported quarterly and yearly results, each with its filing and date, and its FinLit company report (ratios, peers, shareholding). "
         "[FinLit company report]",
-        "- What management said on the call about the quarters ahead, read from the transcript itself when you ask about it. "
+        "- What management said on the call about the quarters ahead, read from the transcript itself when you ask about it, where FinLit holds one. "
         "[FinLit: company documents]",
     ]
     pages = [{"to": f"/stocks/{symbol}", "label": f"{symbol} company report"}] if symbol else []

@@ -14,11 +14,11 @@ const perMonth = (price: string, months: number) => {
 };
 
 export function Services() {
-  useDocTitle("Services & pricing", "Talk to the FinLit team about starting to invest, planning, global investing or reviewing your portfolio. Session prices will be announced soon.");
+  useDocTitle("Services & pricing", "Learn with the FinLit team how investing, planning, global investing and a portfolio review work. Session prices will be announced soon.");
   const enquire = useEnquiry();
   return (
     <>
-      <section className="pagehead mh660"><div className="aurora" style={{ opacity: 0.6 }} /><div className="wrap"><PageArt kind="services" /><div className="eyebrow">Services</div><h1 className="ui-title ui-title--marketing">Talk to someone about your money.</h1><p>From your first investment to a portfolio review. Not sure which fits? Book a first session.</p></div></section>
+      <section className="pagehead mh660"><div className="aurora" style={{ opacity: 0.6 }} /><div className="wrap"><PageArt kind="services" /><div className="eyebrow">Services</div><h1 className="ui-title ui-title--marketing">Talk to someone about investing.</h1><p>From your first investment to a portfolio review. Not sure which fits? Book a first session.</p></div></section>
       <section className="sec hp-services" style={{ paddingTop: 16 }}><div className="wrap">
         <div className="cards3">{SERVICES.map((s, i) => <Reveal key={s.name} delay={i * 60}><div className="feat" style={{ "--ac": `var(--c${(i % 4) + 1})`, height: "100%" } as React.CSSProperties}><span className="num">{s.n}</span><div className="fi"><Icon name={s.icon} /></div><h3>{s.name}</h3><p className="prop">{s.proposition}</p><p>{s.desc}</p><button className="btn" onClick={() => enquire(s.name)}>Enquire <Icon name="arrow" /></button></div></Reveal>)}</div>
       </div></section>
@@ -41,7 +41,7 @@ export function Services() {
       <section className="sec hp-limits"><div className="wrap">
         <Reveal className="sec-h"><div className="eyebrow">Please read</div><h2 className="ui-h2--marketing">What we do not do</h2></Reveal>
         <ul className="hp-list">
-          <li>We do not tell you which stock to buy or sell, and we do not promise returns.</li>
+          <li>We do not tell you what to buy, sell or hold, or how much to invest, and we do not promise returns.</li>
           <li>We do not manage your money or place trades for you.</li>
           <li>We are not registered with SEBI or AMFI. A conversation with us is education, not investment advice.</li>
           <li>Investments in securities markets are subject to market risks. You can lose money.</li>

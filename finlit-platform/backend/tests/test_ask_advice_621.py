@@ -9,7 +9,8 @@ What must hold (the pack's words, 07-ai-card/api.md and qa.md):
      does not advise."
   4. "the refusal does not use one of the member's questions", the model never sees the question, and "log the refused question and the rule"
      (no e-mail, no member id).
-  5. Behind the switch p1_ai_card (Console > Features); this release turns it on.
+  5. Behind the switch p1_ai_card (Console > Features); this release turns it on. (OWN-AI, 24 Dec 2026, the coordinator: no longer. The
+     no-advice rule is a safety rule and runs whatever the switch says; tests/test_ask_advice_always_own.py.)
 """
 from pathlib import Path
 
@@ -149,8 +150,9 @@ async def test_switched_off_or_not_advice_the_question_is_answered_as_today(app)
     assert [d for e, d in ev if e == "done"][0].get("engine") != "refusal"
     await _switch(app, False)
     r, ev = await ask(m, "Should I buy TCS?")
-    assert r.status_code == 200 and len(client.calls) == 2                     # the switch off: exactly as before this release
-    assert [d for e, d in ev if e == "done"][0].get("engine") != "refusal"
+    # OWN-AI (24 Dec 2026, the coordinator): the switch off no longer lets an advice question through; the safety rule runs whatever it says
+    assert r.status_code == 200 and len(client.calls) == 1                     # the model never saw it
+    assert [d for e, d in ev if e == "done"][0].get("engine") == "refusal"
     await _switch(app, True)
     await m.aclose()
 

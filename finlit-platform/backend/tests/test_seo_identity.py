@@ -15,7 +15,7 @@ def test_the_organization_says_what_finlit_is_the_same_way_everywhere():
     org, site = seo.organization(BASE, date(2026, 11, 27))
     assert org["name"] == "FinLit" and org["alternateName"] == site["alternateName"] == ["FinLit Ventures", "finlitventures"] and site["name"] == "FinLit"
     assert org["slogan"] == "Indian stock and mutual fund research platform" and org["description"].startswith("FinLit (finlitventures.com) is an Indian stock and mutual fund research platform.")
-    assert org["areaServed"] == {"@type": "Country", "name": "India"} and org["founder"]["name"] == "Nishant Jain"
+    assert org["areaServed"] == {"@type": "Country", "name": "India"} and org["founder"][0]["name"] == "Nishant Jain"
     assert org["contactPoint"]["email"] == "contact@finlitventures.com" and "gmail" not in json.dumps(org)
     # other profiles only once their links are confirmed: Instagram was confirmed by the team in task #549 (6 Dec 2026, the footer's Follow buttons),
     # X, YouTube and Crunchbase by the founder's P5 reports (13 Dec 2026, task #690); Wellfound by the P5-E report (18 Dec 2026, task #765)
@@ -85,3 +85,9 @@ def test_llms_txt_names_the_same_profiles_as_the_organization_and_no_other():
     page = seo.inject(INDEX, seo.render_static(BASE, ""))
     org = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)][0]
     assert org["sameAs"] == list(seo.PROFILES)                                        # what the home page actually serves
+
+
+def test_the_home_title_opens_with_the_company_name():
+    """A search for the brand showed the home page under a slogan, with no company name in the title (the owner, 25 Dec 2026)."""
+    t = seo.PUBLIC[""].title
+    assert t.startswith("FinLit Ventures: ") and "Indian Stock" in t and len(t) <= 60

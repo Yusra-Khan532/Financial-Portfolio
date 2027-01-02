@@ -5,7 +5,7 @@ import { Suspense, lazy, useEffect, useState } from "react";   // task #624 (MF-
 import { initDepth } from "../lib/depth";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { Link, Outlet, useLocation } from "react-router";
-import { COMPANY } from "../content/site";
+import { COMPANY, REGISTERED } from "../content/site";
 import { SocialFollow } from "./SocialFollow";
 import { Tape } from "./Tape";
 import { SearchPalette } from "./SearchPalette";
@@ -28,7 +28,7 @@ import { versionLine } from "../lib/version";
 import { FeedbackTab, PageFeedbackHost } from "./PageFeedback";
 import "../styles/ai-top.css";
 import "../styles/footer725.css";   // task #725 (changes 40 and 54): the full footer's six columns and premium look   // the footer's help button and the dashboard's questions (task #553: its header rules are gone)
-import { HubChips, PhoneFootLinks, ToolsButton } from "./mobile/MobileApp";
+import { HubChips, LandingFootLinks, PhoneFootLinks, ToolsButton } from "./mobile/MobileApp";
 import { desktopSiteOn, setDesktopSite } from "../lib/mobileNav";
 import { useDisabledWhy } from "./DisabledWhy";
 import { NavToast, OPEN_SEARCH, TipLayer, openSearch, type SearchTab } from "./nav/parts";
@@ -64,7 +64,9 @@ function FootLogo({ small = false }: { small?: boolean }) {
   return <img className={"flh-flogo" + (small ? " is-small" : "")} src={LOCKUP_DARK} alt="FinLit Ventures" width={lockupWidth(small ? 40 : 48)} height={small ? 40 : 48} loading="lazy" decoding="async" />;
 }
 
-/** The home page's footer: the logo, one line, the disclosure and the main links. Every other page keeps the full footer. Task #553: "Pricing" reads "Plans". */
+/** The home page's footer: the logo, one line, the disclosure and the main links. Every other page keeps the full footer. Task #553: "Pricing" reads "Plans".
+ *  Task #926 (the redesign): Plans, For business and Compare FinLit open the landing page's own views, and the disclaimer is one small dropdown (one per
+ *  view), which every "Disclaimer" tag on a product picture opens (landing/r926/behaviour.js). */
 function SlimFooter() {
   return (
     <footer className="band foot-slim">
@@ -74,12 +76,18 @@ function SlimFooter() {
           <SocialFollow />
         </div>
         <div className="fslim-nav">
-          <nav aria-label="Footer"><Link to="/about">About</Link><Link to="/plans">Plans</Link><Link to="/blog">Blog</Link><Link to="/faq">FAQs</Link><Link to="/browser-extension">Browser extension</Link><Link to="/contact">Contact</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink /><Link to="/legal/disclosures">Disclosures</Link><Link to="/status">Status</Link></nav>
+          <nav aria-label="Footer"><Link to="/about">About</Link><LandingFootLinks /><Link to="/blog">Blog</Link><Link to="/faq">FAQs</Link><Link to="/browser-extension">Browser extension</Link><Link to="/contact">Contact</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink /><Link to="/legal/cookies">Cookie policy</Link><Link to="/legal/refunds">Refunds</Link><Link to="/legal/disclaimer">Disclaimer</Link><Link to="/legal/disclosures">Disclosures</Link><Link to="/status">Status</Link></nav>
         </div>
-        <PhoneFootLinks />
+        <PhoneFootLinks landing />
         <SocialFollow phone />
         {desktopSiteOn() && <p className="ma-back"><button type="button" className="btn" onClick={() => setDesktopSite(false)}>Back to the mobile site</button></p>}
-        <div className="ffine"><span data-nosnippet="">{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span><span>© {new Date().getFullYear()} {COMPANY.name}</span></div>
+        <div className="ffine"><details className="fx-dd" data-nosnippet=""><summary><span className="fx-dd-k">Disclaimer</span><span className="fx-dd-s">Information only · Not investment advice · An educational research platform</span><svg className="fx-dd-c" aria-hidden="true" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 8l5 5 5-5"/></svg></summary>
+          <div className="fx-dd-b">
+            <p>FinLit is an educational research platform. Everything on this site is for information and education only and is not investment advice, a recommendation, or an offer to buy or sell any security.</p>
+            <p>FinLit Ventures is a technology company and is not registered with SEBI or AMFI. FinLit scores are research indicators, not promises of returns or buy or sell calls.</p>
+            <p>Screens on this page are samples for illustration. Company figures and scores are dated examples from FinLit’s research database; portfolio, alert and chart figures are example data.</p>
+            <p>Market data may be delayed. Past performance does not indicate future results. Investments in securities markets are subject to market risks; read all related documents carefully, and do your own research or consult a qualified adviser before investing.</p>
+          </div></details><span data-nosnippet="">© {new Date().getFullYear()} {REGISTERED.name} · CIN {REGISTERED.cin}</span></div>
       </div>
     </footer>
   );
@@ -105,14 +113,14 @@ function Footer() {
           {FOOT.map((col) => <div key={col.title}><b>{col.title}</b>{col.items.filter(offeredTo(gold)).map((it) => <Link key={it.to} to={it.to}>{it.label}</Link>)}</div>)}
           <div><b>Company</b><Link to="/about">About</Link><Link to="/why-we-exist">Why we exist</Link><Link to="/browser-extension">Browser extension</Link><Link to="/services">Services</Link><Link to="/plans">Plans</Link><Link to="/blog">Blog</Link><Link to="/forum">Discussion forums</Link><Link to="/companies">All companies</Link><Link to="/contact">Contact</Link>{!user && <Link to="/login">Sign in</Link>}</div>
           <div><b>Help and legal</b><Link to="/calculators">Calculators</Link><Link to="/glossary">Glossary</Link><Link to="/methodology">Methodology</Link><Link to="/editorial-policy">Editorial policy</Link><Link to="/corrections">Corrections</Link><Link to="/data-sources">Data sources</Link><Link to="/faq">FAQs</Link>
-            <Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink /><Link to="/legal/disclosures">Research disclosures</Link><Link to="/status">Status</Link></div>
+            <Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink /><Link to="/legal/cookies">Cookie policy</Link><Link to="/legal/refunds">Refunds</Link><Link to="/legal/disclaimer">Disclaimer</Link><Link to="/legal/disclosures">Research disclosures</Link><Link to="/status">Status</Link></div>
         </div>
         <PhoneFootLinks />
         <SocialFollow phone />
         {desktopSiteOn() && <p className="ma-back"><button type="button" className="btn" onClick={() => setDesktopSite(false)}>Back to the mobile site</button></p>}
         <div className="ffine">
           <span data-nosnippet="">{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span>
-          <span>© {new Date().getFullYear()} {COMPANY.name}<br /><span className="ver" title="Quote this when you contact support">{versionLine()}</span><br /><Link to="/legal/terms">Terms</Link> · <Link to="/legal/privacy">Privacy</Link>{analyticsActive() && <> · <CookieSettingsLink /></>} · <Link to="/legal/disclosures">Disclosures</Link><LogoCredit /></span>
+          <span><span data-nosnippet="">© {new Date().getFullYear()} {REGISTERED.name}<br />CIN {REGISTERED.cin}</span><br /><span className="ver" title="Quote this when you contact support">{versionLine()}</span><br /><Link to="/legal/terms">Terms</Link> · <Link to="/legal/privacy">Privacy</Link>{analyticsActive() && <> · <CookieSettingsLink /></>} · <Link to="/legal/disclosures">Disclosures</Link><LogoCredit /></span>
         </div>
       </div>
     </footer>

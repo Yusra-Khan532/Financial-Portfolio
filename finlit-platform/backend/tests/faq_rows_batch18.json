@@ -1,0 +1,158 @@
+{
+ "rows": [
+  {
+   "id": "BGE-01",
+   "home": "B98",
+   "q": "What charges are deducted when selling shares?",
+   "alt": [
+    "What charges do I pay when selling shares?",
+    "What is deducted from the money when selling shares?",
+    "Which charges are deducted from a share sale?"
+   ],
+   "facts": [
+    "securities transaction tax (STT)",
+    "SEBI's turnover fee",
+    "depository (DP) charge",
+    "contract note",
+    "held nowhere on FinLit"
+   ],
+   "first": "The charges deducted when selling shares are brokerage, set by each broker; securities transaction tax (STT); the exchange's transaction charge; SEBI's turnover fee; GST on the brokerage and those charges; and a depository (DP) charge for taking the shares out of the demat account."
+  },
+  {
+   "id": "BGE-02",
+   "home": "B100",
+   "q": "How can I tell if a company is financially sound?",
+   "alt": [
+    "How do I check a company's financial health?",
+    "How do I know if a company is financially healthy?",
+    "How can I tell if a company's finances are sound?"
+   ],
+   "facts": [
+    "cash from operations keeps up with profit",
+    "FinLit gives no verdict on any company",
+    "interest coverage",
+    "over several years"
+   ],
+   "first": "A company's financial health is judged from a few checks read together: whether sales and profits grow, whether cash from operations keeps up with profit, how much it owes against what it earns, and the return it makes on shareholders' money."
+  },
+  {
+   "id": "BGE-03",
+   "home": "B100",
+   "q": "Does a high dividend yield make a share a sound purchase?",
+   "alt": [
+    "Is a high dividend yield stock a sound purchase?",
+    "Is a high dividend yield always a plus?",
+    "Why can a high dividend yield be a warning sign?"
+   ],
+   "facts": [
+    "rises when the price falls",
+    "an 8% yield",
+    "the yield is 4%",
+    "payout ratio",
+    "FinLit gives no verdict on any share"
+   ],
+   "first": "A high dividend yield alone does not show that a share is a sound purchase: the yield is the dividend divided by the share price, so it rises when the price falls, for instance when investors expect profits, and so dividends, to fall."
+  },
+  {
+   "id": "BGE-04",
+   "home": "B92",
+   "q": "Are government bonds safer than company bonds?",
+   "alt": [
+    "Is a government bond safer than a corporate bond?",
+    "Government bonds vs corporate bonds: which is riskier?",
+    "Can a government bond default like a company bond?"
+   ],
+   "facts": [
+    "risk-free gilt-edged instruments",
+    "credit risk",
+    "Credit rating agencies",
+    "not from price falls"
+   ],
+   "first": "Government bonds carry practically no risk of default, which is why the RBI's primer on government securities calls them risk-free gilt-edged instruments, while a company bond can go unpaid if the company runs into trouble, so it pays more interest for that credit risk."
+  },
+  {
+   "id": "BGE-05",
+   "home": "B81",
+   "q": "What does disinvestment mean for a PSU's shareholders?",
+   "alt": [
+    "How does disinvestment affect PSU shareholders?",
+    "What happens to PSU shares in a disinvestment?",
+    "What is PSU disinvestment?"
+   ],
+   "facts": [
+    "the money goes to the government, not the company",
+    "offer for sale",
+    "strategic sale",
+    "how much India expects to raise from disinvestment"
+   ],
+   "first": "Disinvestment is the government selling part of its stake in a public sector company, often through an offer for sale on the exchanges; the money goes to the government, not the company, so the company's business and its number of shares stay the same."
+  },
+  {
+   "id": "BGE-06",
+   "home": "B81",
+   "q": "What does GST mean for a company's prices and costs?",
+   "alt": [
+    "What does GST mean for a company's profit?",
+    "What is input tax credit under GST for a company?",
+    "How do companies pay GST?"
+   ],
+   "facts": [
+    "input tax credit",
+    "a rate cut can lower prices and lift demand",
+    "consumer durables, packaged foods and hotels",
+    "monthly GST collections"
+   ],
+   "first": "GST matters to a company through its prices and its costs: the company collects the tax from its buyers and pays it to the government after taking off the GST it paid on its own inputs, its input tax credit."
+  },
+  {
+   "id": "BGE-07",
+   "home": "B93",
+   "q": "How long are shares locked in after an IPO?",
+   "alt": [
+    "What is the IPO lock-in period?",
+    "How long are promoters' shares locked in after an IPO?",
+    "When does the anchor investor lock-in end?"
+   ],
+   "facts": [
+    "18 months from allotment",
+    "half for 90 days and half for 30 days",
+    "3 years and 1 year",
+    "employee stock option scheme"
+   ],
+   "first": "After an IPO, SEBI's rules lock in the promoters' minimum contribution for 18 months from allotment and the rest of their holding for 6 months, all other pre-IPO shares for 6 months, and anchor investors' shares half for 90 days and half for 30 days."
+  },
+  {
+   "id": "BGE-08",
+   "home": "B49",
+   "q": "How is an NBFC different from a bank?",
+   "alt": [
+    "What is the difference between an NBFC and a bank?",
+    "Is an NBFC a bank?",
+    "Is an NBFC the same as a bank?"
+   ],
+   "facts": [
+    "funds itself mainly by borrowing",
+    "not covered by DICGC's deposit insurance",
+    "₹5 lakh per depositor per bank",
+    "how NBFCs are funded"
+   ],
+   "first": "An NBFC, a non-banking financial company, lends and invests as a bank does but funds itself mainly by borrowing, from banks and the bond market, rather than from savings and current accounts."
+  }
+ ],
+ "held": [
+  [
+   "8",
+   "What is the difference between CAGR and absolute return?",
+   "Glossary",
+   "Absolute and annualised return",
+   false
+  ]
+ ],
+ "left_out": [
+  [
+   "10",
+   "What is India's GDP per person?",
+   "No figure for the level is held: the IMF's World Economic Outlook of October 2026, the open official text FinLit holds, gives only the yearly growth of real output per person, and MoSPI's per-person figures were not read."
+  ]
+ ]
+}

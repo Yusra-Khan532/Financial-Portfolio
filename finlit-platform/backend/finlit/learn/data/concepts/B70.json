@@ -33,7 +33,15 @@
  },
  "questions": [
   "How do I value a pre-revenue startup?",
-  "What is the difference between pre-money and post-money valuation?"
+  "What is the difference between pre-money and post-money valuation?",
+  "What is a SAFE or a convertible note, and how does it convert?",
+  "What metrics do investors expect at Series A for a SaaS company?",
+  "What returns do VC funds earn, and how skewed are they?",
+  "What do liquidation preference, anti-dilution and pro-rata rights mean in a term sheet?",
+  "What is an ESOP pool, and how big should it be?",
+  "Which startups did a down round this year, and why?",
+  "What are typical seed and Series A round sizes and valuations in India now?",
+  "Why are some loss-making companies valued so highly?"
  ],
  "ai_answers": [
   {
@@ -45,6 +53,46 @@
    "q": "What is the difference between pre-money and post-money valuation?",
    "a": "Post-money is pre-money plus the new investment.",
    "src": "From Valuing a pre-revenue startup › The venture capital method · FinLit"
+  },
+  {
+   "q": "What is a SAFE or a convertible note, and how does it convert?",
+   "a": "A SAFE (simple agreement for future equity) and a convertible note both turn money paid now into shares at the startup's next priced round; a note is a loan, with interest and a maturity date, and a SAFE is not.",
+   "src": "From Valuing a pre-revenue startup › Questions people ask · FinLit"
+  },
+  {
+   "q": "What metrics do investors expect at Series A for a SaaS company?",
+   "a": "No rule sets the metrics a software-as-a-service (SaaS) company must show at Series A, but investors commonly look at recurring revenue, its growth, how much of it existing customers keep, and the cash burned for each rupee of new revenue.",
+   "src": "From Valuing a pre-revenue startup › Questions people ask · FinLit"
+  },
+  {
+   "q": "What returns do VC funds earn, and how skewed are they?",
+   "a": "Venture capital returns are highly skewed: a few investments that grow many times over usually make up most of a fund's gains, while many others return little or nothing.",
+   "src": "From Valuing a pre-revenue startup › Questions people ask · FinLit"
+  },
+  {
+   "q": "What do liquidation preference, anti-dilution and pro-rata rights mean in a term sheet?",
+   "a": "A liquidation preference sets who is paid first when a startup is sold or wound up, anti-dilution protects an investor's price if later shares are issued more cheaply, and pro-rata rights let an investor put in more to keep its stake in later rounds.",
+   "src": "From Valuing a pre-revenue startup › Questions people ask · FinLit"
+  },
+  {
+   "q": "What is an ESOP pool, and how big should it be?",
+   "a": "An ESOP pool is the block of shares a startup sets aside for employee stock options; how big it is gets negotiated in each funding round, and FinLit has no survey of pool sizes to say what is usual.",
+   "src": "From Valuing a pre-revenue startup › Questions people ask · FinLit"
+  },
+  {
+   "q": "Which startups did a down round this year, and why?",
+   "a": "FinLit holds no list of this year's down rounds; a down round is new money raised at a lower price than the startup's last round, usually because growth or funding fell short.",
+   "src": "From Valuing a pre-revenue startup › Questions people ask · FinLit"
+  },
+  {
+   "q": "What are typical seed and Series A round sizes and valuations in India now?",
+   "a": "FinLit holds no figures for the sizes or valuations of seed or Series A rounds in India, so it can't say what is typical; a seed round is usually a startup's first outside money, Series A its first larger priced round from venture funds.",
+   "src": "From Valuing a pre-revenue startup › Questions people ask · FinLit"
+  },
+  {
+   "q": "Why are some loss-making companies valued so highly?",
+   "a": "Some loss-making companies are valued highly because a share's value rests on the profits investors expect, not only today's: a fast-growing business, or one spending heavily to win customers, is valued on what it may earn years ahead.",
+   "src": "From Valuing a pre-revenue startup › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -112,11 +160,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on valuing a startup with no revenue.",
-   "body_html": "<details class=\"kd-dd\" open><summary>How do I value a pre-revenue startup?</summary><div><p>With no revenue there are no earnings to multiply, so valuations rest on what the startup might be worth later and on how risky getting there is. One common method, the venture capital method, starts from a value at a future sale and works back: in FinLit's worked example, revenue of ₹50.0 crore in year 5 at 4 times sales gives ₹200.0 crore; dividing by 7.59, a 50% yearly return over 5 years, gives a post-money value of ₹26.3 crore today. Other methods compare recent rounds of similar startups or value milestones reached. FinLit values no real company.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between pre-money and post-money valuation?</summary><div><p>Pre-money is the value before the new investment; post-money is pre-money plus the investment. In FinLit's example, ₹5.0 crore into a post-money value of ₹26.3 crore buys 19.0% and implies a pre-money value of ₹21.3 crore.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>How do I value a pre-revenue startup?</summary><div><p>With no revenue there are no earnings to multiply, so valuations rest on what the startup might be worth later and on how risky getting there is. One common method, the venture capital method, starts from a value at a future sale and works back: in FinLit's worked example, revenue of ₹50.0 crore in year 5 at 4 times sales gives ₹200.0 crore; dividing by 7.59, a 50% yearly return over 5 years, gives a post-money value of ₹26.3 crore today. Other methods compare recent rounds of similar startups or value milestones reached. FinLit values no real company.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between pre-money and post-money valuation?</summary><div><p>Pre-money is the value before the new investment; post-money is pre-money plus the investment. In FinLit's example, ₹5.0 crore into a post-money value of ₹26.3 crore buys 19.0% and implies a pre-money value of ₹21.3 crore.</p></div></details><details class=\"kd-dd\"><summary>What is a SAFE or a convertible note, and how does it convert?</summary><div><p>A SAFE (simple agreement for future equity) and a convertible note both turn money paid now into shares at the startup's next priced round; a note is a loan, with interest and a maturity date, and a SAFE is not. Both usually convert at a discount to that round's price or at a valuation cap, whichever gives the investor more shares. As a worked example on assumed figures, ₹1 crore goes in with a 20% discount and a ₹40 crore cap, and the next round prices the company at ₹60 crore before the new money, at ₹600 a share: the discount gives ₹480 a share and the cap ₹400 (₹600 × 40 ÷ 60), so the investor converts at ₹400 and gets 25,000 shares. How such instruments may be issued in India is set by company law and, for foreign money, by FEMA rules; FinLit holds no official text on that, so FinLit can't say. What to watch: the cap, the discount and how much of the company the conversions take before the new round.</p></div></details><details class=\"kd-dd\"><summary>What metrics do investors expect at Series A for a SaaS company?</summary><div><p>No rule sets the metrics a software-as-a-service (SaaS) company must show at Series A, but investors commonly look at recurring revenue, its growth, how much of it existing customers keep, and the cash burned for each rupee of new revenue. These are annual recurring revenue (ARR), its growth rate, net revenue retention and the burn multiple. As a worked example on assumed figures, a company that burns ₹6 crore in a year while ARR rises from ₹4 crore to ₹8 crore has a burn multiple of 1.5 (6 ÷ 4). FinLit holds no official survey of the levels expected. What to watch: how ARR is counted, and churn.</p></div></details><details class=\"kd-dd\"><summary>What returns do VC funds earn, and how skewed are they?</summary><div><p>Venture capital returns are highly skewed: a few investments that grow many times over usually make up most of a fund's gains, while many others return little or nothing. As a worked example on assumed figures, a ₹100 crore fund in 20 companies, ₹5 crore each, where 12 fail, 7 return their money and one returns 40 times, gets back ₹235 crore, and ₹200 crore of it comes from that one. FinLit holds no official figure for VC funds' returns or how they spread. What to watch: whether a fund's return is realised cash or holdings marked to the last round.</p></div></details><details class=\"kd-dd\"><summary>What do liquidation preference, anti-dilution and pro-rata rights mean in a term sheet?</summary><div><p>A liquidation preference sets who is paid first when a startup is sold or wound up, anti-dilution protects an investor's price if later shares are issued more cheaply, and pro-rata rights let an investor put in more to keep its stake in later rounds. As a worked example on assumed figures, an investor puts ₹20 crore into a startup for 25% with a 1x non-participating preference: if the company is sold for ₹40 crore, the investor takes the larger of ₹20 crore back or 25% (₹10 crore), so ₹20 crore, leaving ₹20 crore for everyone else; sold for ₹200 crore, it takes 25%, ₹50 crore. A participating preference takes the ₹20 crore and then its share of the rest as well. Full-ratchet anti-dilution resets the investor's price to the new lower price; broad-based weighted-average anti-dilution moves it only part of the way, by how many cheaper shares are issued. Without pro-rata rights, a 10% stake falls to 8% after a round that issues new shares equal to 25% of those before. What to watch: the preference multiple, whether it participates, and the anti-dilution formula.</p></div></details><details class=\"kd-dd\"><summary>What is an ESOP pool, and how big should it be?</summary><div><p>An ESOP pool is the block of shares a startup sets aside for employee stock options; how big it is gets negotiated in each funding round, and FinLit has no survey of pool sizes to say what is usual. Its size is usually set to cover the hires planned until the next round, and investors can ask for it to be created or enlarged before their money comes in, which puts the dilution on the existing shareholders alone. As a worked example on assumed figures, founders owning all the shares take ₹10 crore at a ₹40 crore pre-money valuation, with a 10% pool counted in the post-money shares: the investor gets 20%, the pool 10% and the founders 70%, against 72% if the pool were created after the round and diluted the investor too. Because unissued options count in the price per share, a larger pool lowers the price the founders effectively get. What to watch: whether the pool is counted before or after the new money, and the hiring plan it is meant to cover.</p></div></details><details class=\"kd-dd\"><summary>Which startups did a down round this year, and why?</summary><div><p>FinLit holds no list of this year's down rounds; a down round is new money raised at a lower price than the startup's last round, usually because growth or funding fell short. As a worked example on assumed figures, a startup last valued at ₹400 crore after raising money raises ₹60 crore at a value of ₹300 crore before the new money: the new investors get 16.7% (60 ÷ 360), and the earlier holders' stakes are worth 25% less on paper. Earlier investors often have anti-dilution rights that give them extra shares in a down round, which shifts more of the loss to founders and staff. Down rounds come when a company misses its plans, when listed peers fall in value, or when funding dries up. The methods for valuing a startup are in the rest of the answers on it. What to watch: funding terms, not only the headline value.</p></div></details><details class=\"kd-dd\"><summary>What are typical seed and Series A round sizes and valuations in India now?</summary><div><p>FinLit holds no figures for the sizes or valuations of seed or Series A rounds in India, so it can't say what is typical; a seed round is usually a startup's first outside money, Series A its first larger priced round from venture funds. A round's valuation follows from the money raised and the share sold: in FinLit's worked example, ₹5.0 crore for 19.0% means a post-money value of ₹26.3 crore and a pre-money value of ₹21.3 crore. Seed money often comes through a SAFE or a convertible note that turns into shares at the next priced round, as the answer on them explains, and the terms beside a valuation, such as a liquidation preference, change what it is worth, as the answer on term sheets explains. What to watch: the share sold and the terms, which matter as much as the headline valuation.</p></div></details><details class=\"kd-dd\"><summary>Why are some loss-making companies valued so highly?</summary><div><p>Some loss-making companies are valued highly because a share's value rests on the profits investors expect, not only today's: a fast-growing business, or one spending heavily to win customers, is valued on what it may earn years ahead. Such a value is very sensitive to the forecasts behind it, so small changes in expected growth or in interest rates can move the price a lot, and if the profits never come, the value can fall to little. These companies are often valued on revenue instead of earnings, as in FinLit's worked example of the venture capital method, which values a startup at 4 times its expected revenue. As a worked example on assumed figures, a company with revenue of ₹500 crore valued at 8 times revenue is worth ₹4,000 crore with no profit at all. How long such a company can survive is in the answer on how long a loss-making company can survive.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 150
+   "words": 1435
   },
   {
    "no": 6,

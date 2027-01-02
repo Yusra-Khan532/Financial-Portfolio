@@ -427,6 +427,11 @@ class PrefsIn(BaseModel):
     wordSeen: Optional[Annotated[str, StringConstraints(pattern=r"^(?:\d{4}-\d{2}-\d{2})?$")]] = None
     dashUi: Optional[DashUi] = None   # task #316: the dashboard's section, portfolio, region, sort, results-and-filings scope and hidden cards
     aiMemory: bool = True   # task #349 PR 2: FinLit AI keeps the member's questions for 180 days (ask/memory.py); false writes nothing new
+    # task #929: when the portfolio pages' New for you is told by a notice (finlit/portfolio_pages/tell.py): c only when something changes, d every trading
+    # evening, w Saturday morning, n never. None: the member has not chosen, so nothing is sent.
+    portfolioNotes: Optional[Literal["c", "d", "w", "n"]] = None
+    reportNotice: bool = True   # task #957: the bell's "Your December report is ready" when a month-end copy was made (finlit/myreport/copies.py)
+    reportFull: bool = False    # task #957: the report opens in Full instead of Short
     morningBrief: bool = True   # task #831 (FinLit AI D10): the weekday morning brief and its trend alerts (finlit/brief/); false: none is built
     # task #388 (developer file 36, change 9): blocks of a page the member hid ("eq:grid", the Equity portfolio's Share by share grid), so it stays hidden on every device
     hiddenBlocks: List[Annotated[str, StringConstraints(pattern=r"^[a-z0-9]{1,12}:[a-z0-9-]{1,24}$")]] = Field(default_factory=list, max_length=40)
@@ -562,7 +567,7 @@ async def register(request: Request, body: SignUp):
     if not email:
         raise fail(422, "invalid_email", "Enter a valid email address.")
     if not body.accept_terms:
-        raise fail(422, "terms_required", "Please accept the Terms and Privacy notice to create an account.")
+        raise fail(422, "terms_required", "Please accept the Terms and Privacy policy to create an account.")
     problem = crypto.password_problem(body.password, email)
     if problem:
         raise fail(422, "weak_password", problem)
@@ -862,12 +867,14 @@ def limits_for(plan: str) -> Dict[str, int]:
 
 @router.get("/auth/me")
 async def me(request: Request):
+    from ..myreport.api import named as report_named   # here, not at the top: that module imports this one
     ctx = await current(request)
     from ..lab.access import features_of   # here, not at the top: lab.access imports this module
     body = {"user": ctx.public() if ctx.authed else None, "plan": ctx.plan_key, "tier": ctx.plan, "limits": limits_for(ctx.plan), "csrf": ctx.csrf if ctx.authed else None,
             "showcase": sorted(request.app.state.settings.showcase_symbols),  # the free example companies: their reports are sent in full to everyone
             "prismReportsPerDay": prism_reports_per_day(ctx),
-            "features": await features_of(request.app.state.store.pool, ctx)}   # admin-granted features (Trading Lab), whatever the plan
+            "features": await features_of(request.app.state.store.pool, ctx)   # admin-granted features (Trading Lab), whatever the plan
+            + await report_named(request.app.state.store.pool, ctx)}   # "my_report" while My investments report is open to this member (task #957)
     if ctx.authed and ctx.role == "admin":
         body["user"]["staySignedIn"] = request.app.state.settings.admin_stay_signed_in   # task #914: the account page says so to the admin
     response = Response(content=json.dumps(body), media_type="application/json", headers={**NO_STORE, "Vary": "Cookie"})
@@ -1394,7 +1401,7 @@ def _feed_topics(topic: str) -> List[str]:
 def _feed_filters(kind: str, symbol: str, q: str, filed: bool, topic: str, category: str) -> Tuple[List[str], List[Any]]:
     """The WHERE parts shared by the feed list and its counts: kinds, filings only, companies, search, topic, exchange category."""
     from ..feed import FILING_SOURCE
-    syms = [x.strip().upper() for x in symbol.split(",") if x.strip()][:60]
+    syms = list(dict.fromkeys(x.strip().upper() for x in symbol.split(",") if x.strip()))[:60]   # a name given twice counts once
     if any(not SYMBOL.match(x) for x in syms):
         raise fail(400, "invalid_symbol")
     topics = _feed_topics(topic)
@@ -1403,7 +1410,14 @@ def _feed_filters(kind: str, symbol: str, q: str, filed: bool, topic: str, categ
     if filed and "result" in kinds:
         args.append(FILING_SOURCE)
         where.append(f"(kind <> 'result' OR (auto AND source = ${len(args)}))")   # results filings, not the calendar's dates
-    if syms:
+    if len(syms) == 1:
+        # 26 Dec 2026 (OWN-AI's finding, measured by MEM): one company is `symbol = $n`, not `= ANY($n::text[])`. asyncpg prepares each SQL text and,
+        # after five runs on a connection, Postgres may keep a generic plan. With ANY over an unknown array it then walks feed_kind_newest_idx
+        # newest first for every company and filters, so a small company's page took about 150 ms against about 1 ms; with a single value the
+        # generic plan keeps feed_symbol_idx (symbol, item_date DESC). Same rows, same order. A watchlist (several companies) keeps ANY.
+        args.append(syms[0])
+        where.append(f"symbol = ${len(args)}")
+    elif syms:
         args.append(syms)
         where.append(f"symbol = ANY(${len(args)}::text[])")
     if q.strip():

@@ -12,6 +12,7 @@ from typing import Any, Dict, List, Optional
 from . import engine as E
 from . import metrics as M
 from . import words as w
+from .etf import etf_metrics
 
 VERSION = 1
 
@@ -23,7 +24,8 @@ def _today(inp: Optional[Dict[str, Any]]) -> date:
         return date.today()
 
 
-def holdings_for_model(kind: str, mf_in: Optional[Dict[str, Any]], eq_in: Optional[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def holdings_for_model(kind: str, mf_in: Optional[Dict[str, Any]], eq_in: Optional[Dict[str, Any]],
+                       etf_in: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
     """The holdings the prompt's INPUT lists: names, values, plan/option or quantity/average price, dates. No folio or account numbers (ground rule 10)."""
     out: List[Dict[str, Any]] = []
     if kind in ("mf", "combined") and mf_in:
@@ -38,6 +40,9 @@ def holdings_for_model(kind: str, mf_in: Optional[Dict[str, Any]], eq_in: Option
             avg = sum(l["qty"] * l["price"] for l in lots if l.get("price")) / qty if qty and all(l.get("price") for l in lots) else None
             out.append({"name": s["name"], "type": "stock", "value": round(s["value"]) if s.get("value") else None, "qty": round(qty, 4) if qty else None,
                         "avg_price": round(avg, 2) if avg else None, "sector": s.get("sector")})
+    if kind == "etf" and etf_in:
+        for e in etf_in.get("etfs") or []:
+            out.append({"name": e["name"], "type": "ETF", "value": round(e["value"]) if e.get("value") else None, "follows": (e.get("tracks") or {}).get("label")})
     return out
 
 
@@ -66,7 +71,8 @@ def empty(kind: str, why: str) -> Dict[str, Any]:
             "skipped": [], "notes": [], "dates": [], "snapshot": None, "disclaimer": w.DISCLAIMER, "goalNote": None, "note": None, "metrics": {}}
 
 
-def build(kind: str, mf_in: Optional[Dict[str, Any]] = None, eq_in: Optional[Dict[str, Any]] = None, goal: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def build(kind: str, mf_in: Optional[Dict[str, Any]] = None, eq_in: Optional[Dict[str, Any]] = None, goal: Optional[Dict[str, Any]] = None,
+          etf_in: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     cfg = E.load_rules()
     goal = goal or {}
     if mf_in is not None:
@@ -85,6 +91,12 @@ def build(kind: str, mf_in: Optional[Dict[str, Any]] = None, eq_in: Optional[Dic
             return empty(kind, "Add your stock holdings to get a summary.")
         metrics = M.eq_metrics(eq_in, cfg)
         count, as_of, today = ns, eq_in.get("asOf") or {}, _today(eq_in)
+    elif kind == "etf":
+        n = len((etf_in or {}).get("etfs") or [])
+        if not n:
+            return empty(kind, "Add your ETFs, with units, to get a summary.")
+        metrics = etf_metrics(etf_in, cfg)
+        count, as_of, today = n, etf_in.get("asOf") or {}, _today(etf_in)
     else:
         if not nf or not ns:
             return empty(kind, "The overall view needs both funds and stocks; add the other side to see how they work together.")
@@ -103,7 +115,7 @@ def build(kind: str, mf_in: Optional[Dict[str, Any]] = None, eq_in: Optional[Dic
         "goal": {"years": goal.get("years"), "risk": goal.get("risk"), "band": {k: s["band"][k] for k in ("label", "equity_min", "equity_max", "smallmid_max")}},
         "wording": "rules", "rulesVersion": cfg["version"],
     }
-    out["_model"] = {"summary": s, "metrics": metrics, "holdings": holdings_for_model(kind, mf_in, eq_in)}
+    out["_model"] = {"summary": s, "metrics": metrics, "holdings": holdings_for_model(kind, mf_in, eq_in, etf_in)}
     return out
 
 

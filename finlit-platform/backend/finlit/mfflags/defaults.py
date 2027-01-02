@@ -133,9 +133,7 @@ D: List[Row] = [
     ("E1", "elss", "param", "min_equity", 80, ""),
     ("E1", "focused", "param", "max_stocks", 30, "at most this many stocks"),
     ("E1", "sectoral-thematic", "param", "min_theme", 80, "% in the sector or theme"),
-    ("E1", "all", "param", "large_rank", 100, "large cap: the top N by full market cap"),
-    ("E1", "all", "param", "mid_rank", 250, "mid cap: up to the Nth"),
-    ("E1", "all", "param", "min_known", 90, "% of the equity weight that must be matched to a ranked company"),
+    ("E1", "all", "param", "min_known", 90, "% of the equity weight that must be in companies on AMFI's half-yearly size list"),
     ("E3", "all", "amber", "top10_above", 60, ""),
     ("E3", "all", "red", "top10_above", 70, ""),
     ("E3", "focused", "amber", "top10_above", 75, ""),
@@ -199,9 +197,22 @@ D: List[Row] = [
     ("M4", "all", "red", "changes_at_least", 3, ""),
     ("M5", "all", "amber", "share_above", 50, "% of the manager's other active schemes in their category's bottom quartile on 3Y"),
     ("M5", "all", "red", "share_above", 75, ""),
+    ("M5", "all", "param", "min_others", 3, "other active schemes with a 3-year rank needed before a share is read (FinLit's, not in the rulebook)"),
     ("M6", "all", "amber", "aum_cr_below", 10000, "AMC total AUM, ₹ crore"),
     ("M6", "all", "amber", "change_below", -20, "AMC AUM change in 1 year, %"),
     ("M6", "all", "red", "change_below", -35, ""),
     ("M9", "all", "amber", "months", 12, "a category change in the last N months"),
     ("M9", "all", "red", "months", 6, ""),
+    # ------------------------------------------------------------------------------------------- the level shown (owner, 27 Dec 2026)
+    # Red is for serious problems only: a broken limit or long underperformance. Not in the rulebook, whose triggers above stay as written; set a row to 0
+    # to show the rulebook's own level again. Applied in this order (engine.shown): one_level_softer, red_shows_as_amber, then shows_as_watch.
+    *((rid, "all", "param", "red_shows_as_amber", 1, "cost, size, spread, outflow and manager-load rules are Amber at most")
+      for rid in ("A1", "A3", "A4", "A5", "A7", "R1", "I4", "I5", "C1", "C6", "M3", "M5")),
+    # The Amber round (owner, 2 Jan 2027, choice 3 of the table on workspace task #655): Red stays for broken limits and the 3-year bottom tenth.
+    *((rid, "all", "param", "red_shows_as_amber", 1, "risk-adjusted return and rank slide are Amber at most") for rid in ("R4", "R5", "P7")),
+    *((rid, "all", "param", "shows_as_watch", 1, "cost, size, outflow, volatility and manager rules show as Watch: the line stays, at the lowest level")
+      for rid in ("A1", "A3", "A4", "A5", "A7", "R1", "I4", "I5", "C1", "C5", "C6", "M3", "M5", "M6")),
+    ("I8", "all", "param", "shows_as_watch", 1, "thin ETF trading shows as Watch while only NSE's traded value is read (BSE's is not)"),
+    ("C5", "all", "param", "one_level_softer", 1, "distributor commission: Red shows as Amber, Amber is not shown"),
+    ("E4", "sectoral-thematic", "param", "one_level_softer", 1, "a sector fund's index itself has large single-stock weights"),
 ]

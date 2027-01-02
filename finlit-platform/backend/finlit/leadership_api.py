@@ -151,7 +151,9 @@ def list_row(row: Optional[dict], reason: Optional[str]) -> Dict[str, Any]:
             # task #235 (the 18 Nov pack, live bug E4): what the Equity portfolio's table needs, so it reads one list instead of one call per share
             "rawLabel": row.get("raw_label"), "direction": row.get("direction"),
             # task #408: the weekly record's latest row changed the label (a real weekly run), and that row's week (card 4 on the Watchlists page)
-            "changed": row.get("changed"), "weekEnd": _day(row.get("week_end"))}
+            "changed": row.get("changed"), "weekEnd": _day(row.get("week_end")),
+            # task #929: the label waiting for a second weekly run ("may change" under the place), in words; only the weekly record says so, never worked out here
+            "pending": peerlabels.WORDS.get(row.get("pending_to"))}
 
 
 @router.get("/api/leadership/list")
@@ -311,7 +313,7 @@ async def features(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
 async def set_feature(request: Request, name: str, body: FlagIn, ctx: Ctx = Depends(admin_ctx)) -> Response:
     from .p1_flags import P1_FLAGS, reset as p1_reset   # task #621: the phase 1 packs' switches
     from .world import flags as world_flags             # Global Desk Part 16: the desk's release switches
-    if name not in (FLAG, "macro_sectors", "ask_answer_v2", "ask_figure_check_hold", "world_desk", "learn_version_trim", "broker_link", "ai_outside", "ai_cards_open", "ask_trace", "deep_auto_publish", "learn_source_marks", "guard_visitor_room") + P1_FLAGS + world_flags.NAMES:
+    if name not in (FLAG, "macro_sectors", "ask_answer_v2", "ask_figure_check_hold", "world_desk", "learn_version_trim", "broker_link", "ai_outside", "ai_cards_open", "ask_trace", "deep_auto_publish", "learn_source_marks", "guard_visitor_room", "ask_explain", "ask_explain_company") + P1_FLAGS + world_flags.NAMES:
         return _bad("unknown_feature", 404)
     async with request.app.state.store.pool.acquire() as conn:
         await conn.execute("UPDATE feature_flags SET enabled = $2, updated_at = now(), updated_by = $3 WHERE name = $1", name, body.enabled, ctx.email)
@@ -334,6 +336,8 @@ async def set_feature(request: Request, name: str, body: FlagIn, ctx: Ctx = Depe
     opencards.reset()
     from .ask import replay as ask_replay   # task #840: the answer trace switch
     ask_replay.reset()
+    from .ask import explainswitch   # the explained answer shape (24 Dec 2026): read again on the next question
+    explainswitch.reset()
     from . import modelguard   # task #720: more room for visitors on one IPv4 address
     await modelguard.read_room(request.app.state.store)
     return Response(content=jsonx.dumps({"name": name, "enabled": body.enabled}), media_type="application/json", headers={"Cache-Control": PRIVATE})

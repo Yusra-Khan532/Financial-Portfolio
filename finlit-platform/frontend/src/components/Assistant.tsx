@@ -39,7 +39,10 @@ import { SHOWN_STARTERS } from "../lib/questionBank";
 import "../styles/ask-ai.css";
 import { CoLogo } from "./CoLogo";
 import { AskSuggest, suggestCount, useSuggestKeys } from "./AskSuggest";
+import { AskFollowups, safeFollowups } from "./AskFollowups";   // the qualitative answer shape (24 Dec 2026): follow-up chips
 import { AnswerText, disclaimerOf } from "./AnswerText";
+import { AnswerDocView, docFollowups } from "./answer/AnswerDocView";
+import { checkDoc, type AnswerDoc } from "../lib/answerDoc";
 import { Button } from "./ui";
 import { QUICK_PICKS } from "../lib/outlookPick";
 import type { FundCtx } from "../lib/askFunds";
@@ -73,7 +76,7 @@ import { dateFormat } from "../lib/format";
 export { OPEN_AI };
 /** `ai`: a written answer from FinLit AI (task #211): what it is reading while the words have not come yet, the disclaimer once done, a refusal, or the note
  *  that written answers are part of Silver and Gold (Basic and visitors keep the listed questions: founder, 17 Nov 2026). */
-type Msg = { role: "user" | "assistant"; content: string; /** task #827: the plain "cards left" line under an answer card (not an answer itself) */ cardsLeft?: boolean; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; disclaimer?: string; /** Global Desk Part 20: D5's fixed label on a written answer that read the desk */ label?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string;
+type Msg = { role: "user" | "assistant"; content: string; /** task #827: the plain "cards left" line under an answer card (not an answer itself) */ cardsLeft?: boolean; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; /** the qualitative answer shape (24 Dec 2026): the follow-up questions drawn as chips under the latest answer */ followups?: string[]; disclaimer?: string; /** Global Desk Part 20: D5's fixed label on a written answer that read the desk */ label?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string;
     /** task #628: the answer was withdrawn as advice (no "Go deeper") */ refusal?: boolean;
     /** task #621 (pack 07): the fixed reply to an advice question, its note and "not counted" line */ fixedNote?: string; fixed?: string };
   /** task #349 PR 3: "since you last asked" for this answer, and the question it answers (re-sent with `fresh` by "Full answer") */
@@ -90,6 +93,8 @@ type Msg = { role: "user" | "assistant"; content: string; /** task #827: the pla
   tag?: string;
   /** task #779 (D17): charts drawn from the figures this answer's own tools returned, with their source and date */
   charts?: AnswerChart[];
+  /** ANSWER-PRESENTATION.md: the checked document of typed blocks; drawn in place of the text once the answer is complete */
+  doc?: AnswerDoc;
   /** task #775 (D16): an action FinLit AI proposes, done only when the member presses its button; a clarifying question's one-tap choices */
   action?: AskAction; clarify?: AskClarify };
 type View = "home" | "segments" | "topic" | "company" | "chat" | "history" | "saved" | "funds" | "discovery";
@@ -370,8 +375,10 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
           if (!m.content.trim()) return { ...m, content: EMPTY_ANSWER, ai: { error: true, retry: q } };
           const fbLabel = fallbackLabel(e.fallback), upgrade = e.upgrade === true;
           const pages = pagesFor(m.subject, safePages(e.pages)), figures = safeFigures(e.figures), figureCheck = safeFigureCheck(e.figureCheck), refusal = m.content.startsWith(WITHDRAWN_START) || e.refusal === true;
+          const doc = refusal ? null : checkDoc(e.doc).doc;   // a document that fails the contract is not drawn: the text stays, as before
+          const followups = refusal ? [] : doc && docFollowups(doc).length ? docFollowups(doc) : safeFollowups(e.followups);   // a document's follow-ups are checked by answerDoc; a request ("Explain … as a beginner.") is a fine one
           const fixed = e.refusal === true ? { fixedNote: typeof e.note === "string" ? e.note.slice(0, 200) : undefined, fixed: typeof e.fixed === "string" ? e.fixed.slice(0, 200) : undefined } : {};
-          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : fbLabel ? { label: fbLabel } : {}), ...(upgrade ? { plans: true } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}), ...(figureCheck ? { figureCheck } : {}) };
+          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : fbLabel ? { label: fbLabel } : {}), ...(upgrade ? { plans: true } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...(followups.length ? { followups } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}), ...(figureCheck ? { figureCheck } : {}), ...(doc ? { doc } : {}) };
         });   // task #218: the FinLit pages the answer read; task #349 fix C: by subject
         else if (e.type === "charts") { const c = safeCharts(e); if (c.length) patch((m) => ({ ...m, charts: c })); }   // task #779
         else if (e.type === "action") { const a = safeAction(e); if (a) patch((m) => ({ ...m, action: a })); }      // task #775: a button, never done here
@@ -422,7 +429,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
       const left = cardsLeftLine(a);
       if (a.card) {
         const c = a.card;
-        setMsgs((m) => [...m, { role: "assistant", content: c.text, ai: { disclaimer: c.disclaimer, label: c.label.slice(0, 60) }, ...(safePages(c.pages).length ? { actions: safePages(c.pages) } : {}) },
+        setMsgs((m) => [...m, { role: "assistant", content: c.text, ai: { disclaimer: c.disclaimer, label: c.label.slice(0, 60), ...(safeFollowups(c.followups).length ? { followups: safeFollowups(c.followups) } : {}) }, ...(safePages(c.pages).length ? { actions: safePages(c.pages) } : {}) },
           ...(left ? [{ role: "assistant" as const, content: left, cardsLeft: true }] : [])]);
         return true;
       }
@@ -533,6 +540,8 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     setView("home");
   };
   // task #628: the footer's disclaimer is the latest answer's own (a written answer's from the server, a listed answer's from its text), once
+  /** The qualitative answer shape: follow-up chips stand under the latest answer only (a card's "cards left" line is not an answer). */
+  const lastAnswer = msgs.reduce((n, m, k) => (m.role === "assistant" && !m.cardsLeft ? k : n), -1);
   const lastBot = view === "chat" ? [...msgs].reverse().find((m) => m.role === "assistant" && !m.ai?.status && m.content && !m.cardsLeft) : undefined;
   // (issue 12: a refusal describes no company, so it keeps the general line, not the company one)
   const footDisc = [...new Set((lastBot && !lastBot.ai?.refusal ? lastBot.ai?.disclaimer || disclaimerOf(lastBot.content) : "").split(/(?<=\.)\s+/).filter(Boolean))].join(" ")
@@ -777,24 +786,25 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
             </>}
 
             {view === "chat" && <>
-              {msgs.map((m, i) => <div key={i} data-msg={i} className={"bub " + (m.role === "user" ? "me" : "bot") + (m.ai?.error ? " aif-bub-err" : "") + (big && m.role === "assistant" ? " aif-lab" : "")} style={m.role === "user" ? { whiteSpace: "pre-wrap" } : undefined} aria-busy={!!m.ai?.status || undefined}>{m.relation && <AskRelation tags={m.relation} signedIn={!!user} />}{m.since &&<AskSince data={m.since} busy={busy} onFull={m.sinceQ ? () => fullAnswer(m.sinceQ!) : undefined} onLeave={() => { if (!big) setOpen(false); }} />}{m.ai?.status && !m.content ? <span className="aif-reading" role="status"><i />{m.ai.status}…</span> : m.role === "assistant" ? <AnswerText text={m.content} streaming={streaming && i === msgs.length - 1 && !!m.ai} /> : m.content}
+              {msgs.map((m, i) => <div key={i} data-msg={i} className={"bub " + (m.role === "user" ? "me" : "bot") + (m.ai?.error ? " aif-bub-err" : "") + (big && m.role === "assistant" ? " aif-lab" : "")} style={m.role === "user" ? { whiteSpace: "pre-wrap" } : undefined} aria-busy={!!m.ai?.status || undefined}>{m.relation && <AskRelation tags={m.relation} signedIn={!!user} />}{m.since &&<AskSince data={m.since} busy={busy} onFull={m.sinceQ ? () => fullAnswer(m.sinceQ!) : undefined} onLeave={() => { if (!big) setOpen(false); }} />}{m.ai?.status && !m.content ? <span className="aif-reading" role="status"><i />{m.ai.status}…</span> : m.role === "assistant" ? (m.doc && !(streaming && i === msgs.length - 1) ? <AnswerDocView doc={m.doc} detailed={depthPref === "deep"} onDetailed={() => pickDepth("deep")} /> : <AnswerText text={m.content} streaming={streaming && i === msgs.length - 1 && !!m.ai} />) : <>{m.content}<span role="button" tabIndex={0} className={"aif-save" + (saved.includes(m.content) ? " on" : "")} aria-pressed={saved.includes(m.content)} aria-label={saved.includes(m.content) ? "Remove this question from saved" : "Save this question"} title={saved.includes(m.content) ? "Saved" : "Save this question"} onClick={() => setSaved((l) => toggleSaved(l, m.content))} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSaved((l) => toggleSaved(l, m.content)); } }}><Icon name="star" /></span></>}{/* the save star: inline, a word joiner before it (drawn by the styles, so the question's text stays its own), so it stays beside the last word */}
                 {/* task #628 (issue 3): the disclaimer stands once, in the footer under the box (by what the latest answer is about), not in every bubble */}
                 {m.role === "assistant" && m.ai && !m.ai.status && !m.ai.error && m.content && !(streaming && i === msgs.length - 1) && (() => {
                   const q = msgs.slice(0, i).reverse().find((x) => x.role === "user")?.content ?? "";   // task #366: copy and rate this answer
                   return <>{m.figureCheck && !m.ai.refusal && <AskFigureCheck check={m.figureCheck} onLeave={() => { if (!big) setOpen(false); }} />}
-                    {!m.ai.refusal && <AnswerWords text={m.content} />}{/* task #819 (D8): the words this answer uses, from FinLit's Glossary */}
+                    {!m.ai.refusal && !m.doc && <AnswerWords text={m.content} question={q} />}{/* task #819 (D8): the words this answer uses, from FinLit's Glossary */}
                     {m.ai.level && m.ai.level !== "deep" && !m.ai.refusal && !busy && <p className="aif-deeper"><button type="button" onClick={() => goDeeper(q)}
                     title="Ask the same question again for a full analysis (uses one written answer)">Go deeper <Icon name="arrow" /></button></p>}
                     <AiFeedback surface="ask" refKey={askRef(company, q)} text={m.content} question={q} engine={m.ai.engine} reasons /></>; })()}
                 {m.ai?.refusal && (m.ai.fixedNote || m.ai.fixed) && <FixedReplyNote note={m.ai.fixedNote} fixed={m.ai.fixed} />}
                 {m.role === "assistant" && (m.tag || (m.ai?.label && !m.ai.status && !m.ai.error)) && <p className="wak-tag">{m.tag || m.ai?.label}</p>}{/* Global Desk Part 20: D5's fixed label */}
                 {m.ai?.retry && i === msgs.length - 1 && !busy && <p className="aif-retry"><Button size="sm" onClick={() => retry(i, m.ai!.retry!)}>Ask again</Button></p>}
-                {m.ai?.plans && <Link className="aif-ans-link" to="/plans" onClick={() => { if (!big) setOpen(false); }}>See the plans <Icon name="arrow" /></Link>}{m.role === "user" && <button type="button" className={"aif-save" + (saved.includes(m.content) ? " on" : "")} aria-pressed={saved.includes(m.content)} aria-label={saved.includes(m.content) ? "Remove this question from saved" : "Save this question"} title={saved.includes(m.content) ? "Saved" : "Save this question"} onClick={() => setSaved((l) => toggleSaved(l, m.content))}><Icon name="star" /></button>}
+                {m.ai?.plans && <Link className="aif-ans-link" to="/plans" onClick={() => { if (!big) setOpen(false); }}>See the plans <Icon name="arrow" /></Link>}
                 {m.link && <Link className="aif-ans-link" to={m.link.to} onClick={() => { if (!big) setOpen(false); }}>{m.link.label} <Icon name="arrow" /></Link>}
-                {m.charts?.map((c) => <AskChart key={c.id} chart={c} onLeave={() => { if (!big) setOpen(false); }} />)}
+                {!m.doc?.blocks.some((b) => b.kind === "chart") && m.charts?.map((c) => <AskChart key={c.id} chart={c} onLeave={() => { if (!big) setOpen(false); }} />)}
                 {!!m.charts?.length && <ProviderPageNote />}{/* task #923: charts read stored company figures */}
                 {m.action && <AskActionCard action={m.action} synced={!!user && RANK[plan] >= RANK.silver} screensMax={limitsFor(plan)?.screens ?? 3} onLeave={() => { if (!big) setOpen(false); }} />}
                 {m.clarify && <AskClarifyChips clarify={m.clarify} busy={busy} onPick={pickClarify} />}
+                {!!m.ai?.followups?.length && i === lastAnswer && <AskFollowups qs={m.ai.followups} busy={busy} onPick={(q) => void ask(q, view === "chat" ? back : view)} />}
                 {m.actions && <p className="aif-acts">{m.ai && <span className="aif-acts-l">Read on FinLit</span>}{m.actions.map((a) => <Link key={a.to} to={a.to} onClick={() => { if (!big) setOpen(false); }}>{a.label} <Icon name="arrow" /></Link>)}</p>}
                 {m.suggest && m.suggest.length > 0 && <ul className="aif-qs aif-sugq" aria-label="Closest listed questions">{m.suggest.map((q) => row(q))}</ul>}</div>)}
               {streaming && <p className="aif-stopw"><Button size="sm" onClick={() => run.current?.abort()} aria-label="Stop this answer">Stop</Button></p>}

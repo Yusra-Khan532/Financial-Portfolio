@@ -7,10 +7,8 @@ import { useLocation, useNavigate } from "react-router";
 import { usePortfolio } from "../lib/portfolio";
 import { useWatchlist, watch } from "../lib/watchlist";
 import { useUI } from "../lib/ui";
-import { limitsFor, useAuth } from "../lib/auth";
-import { nf } from "../lib/format";
-import { PLAN_FOR_WATCHLIST } from "../lib/planGates";
-import { partOf, plansFromText } from "../lib/planNames";
+import { useAuth } from "../lib/auth";
+import { mayWatch, watchOpen } from "../lib/watchGate";
 import { parseRoute, readT, routeKey, treeOf, writeT, freshT, type DRow, type Route, type TState, type Tree, type useDiscover } from "./model";
 
 export type Discover = ReturnType<typeof useDiscover>;
@@ -41,7 +39,7 @@ export const useDsc = () => { const c = useContext(C); if (!c) throw new Error("
 export function DiscoverProvider({ d, children }: { d: Discover; children: React.ReactNode }) {
   const loc = useLocation(), nav = useNavigate();
   const { user } = useAuth();
-  const { has, plan, toast, upgrade } = useUI();
+  const { has, toast, upgrade } = useUI();
   const pf = usePortfolio(), wl = useWatchlist();
   const signedIn = !!user;
   const held = useMemo(() => (signedIn ? [...new Set(pf.holdings.filter((h) => h.owned !== false && h.side !== "sell").map((h) => h.symbol))] : []), [pf, signedIn]);
@@ -82,13 +80,9 @@ export function DiscoverProvider({ d, children }: { d: Discover; children: React
     onList: (s) => heldSet.has(s) || watchSet.has(s), isHeld: (s) => heldSet.has(s), isWatched: (s) => watchSet.has(s),
     toggleWatch: (s, name) => {
       if (!signedIn) { toast("Sign in to keep a watchlist."); return; }
+      if (!watchOpen({ has, upgrade, toast })) return;
       if (watch.has(s)) { watch.remove(s); toast(`${name} removed from your watchlist.`); return; }
-      const lim = limitsFor(plan);
-      if (watch.total() >= lim.watchlist_symbols) {
-        if (has("gold")) toast(`Your watchlist is full (${lim.watchlist_symbols} stocks).`);
-        else upgrade(has("silver") ? "gold" : "silver", has("silver") ? `Your plan keeps up to ${lim.watchlist_symbols} stocks; ${plansFromText("gold")} keep up to ${nf(limitsFor("gold").watchlist_symbols, 0)}.` : `Watchlists are part of ${partOf(PLAN_FOR_WATCHLIST)}.`);
-        return;
-      }
+      if (!mayWatch({ has, upgrade, toast }, watch.get(), s)) return;
       watch.add(s); toast(`${name} added to your watchlist.`);
     },
     cols, setCol,

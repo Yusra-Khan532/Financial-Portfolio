@@ -500,3 +500,62 @@ async def test_no_candles_for_anyone_including_the_large_companies_is_still_a_fa
     seen["has"] = {}                                           # Dhan gives nothing, not even for the large companies: an outage
     out = await pt.refresh(store, settings, client=http, now=NOW)
     assert out["status"] == "failed" and "Dhan is not answering" in out["stopped"] and out["unavailable"] == 3
+
+
+# ----------------------------------------------------------------------------------------------- 29 Dec 2026 (#899): a busy site backend
+class FlakySite(TechnicalSite):
+    """The technical route gives no answer (503) for its first `down` calls, then answers; the root answers unless `root_down`."""
+
+    def __init__(self, down, root_down=False):
+        super().__init__()
+        self.down, self.root_down, self.calls = down, root_down, 0
+
+    async def __call__(self, request):
+        if request.url.path == "/api/" and self.root_down:
+            return httpx.Response(503, json={"detail": "x"})
+        if request.url.path == "/api/premium-reports/technical":
+            self.calls += 1
+            if self.calls <= self.down:
+                return httpx.Response(503, json={"detail": "busy"})
+        return await super().__call__(request)
+
+
+async def _flaky(world, monkeypatch, down, root_down=False, n=12):
+    store, settings, _site, _http, seen = world
+    monkeypatch.setattr(pt, "BACKEND_WAIT_S", 0.0)
+    for i in range(n):
+        await seed(store, f"TQW{i}", cap=100 - i)
+    seen["available"] = FRIDAY
+    site = FlakySite(down, root_down)
+    http = httpx.AsyncClient(transport=httpx.MockTransport(site), base_url="http://site")
+    return await pt.refresh(store, settings, client=http, now=NOW), site
+
+
+async def test_five_site_backend_failures_wait_once_and_the_run_goes_on_when_it_answers_again(world, monkeypatch):
+    out, _ = await _flaky(world, monkeypatch, down=5)
+    assert out["backend_waits"] == 1 and out["failed"] == 5 and out["updated"] == 12 - 5 and "stopped" not in out
+    assert out["status"] == "partial"                         # some companies failed: partial, as before (never "ok" with failures)
+
+
+async def test_a_site_backend_that_still_does_not_answer_after_the_wait_ends_the_run_as_an_outage(world, monkeypatch):
+    out, _ = await _flaky(world, monkeypatch, down=100, root_down=True)
+    assert out["backend_waits"] == 1 and out["updated"] == 0 and out["failed"] == 5
+    assert out["status"] == "failed" and "still did not answer" in out["stopped"] and "five failures" in out["stopped"]
+
+
+async def test_at_most_three_waits_a_run_then_it_stops_as_before(world, monkeypatch):
+    out, _ = await _flaky(world, monkeypatch, down=100, n=30)  # the root answers but every calculation fails
+    assert out["backend_waits"] == pt.BACKEND_WAITS and out["failed"] == 5 * (pt.BACKEND_WAITS + 1) and out["updated"] == 0
+    assert out["status"] == "failed" and "after 3 waits" in out["stopped"]
+
+
+async def test_no_wait_when_the_time_budget_cannot_hold_it(world, monkeypatch):
+    store, settings, _site, _http, seen = world
+    monkeypatch.setattr(pt, "BACKEND_WAIT_S", 10_000.0)        # longer than the run's whole budget
+    for i in range(8):
+        await seed(store, f"TQX{i}", cap=100 - i)
+    seen["available"] = FRIDAY
+    site = FlakySite(100)
+    http = httpx.AsyncClient(transport=httpx.MockTransport(site), base_url="http://site")
+    out = await pt.refresh(store, settings, client=http, now=NOW)
+    assert "backend_waits" not in out and out["failed"] == 5 and "five failures" in out["stopped"]

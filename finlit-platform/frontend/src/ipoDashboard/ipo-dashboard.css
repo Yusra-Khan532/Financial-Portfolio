@@ -306,6 +306,8 @@
 .ipd .ipd-split td { text-align: right !important; }
 .ipd .ipd-t th.ipd-t__co { width: 26%; text-align: left; left: 0; z-index: 3; }
 .ipd .ipd-t th.ipd-t__n { width: 10%; }
+/* task #927: the Read DRHP column, one width in every row; its button stands clear of the fade that hints at a wider table */
+.ipd .ipd-t :is(th, td).ipd-t__doc { --doc-w: 108px; padding: 0 36px 0 4px !important; }
 .ipd .ipd-t td { height: 62px; padding: 0 16px; border: 0; border-bottom: 1px solid var(--ipd-line); font-size: var(--fs-13); text-align: right; vertical-align: middle; background: var(--ipd-panel); color: var(--ipd-tx); transition: background var(--ipd-t); white-space: nowrap; box-shadow: none; }
 .ipd .ipd-t td:first-child { text-align: left; position: sticky; left: 0; z-index: 1; }
 .ipd .ipd-t td b { font-weight: 600; }
@@ -493,3 +495,8 @@
 .ipd button.ipd-lnk.ipd-mt4 { display: inline-flex; align-items: center; min-height: 40px; margin-block: -6px -10px; }
 .ipd .ipd-foot__k:has(.ipd-fi) { display: flex; align-items: center; }
 .ipd .ipd-fi { display: inline-flex; text-transform: none; letter-spacing: 0; }
+
+/* Task #921 (PR C): the years of IPOs, below the questions: the list comes in last, so it moves nothing above it */
+.ipd .ipd-yearbox { margin-top: 20px; }
+.ipd .ipd-years { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.ipd .ipd-years > li { padding: 6px 0; font-size: var(--fs-14); color: var(--ipd-tx2); }

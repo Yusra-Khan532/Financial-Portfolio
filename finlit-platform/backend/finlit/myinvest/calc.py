@@ -294,7 +294,7 @@ def made_of(shares: Sequence[Dict[str, Any]], funds: Sequence[Dict[str, Any]], e
         tot = sum(vals.values())
         if key == "other" and tot <= 0:
             continue
-        rows.append({"key": key, "label": word, **{k: round(v, 2) for k, v in vals.items()}, "all": round(tot, 2)})
+        rows.append({"key": key, "label": word, **{k: round(v, 2) for k, v in vals.items()}, "all": round(tot, 2), "exact": round(tot, 8)})      # exact: for an amount in rupees (task #957)
     outside = sum(x["all"] for x in rows if x["key"] not in ("indian", "notLoaded"))
     return {"rows": rows, "each": each, "notLoaded": not_loaded, "byType": by_type, "outsideIndianShares": round(outside, 2)}
 
@@ -309,7 +309,7 @@ def macro_sectors(companies: Sequence[Dict[str, Any]], macro_of: Dict[str, Optio
         sec = LISTED_ABROAD if c["abroad"] else (macro_of.get(c["symbol"] or "") or c.get("macro") or NOT_CLASSIFIED)
         for k in ("direct", "funds", "etfs"):
             by[sec][k] += c[k]
-    out = [{"sector": s, **{k: round(v, 2) for k, v in d.items()}, "all": round(sum(d.values()), 2), "named": s not in (LISTED_ABROAD, NOT_CLASSIFIED)} for s, d in by.items()]
+    out = [{"sector": s, **{k: round(v, 2) for k, v in d.items()}, "all": round(sum(d.values()), 2), "exact": round(sum(d.values()), 8), "named": s not in (LISTED_ABROAD, NOT_CLASSIFIED)} for s, d in by.items()]
     return sorted(out, key=lambda x: (not x["named"], -x["all"], x["sector"]))
 
 
@@ -335,6 +335,15 @@ def weighted_mean(values: Sequence[Optional[float]], weights: Sequence[float]) -
     pairs = [(v, w) for v, w in zip(values, weights) if v is not None and w > 0]
     tw = sum(w for _, w in pairs)
     return sum(v * w for v, w in pairs) / tw if pairs and tw else None
+
+
+def held_year(changes: Sequence[Optional[float]], values_now: Sequence[float]) -> Optional[float]:
+    """The 1-year change of a list held in the same quantities all year: what it is worth now over what those quantities were worth a year ago, in %.
+    `changes` are each holding's own 1-year change in %, `values_now` what each is worth today. Averaging the changes by today's value reads too high,
+    because the ones that rose already weigh more (developer file, 25 Dec 2026: +33.4% shown for shares that made +13.3%)."""
+    pairs = [(c, v) for c, v in zip(changes, values_now) if c is not None and v > 0 and c > -100]
+    then = sum(v / (1 + c / 100) for c, v in pairs)
+    return (sum(v for _, v in pairs) / then - 1) * 100 if then else None
 
 
 def word_case(label: Optional[str]) -> Optional[str]:

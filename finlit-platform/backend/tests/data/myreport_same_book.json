@@ -1,0 +1,108 @@
+{
+ "about": "Invented. The Equity portfolio page (portfolioPages/books.ts) and the report (myreport/against.py) read this same list and must agree.",
+ "since": "2026-04-01",
+ "rows": [
+  {
+   "id": "a1",
+   "symbol": "INVA",
+   "owned": true,
+   "qty": 10,
+   "price": 100,
+   "date": "2024-06-03",
+   "pf": "main"
+  },
+  {
+   "id": "a2",
+   "symbol": "INVA",
+   "owned": true,
+   "qty": 10,
+   "price": 200,
+   "date": "2026-05-04",
+   "pf": "main"
+  },
+  {
+   "id": "a3",
+   "symbol": "INVA",
+   "owned": true,
+   "qty": 12,
+   "price": 150,
+   "date": "2026-06-01",
+   "pf": "main",
+   "side": "sell"
+  },
+  {
+   "id": "a4",
+   "symbol": "INVA",
+   "owned": true,
+   "qty": 6,
+   "price": 90,
+   "date": "2025-02-03",
+   "pf": "two"
+  },
+  {
+   "id": "b1",
+   "symbol": "INVB",
+   "owned": true,
+   "qty": 8,
+   "price": 50.25,
+   "date": "2025-08-01",
+   "pf": "two"
+  },
+  {
+   "id": "b2",
+   "symbol": "INVB",
+   "owned": true,
+   "qty": 3,
+   "price": 61.5,
+   "date": "2026-03-30",
+   "pf": "two",
+   "side": "sell"
+  },
+  {
+   "id": "b3",
+   "symbol": "INVB",
+   "owned": true,
+   "qty": 2,
+   "price": 40,
+   "date": "2026-07-01",
+   "pf": "two",
+   "side": "sell"
+  },
+  {
+   "id": "c1",
+   "symbol": "INVC",
+   "owned": true,
+   "qty": 5,
+   "price": 70,
+   "date": "2026-01-05",
+   "pf": "main"
+  },
+  {
+   "id": "c2",
+   "symbol": "INVC",
+   "owned": true,
+   "qty": 9,
+   "price": 75,
+   "date": "2026-07-06",
+   "pf": "main",
+   "side": "sell"
+  }
+ ],
+ "prices": {
+  "INVA": 120,
+  "INVB": 55,
+  "INVC": 80
+ },
+ "booked": 379.5,
+ "left": {
+  "INVA": 14,
+  "INVB": 3,
+  "INVC": 5
+ },
+ "paid": {
+  "INVA": 2140,
+  "INVB": 150.75,
+  "INVC": 350
+ },
+ "gain": -395.75
+}

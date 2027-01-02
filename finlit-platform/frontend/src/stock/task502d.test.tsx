@@ -90,13 +90,13 @@ describe("R9 · One Consolidated/Standalone and Quarterly/Yearly setting that 05
 });
 
 describe("R10 / B5 · Plain tabs", () => {
-  it("no 5px left bar, no '⇆ N views · See N more', no numbers; the chosen tab has its fill and a 2px gold underline", () => {
+  it("no 5px left bar, no '⇆ N views · See N more', no numbers; the chosen tab has its fill and no line under it", () => {
     expect(rule(".co-report :is(.ctabs, .ctabs.ct-highlighted, .own-yr2)")).toMatch(/border-left-width:\s*1\.5px/);
     expect(rule(".co-report .ctabs :is(.ctabs-ic, .ctabs-hint, .ct-more, .ct-n)")).toMatch(/display:\s*none/);
     expect(rule(".co-report .ctabs:not(.ct-key) .ctabs-h")).toMatch(/display:\s*none/);
     const sel = rule('.co-report .ct-list button[aria-selected="true"]');
     expect(sel).toMatch(/background:\s*var\(--s2\)/);
-    expect(sel).toMatch(/box-shadow:\s*inset 0 -2px 0 var\(--gold\)/);
+    expect(sel).toMatch(/box-shadow:\s*none/);
   });
 });
 

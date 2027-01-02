@@ -1,5 +1,6 @@
 // Task #235 (the 18 Nov portfolios pack, B9 and B11): a holding's buys and sales, first in, first out. For one share in one portfolio: buys and sales in date
-// order (buys first on the same date); each sale uses up the earliest buy that still has shares left, then the next; what is left of each buy stays open, and
+// order (buys first on the same date; a buy without a date, as most holdings files give, counts as held before every sale and is used last, task #929:
+// until then a dated sale of such a holding was left out); each sale uses up the earliest buy that still has shares left, then the next; what is left of each buy stays open, and
 // everything the page shows about the holding comes from the open part. Each portfolio keeps its own order; All accounts adds each portfolio's result. Pure
 // sums, no React. Charges, taxes and dividends are not included. Describes; never advice.
 import { DEFAULT_PF, type Holding } from "./portfolio";
@@ -27,13 +28,18 @@ export function ledgerOf(hs: Holding[], symbol: string, pf: string): Ledger {
   const s = symbol.toUpperCase(), mine = hs.filter((h) => h.symbol.toUpperCase() === s && pfOf(h) === pf);
   const buys: BuyFig[] = mine.filter(isBuy).map((row) => ({ row, left: row.qty, sold: 0, by: [] }));
   const sales: SaleFig[] = mine.filter(isSale).map((row) => ({ row, from: [], err: null, cost: null, got: null, gain: null }));
-  const key = (d?: string) => d || "9999-12-31";                                       // a row without a date goes last, in the order it was added
+  const key = (d?: string) => d || "9999-12-31";                                       // a sale without a date goes last, in the order it was added
+  const early = (k: number, d?: string) => (k === 0 && !d ? 0 : 1);                     // a buy without a date: held before every sale (task #929)
   const ev = [...buys.map((b, i) => [0, i, b] as const), ...sales.map((x, i) => [1, i, x] as const)]
-    .sort((a, b) => (key(a[2].row.date) < key(b[2].row.date) ? -1 : key(a[2].row.date) > key(b[2].row.date) ? 1 : a[0] - b[0] || a[1] - b[1]));
+    .sort((a, b) => early(a[0], a[2].row.date) - early(b[0], b[2].row.date) || (key(a[2].row.date) < key(b[2].row.date) ? -1 : key(a[2].row.date) > key(b[2].row.date) ? 1 : a[0] - b[0] || a[1] - b[1]));
   const open: BuyFig[] = [];
   let booked = 0, bookedOk = true;
   for (const [k, , o] of ev) {
-    if (k === 0) { open.push(o as BuyFig); continue; }
+    if (k === 0) {                                                                      // dated buys are used first, those without a date last
+      const b = o as BuyFig, at = b.row.date ? open.findIndex((x) => !x.row.date) : -1;
+      if (at < 0) open.push(b); else open.splice(at, 0, b);
+      continue;
+    }
     const x = o as SaleFig, held = open.reduce((a, b) => a + b.left, 0);
     if (x.row.qty > held + EPS) { x.err = held; continue; }                            // larger than what was held then: left out of every figure
     let need = x.row.qty, cost = 0, costOk = true;

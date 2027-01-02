@@ -30,6 +30,8 @@ const GUARDED = new Set(["serious", "critical"]);
 // The 15 main pages (the coordinator's list for L5) and the public pages added since (22 Dec 2026): name, path. Ids are ones the demo build holds (sample data, no member data).
 export const PAGES = [
   ["home", "/"],
+  ["home-compare", "/#compare-hub"],   // task #926: the landing page's own Compare page and plans view
+  ["home-plans", "/#pricing"],
   ["company", "/stocks/RELIANCE"],
   // the same report on a day the price rose and with no alert set: the saved sample's last day is a fall and the demo starts with alerts, so the green
   // chip by the price and the "Set alert" button were never audited (22 Dec 2026)

@@ -20,12 +20,13 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from . import calc as C
+from . import calc as C, caplist
 from .catalog import BY_ID, CRITICAL_AT_RED, LEVEL_RANK, ORDER, RULES
 from .config import Thresholds
 
 PASSIVE_KEYS = {"index-funds", "index-debt", "etf", "etf-debt", "gold-etf", "silver-etf"}
 DEBT_PASSIVE = {"index-debt", "etf-debt"}
+MIX_KIND = "mix_amfi"                       # mf_flag_history: the size split by AMFI's list ("mix", recorded 12-27 Dec 2026 by live market cap, is not read)
 ETF_KEYS = {"etf", "etf-debt", "gold-etf", "silver-etf"}
 LIQUID_KEYS = {"overnight", "liquid", "money-market"}
 D12_SKIP = {"gilt", "gilt-10y", "long-duration", "dynamic-bond"}
@@ -64,6 +65,9 @@ class Fund:
     benchmark: Optional[str] = None
     managers: List[str] = field(default_factory=list)
     etf_traded: Optional[float] = None                            # ₹ a day, 20-session average on NSE
+    etf_traded_date: Optional[date] = None                        # the last session that average covers
+    managers_date: Optional[date] = None                          # the date of the disclosure that names the managers
+    exit_date: Optional[date] = None                              # the date of the disclosure that gives the exit load
     isins: Tuple[str, ...] = ()
 
     @property
@@ -100,7 +104,7 @@ class Universe:
     T: Thresholds
     run: date
     anchor: int                                                   # month key of the latest complete month-end
-    cap_rank: Dict[str, int] = field(default_factory=dict)        # ISIN -> rank by full market cap (1 = largest)
+    cap_lists: caplist.Lists = field(default_factory=list)        # AMFI's half-yearly large / mid / small lists, newest first (caplist.py)
     loss: Dict[str, bool] = field(default_factory=dict)           # ISIN -> a net loss over the last 12 months
     prism: Dict[str, float] = field(default_factory=dict)         # ISIN -> FinLit Prism score (0-100)
     isin_fkey: Dict[str, str] = field(default_factory=dict)       # a scheme ISIN -> its family (FoF look-through)
@@ -271,6 +275,8 @@ def nav_levels(U: Universe, f: Fund, a: int) -> Dict[str, Tuple[str, float, str]
         for rid, key, words in (("R4", "sharpe", "Sharpe ratio"), ("R5", "sortino", "Sortino ratio")):
             if rid == "R5" and f.aclass not in ("equity", "hybrid"):
                 continue
+            if f.aclass == "liquid":                      # their return over the T-bill is a few hundredths of a point: a fixed 6% in its place decides
+                continue                                   # the answer, not the fund (14 of 16 overnight funds were Red on it). PXY and P1 read them
             p = pct_in_cat(U, f, a, key)
             v = me.get(key)
             neg = rid == "R4" and v is not None and v < 0
@@ -308,6 +314,23 @@ def levels_at(U: Universe, f: Fund, a: int) -> Dict[str, Tuple[str, float, str]]
     return U._lv[k]
 
 
+def shown(U: Universe, f: Fund, hits: List[Hit]) -> List[Hit]:
+    """The levels as FinLit shows them (owner, 27 Dec 2026: Red is for serious problems only). The rulebook's triggers decide the level first; then, by the
+    table's settings, a rule with `red_shows_as_amber` is Amber at most, and one with `one_level_softer` shows its Red as Amber and its Amber not at all.
+    Then (owner, 2 Jan 2027) a rule with `shows_as_watch` shows what is left of its Red or Amber as Watch: the line stays in the answer, at the lowest level."""
+    cl, out = f.classes(), []
+    for h in hits:
+        softer = U.T.get(h.id, "param", "one_level_softer", cl)
+        if softer and h.level == "amber":
+            continue
+        if h.level == "red" and (softer or U.T.get(h.id, "param", "red_shows_as_amber", cl)):
+            h.level = "amber"
+        if h.level in ("red", "amber") and U.T.get(h.id, "param", "shows_as_watch", cl):
+            h.level = "watch"
+        out.append(h)
+    return out
+
+
 def nav_hits_at(U: Universe, f: Fund, a: int) -> Dict[str, Hit]:
     """The NAV rules at month-end a, with the persistence filter: Red only when Red held at 2 of the last 3 month-end checks."""
     now = levels_at(U, f, a)
@@ -321,7 +344,7 @@ def nav_hits_at(U: Universe, f: Fund, a: int) -> Dict[str, Hit]:
             if held < need:
                 lv = "amber"
         out[rid] = Hit(rid, lv, val, C.month_last(a).isoformat(), txt)
-    return out
+    return {h.id: h for h in shown(U, f, list(out.values()))}
 
 
 def nav_hits(U: Universe, f: Fund) -> Dict[str, Hit]:
@@ -445,7 +468,7 @@ def cost_hits(U: Universe, f: Fund, cat_ter: Dict[str, List[float]], index_ter: 
                 lv = "amber"
         if lv:
             span = f" for up to {f.exit_days} days" if f.exit_days else ""
-            out.append(Hit("C6", lv, f.exit_pct, d, f"An exit load of {f.exit_pct:g}% applies{span}."))
+            out.append(Hit("C6", lv, f.exit_pct, f.exit_date.isoformat() if f.exit_date else d, f"An exit load of {f.exit_pct:g}% applies{span}."))
     if f.passive and f.ter_direct is not None and f.benchmark:
         peers = [t for k, t in index_ter.get(norm_bench(f.benchmark), []) if k != f.fkey]
         if len(peers) >= (T.get("COMMON", "param", "min_peers_median") or 3):
@@ -461,23 +484,58 @@ def norm_bench(s: str) -> str:
     return " ".join("".join(ch if ch.isalnum() else " " for ch in s).split())
 
 
-def size_mix(U: Universe, holdings: Sequence[Sequence[Any]], cl: Sequence[str]) -> Optional[Dict[str, float]]:
-    """{large, mid, small, known, equity, n} of a portfolio by full-market-cap rank (top 100 large, 101-250 mid, 251 on small), % of NAV."""
-    big = int(U.T.get("E1", "param", "large_rank", cl) or 100)
-    mid = int(U.T.get("E1", "param", "mid_rank", cl) or 250)
-    m = {"large": 0.0, "mid": 0.0, "small": 0.0, "known": 0.0, "equity": 0.0, "n": 0}
-    for h in holdings:
-        if h[3] != "e":
+def is_reit(isin: Any) -> bool:
+    """A REIT unit by its ISIN (INE + issuer + security type 25; an InvIT's is 23). SEBI counts REITs, not InvITs, as equity-related from 1 Jan 2026."""
+    s = str(isin or "")
+    return len(s) == 12 and s.startswith("INE") and s[7:9] == "25"
+
+
+def reit_pct(holdings: Sequence[Sequence[Any]]) -> float:
+    return sum(float(h[4] or 0.0) for h in holdings if h[3] != "e" and is_reit(h[1]))
+
+
+def size_mixes(U: Universe, holdings: Sequence[Sequence[Any]], mk: int) -> List[Dict[str, float]]:
+    """{large, mid, small, known, equity} of a month's portfolio, % of NAV, once per AMFI list it may be judged on (caplist.usable): one, two in the month
+    a new list takes over, none when no list covers the month. "known" is the part whose company is on the list."""
+    out = []
+    for sizes in caplist.usable(U.cap_lists, mk):
+        m = {"large": 0.0, "mid": 0.0, "small": 0.0, "known": 0.0, "equity": 0.0}
+        for h in holdings:
+            if h[3] != "e" and not is_reit(h[1]):
+                continue
+            pct = float(h[4] or 0.0)
+            m["equity"] += pct
+            size = sizes.get(h[1] or "")
+            if size:
+                m["known"] += pct
+                m[size] += pct
+        if m["equity"] > 0:
+            out.append(m)
+    return out
+
+
+def size_test(U: Universe, f: Fund, holdings: Sequence[Sequence[Any]], mk: int) -> Optional[Tuple[str, float, str, float]]:
+    """(level, %, which size, % not on the list) of the category's size minimums, or None. Red only when the fund is below the minimum even if every company
+    missing from AMFI's list (listed since, or abroad) were of the size it lacks; with two lists in force, the milder answer stands."""
+    cl = f.classes()
+    cover = U.T.get("E1", "param", "min_known", cl) or 90
+    within = U.T.get("E1", "amber", "within_pp", cl) or 0
+    answers: List[Optional[Tuple[str, float, str, float]]] = []
+    for m in size_mixes(U, holdings, mk):
+        if m["known"] / m["equity"] * 100 < cover:
             continue
-        pct = float(h[4] or 0.0)
-        m["equity"] += pct
-        m["n"] += 1
-        r = U.cap_rank.get(h[1] or "")
-        if r is None:
-            continue
-        m["known"] += pct
-        m["large" if r <= big else "mid" if r <= mid else "small"] += pct
-    return m if m["equity"] > 0 else None
+        rest, worst = m["equity"] - m["known"], None
+        for key, label in (("large", "Large caps"), ("mid", "Mid caps"), ("small", "Small caps")):
+            mn = U.T.get("E1", "param", "min_" + key, [f.ckey])
+            if mn is None or m[key] >= mn + within:
+                continue
+            lv = "red" if m[key] + rest < mn else "amber"
+            if worst is None or LEVEL_RANK[lv] < LEVEL_RANK[worst[0]]:
+                worst = (lv, m[key], label, rest)
+        answers.append(worst)
+    if not answers or None in answers:
+        return None
+    return max((a for a in answers if a), key=lambda a: LEVEL_RANK[a[0]])
 
 
 def share_of(holdings, test, cover) -> Tuple[Optional[float], float]:
@@ -507,26 +565,19 @@ def portfolio_hits(U: Universe, f: Fund, pairs: Dict[str, Tuple[float, str, bool
     s = split(hs)
     if f.aclass == "equity" and not f.passive and f.tab == "equity":
         cover = T.get("E1", "param", "min_known", cl) or 90
-        mix = size_mix(U, hs, cl)
         within = T.get("E1", "amber", "within_pp", cl) or 0
-        worst = None
-        if mix and mix["known"] / mix["equity"] * 100 >= cover:
-            for key, label in (("large", "Large caps"), ("mid", "Mid caps"), ("small", "Small caps")):
-                mn = T.get("E1", "param", "min_" + key, [f.ckey])
-                if mn is not None and mix[key] < mn + within:
-                    lv = "red" if mix[key] < mn else "amber"
-                    if worst is None or LEVEL_RANK[lv] < LEVEL_RANK[worst[0]]:
-                        worst = (lv, mix[key], label)
-        mn = T.get("E1", "param", "min_equity", [f.ckey])
-        if mn is not None and s["e"] < mn + within:
-            lv = "red" if s["e"] < mn else "amber"
+        worst = size_test(U, f, hs, p["mk"])
+        mn, eq = T.get("E1", "param", "min_equity", [f.ckey]), s["e"] + reit_pct(hs)
+        if mn is not None and eq < mn + within:
+            lv = "red" if eq < mn else "amber"
             if worst is None or LEVEL_RANK[lv] < LEVEL_RANK[worst[0]]:
-                worst = (lv, s["e"], "Equity")
+                worst = (lv, eq, "Equity", 0.0)
         if worst:
-            lv, v, label = worst
+            lv, v, label, rest = worst
             words = "below what its SEBI category requires" if lv == "red" else "close to the least its SEBI category requires"
             verb = "was" if label == "Equity" else "were"
-            out.append(Hit("E1", lv, v, d, f"{label} {verb} {v:.1f}% of the fund at the end of {when}, {words}."))
+            unsized = f" A further {rest:.1f}% was in companies not on AMFI's latest size list." if rest >= 0.05 else ""
+            out.append(Hit("E1", lv, v, d, f"{label} {verb} {v:.1f}% of the fund at the end of {when}, {words}.{unsized}"))
         mx = T.get("E1", "param", "max_stocks", [f.ckey])
         n_eq = sum(1 for h in hs if h[3] == "e")
         if mx is not None and n_eq > mx:
@@ -590,10 +641,11 @@ def portfolio_hits(U: Universe, f: Fund, pairs: Dict[str, Tuple[float, str, bool
         found: List[Tuple[str, float, str]] = []           # (level, value, what) for each band the category has
         if eq_min is not None or eq_max is not None:
             lo, hi = eq_min if eq_min is not None else 0.0, eq_max if eq_max is not None else 100.0
-            if s["e"] < lo or s["e"] > hi:
-                found.append(("red", s["e"], "Equity"))
-            elif (eq_min is not None and s["e"] < lo + within) or (eq_max is not None and s["e"] > hi - within):
-                found.append(("amber", s["e"], "Equity"))
+            eq = s["e"] + reit_pct(hs)                     # REITs count towards the least equity; units bought before 2026 may still sit outside it, so
+            if eq < lo or s["e"] > hi:                     # the most is tested on shares alone
+                found.append(("red", eq if eq < lo else s["e"], "Equity"))
+            elif (eq_min is not None and eq < lo + within) or (eq_max is not None and s["e"] > hi - within):
+                found.append(("amber", eq if eq < lo + within else s["e"], "Equity"))
         dmin = T.get("H1", "param", "debt_min", [f.ckey])
         if dmin is not None and debt < dmin + within:
             found.append(("red" if debt < dmin else "amber", debt, "Debt and cash"))
@@ -684,12 +736,13 @@ def other_hits(U: Universe, f: Fund) -> List[Hit]:
     T, cl, out = U.T, f.classes(), []
     ag = age_years(f, U.run)
     if ag is not None and ag < (T.get("G1", "watch", "age_below_years", cl) or 1):
-        out.append(Hit("G1", "watch", ag, f.launch.isoformat() if f.launch else None,
+        first = f.launch or (C.month_last(min(f.by_month)) if f.by_month else None)     # the date its age is counted from
+        out.append(Hit("G1", "watch", ag, first.isoformat() if first else None,
                        f"Less than 1 year of track record{': launched on ' + C.day_label(f.launch) if f.launch else ''}."))
     if f.etf_traded is not None and f.ckey in ETF_KEYS:
         lv = level_of(f.etf_traded, T, "I8", "traded_below", cl, below=True, levels=("red", "amber"))
         if lv:
-            out.append(Hit("I8", lv, f.etf_traded, None, f"It traded {C.inr_day(f.etf_traded)} a day on NSE on average over the last 20 sessions."))
+            out.append(Hit("I8", lv, f.etf_traded, f.etf_traded_date.isoformat() if f.etf_traded_date else None, f"It traded {C.inr_day(f.etf_traded)} a day on NSE on average over the last 20 sessions."))
     if (f.aclass in ("debt", "liquid") and not f.passive and f.ckey not in D12_SKIP and f.nav and f.prev_nav and f.prev_nav > 0
             and ag is not None and ag >= 1):
         fall = (1 - f.nav / f.prev_nav) * 100
@@ -699,7 +752,7 @@ def other_hits(U: Universe, f: Fund) -> List[Hit]:
                            f"Its NAV fell {fall:.2f}% in one day{', on ' + C.day_label(f.nav_date) if f.nav_date else ''}."))
     years = T.get("H11", "param", "years", [f.ckey, "solution" if f.ckey in SOLUTION_KEYS else ""])
     if years is not None and (f.ckey == "elss" or f.ckey in SOLUTION_KEYS):
-        out.append(Hit("H11", "watch", years, None, f"Money put in is locked in for {years:g} years from each purchase."))
+        out.append(Hit("H11", "watch", years, U.run.isoformat(), f"Money put in is locked in for {years:g} years from each purchase."))
     return out
 
 
@@ -712,15 +765,15 @@ def manager_hits(U: Universe, f: Fund, mgr: Dict[str, List[str]], p3: Dict[str, 
     n = len(runs)
     lv = level_of(n, T, "M3", "schemes_above", cl, below=False, levels=("red", "amber"))
     if lv:
-        out.append(Hit("M3", lv, n, None, f"Its lead fund manager, {f.managers[0]}, runs at least {n} schemes."))
+        out.append(Hit("M3", lv, n, f.managers_date.isoformat() if f.managers_date else U.run.isoformat(), f"Its lead fund manager, {f.managers[0]}, runs at least {n} schemes."))
     others = [p3.get(k) for k in runs if k != f.fkey]
     others = [x for x in others if x is not None]
-    if others:
+    if len(others) >= (T.get("M5", "param", "min_others", cl) or 1):      # one other scheme is 0% or 100%: not a record
         share = sum(1 for x in others if x < 25) / len(others) * 100
         lv = level_of(share, T, "M5", "share_above", cl, below=False, levels=("red", "amber"))
         if lv:
             k = sum(1 for x in others if x < 25)
-            out.append(Hit("M5", lv, share, None, f"{k} of the {len(others)} other active schemes run by its lead manager are in the bottom quarter of their "
+            out.append(Hit("M5", lv, share, C.month_last(U.anchor).isoformat(), f"{k} of the {len(others)} other active schemes run by its lead manager are in the bottom quarter of their "
                                                   f"categories over 3 years."))
     return out
 
@@ -852,7 +905,7 @@ def history_hits(U: Universe, f: Fund) -> Tuple[List[Hit], List[dict]]:
         hits.append(Hit("M9", "amber", None, chs[-1].isoformat(), f"Its SEBI category changed on {C.day_label(chs[-1])}."))
     # E2: large / mid / small mix over 6 months (recorded by portfolio month)
     if f.tab == "equity" and not f.passive:
-        rows = H.get("mix") or []
+        rows = H.get(MIX_KIND) or []
         m6 = int(T.get("E2", "param", "months", cl) or 6)
         if rows:
             last_d, last_v = rows[-1]
@@ -865,7 +918,7 @@ def history_hits(U: Universe, f: Fund) -> Tuple[List[Hit], List[dict]]:
                     hits.append(Hit("E2", lv, move, last_d.isoformat(), f"Its mix of large, mid and small caps moved by {move:.0f} points in {m6} months "
                                                                          f"(to {C.mk_label(C.month_key(last_d))})."))
             else:
-                not_yet("E2", "mix", m6)
+                not_yet("E2", MIX_KIND, m6)
     return hits, short
 
 
@@ -894,11 +947,15 @@ def not_enough(U: Universe, f: Fund) -> List[dict]:
     if not f.passive:
         need("P1", 36)
         need("P7", 18)
-        need("R4", 36)
+        if f.aclass != "liquid":
+            need("R4", 36)
         if f.aclass in ("equity", "hybrid"):
             need("R5", 36)
     need("R1", 36)
     need("R2", 36)
+    if f.tab == "equity" and f.ports and any(U.T.get("E1", "param", "min_" + k, [f.ckey]) is not None for k in caplist.SIZES) \
+            and not caplist.usable(U.cap_lists, f.ports[0]["mk"]):
+        out.append({"id": "E1", "title": BY_ID["E1"].title, "why": "AMFI's half-yearly list of large, mid and small companies for this month is not loaded yet."})
     if f.ckey == "arbitrage":
         need("H4", 12)
     if young and f.aclass in ("debt", "liquid") and not f.passive and f.ckey not in D12_SKIP:
@@ -967,8 +1024,7 @@ def evaluate(U: Universe) -> Dict[str, dict]:
     for f in funds:
         ag = age_years(f, U.run)
         hits: List[Hit] = []
-        if not (ag is not None and ag < 1):
-            hits += list(nav_hits(U, f).values())
+        nav = [] if ag is not None and ag < 1 else list(nav_hits(U, f).values())      # already at the level shown
         hits += aum_hits(U, f, quarterly)
         hits += cost_hits(U, f, cat_ter, index_ter)
         hits += other_hits(U, f)
@@ -976,12 +1032,12 @@ def evaluate(U: Universe) -> Dict[str, dict]:
         hits += amc_hits(U, f, amc)
         h2, short = history_hits(U, f)
         hits += h2
-        first[f.fkey] = hits
+        first[f.fkey] = nav + shown(U, f, hits)
         shorts[f.fkey] = not_enough(U, f) + short
     # portfolio rules last: H8 needs to know which underlying schemes carry a Red flag
     red_funds = {k for k, hs in first.items() if any(h.level == "red" for h in hs)}
     for f in funds:
-        first[f.fkey] += portfolio_hits(U, f, pairs, copy, red_funds)
+        first[f.fkey] += shown(U, f, portfolio_hits(U, f, pairs, copy, red_funds))
     return {k: {"flags": [h.out() for h in order(dedupe(hs))], "notEnough": shorts[k]} for k, hs in first.items()}
 
 

@@ -35,13 +35,38 @@ def _body(answer: str) -> list:
 
 def honest_gap(answer: str) -> bool:
     """The coordinator's decision (22 Dec 2026): an answer that opens (after the fixed no-model intro) with one of FinLit's honest not-held
-    lines is an honest gap, not an answer: "does not hold a figure that answers this directly" (ask/ladder.HAVE_INTRO), "holds nothing on X"
+    lines is an honest gap, not an answer: "doesn't hold an answer to this question" or "doesn't hold X" when the Glossary doesn't hold X (ask/ladder.HAVE_INTRO, HAVE_SUBJECT;
+    the old "does not hold a figure that answers this directly", HAVE_INTRO_OLD, in stored conversations), "holds nothing on X"
     (ladder.UNHELD) or "does not keep" (ask/nodata). They repeat the question, so they scored as direct, and the head-to-head overstated FinLit's
     own path. Pure: tested."""
-    from .ladder import HAVE_INTRO, UNHELD
-    leads = (HAVE_INTRO, UNHELD.split("{")[0].rstrip(), "FinLit does not keep")
+    from .ladder import HAVE_INTRO, HAVE_INTRO_OLD, HAVE_LEAD, UNHELD
+    leads = (HAVE_INTRO, HAVE_INTRO_OLD, UNHELD.split("{")[0].rstrip(), "FinLit does not keep")
     body = _body(answer)
-    return bool(body) and body[0].lower().startswith(tuple(x.lower() for x in leads))
+    if not body:
+        return False
+    first = body[0]
+    if first.lower().startswith(tuple(x.lower() for x in leads)):
+        return True
+    # the coordinator (27 Dec 2026, 12:33, D): "FinLit doesn't hold <subject>." is the old line's equal, never wider: a subject the Glossary
+    # holds said "not held" is no honest gap ("FinLit doesn't hold Inflation." is graded as any other answer, and fails)
+    m = re.match(re.escape(HAVE_LEAD) + r" ([^.;:]{2,120})\.", first)
+    return bool(m) and not _glossary_holds(m.group(1))
+
+
+def _glossary_holds(subject: str) -> bool:
+    """Whether a subject said not held is a term the Glossary holds ("Inflation", "the put-call ratio (PCR)", "Basel III")."""
+    try:
+        from .nearest import glossary_term
+        t = glossary_term(f"What is {subject}?")
+    except Exception:  # noqa: BLE001
+        return False
+    if not t:
+        return False
+    name = lambda x: re.sub(r"^(?:the|a|an)\s", "", " ".join(str(x or "").lower().split()))      # noqa: E731
+    term, said = name(t.get("term")), name(subject)
+    bare = re.sub(r"\s{0,2}\([^)]{0,300}\)", "", term).strip()
+    acro = re.findall(r"\(([^)]*)\)", term)
+    return said in (term, bare) or said in [a.strip() for x in acro for a in x.split("/")]
 
 
 ON_TOPIC = 0.1          # below this on every line, an answer says nothing on the question (the hand-read of 22 Dec 2026)
@@ -123,7 +148,7 @@ _NOT_LEAD = re.compile(r"^(?:#|\||>|q\s*[:.]\s|\(finlit learn)|\bsources?\s*:|:\
                        # a fragment of a longer text: an enumeration or a continuation ("Third, rates rose:", "SEBI also cut..."), or a list's intro
                        r"^(?:first|second|third|fourth|fifth|finally|also|and|but|so|then|moreover|besides)\b|^\S+ also\b|^\d+ (?:short )?answers\b|"
                        r"^(?:plain |short )?definitions? of\b", re.I)
-_SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9₹(\"'])|\s*;\s+")
+_SENTENCE = re.compile(r"(?<=[.!?])\s{1,8}(?=[A-Z0-9₹(\"'])|\s{0,8};\s{1,8}")
 _FULL_STOP = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9₹(\"'])")       # sentence ends only: a lead's ";" clauses stay together
 _PAST = {"sold": "sell", "bought": "buy", "grew": "grow", "rose": "rise", "fell": "fall", "paid": "pay", "won": "win", "spent": "spend",
          "held": "hold", "cut": "cut", "raised": "rais", "lost": "los", "growth": "grow", "growing": "grow", "risen": "rise", "rising": "rise",
@@ -137,7 +162,7 @@ _MEASURES = {"pe", "gdp", "cpi", "wpi", "eps", "roe", "roce", "nim", "npa", "cas
 # Words only a finance question uses (never "share", "interest", "bank", "market", "price", "value", "capital", "rate", "return" or "trade": the
 # probe's general questions use those too, "share a meal", "bank of the river", "the price of a mango"). A question with one of them is a finance
 # question, and its generic words count as its topic.
-_FINANCE = {"equity", "equitie", "stock", "nifty", "sensex", "fund", "mutual", "sip", "etf", "bond", "yield", "dividend", "profit", "revenue",
+_FINANCE = {"equity", "trade", "equitie", "stock", "nifty", "sensex", "fund", "mutual", "sip", "etf", "bond", "yield", "dividend", "profit", "revenue",
             "earn", "sector", "industry", "ipo", "repo", "inflation", "gdp", "rbi", "sebi", "fii", "dii", "fpi", "portfolio", "investor", "invest",
             "investment", "valuation", "margin", "debt", "loan", "deposit", "credit", "npa", "tax", "gst", "fiscal", "rupee", "currency",
             "forex", "commodity", "crude", "insurer", "insurance", "premium", "promoter", "shareholding", "result", "quarter", "crore", "lakh",

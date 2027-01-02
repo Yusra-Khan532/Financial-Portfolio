@@ -1,0 +1,35 @@
+{
+ "v": 1,
+ "type": "fund",
+ "subject": {
+  "kind": "fund",
+  "id": "122639",
+  "name": "Parag Parikh Flexi Cap Fund"
+ },
+ "private": false,
+ "cells": {},
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "FinLit doesn't hold who manages Parag Parikh Flexi Cap Fund, so it can't say whether that changed."
+  },
+  {
+   "kind": "nothold",
+   "text": "Its managers: the fund house names them in the scheme's monthly factsheet."
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What are Parag Parikh Flexi Cap Fund's top 10 holdings?"
+    },
+    {
+     "text": "How did Parag Parikh Flexi Cap Fund do in market falls?"
+    },
+    {
+     "text": "What is the expense ratio of Parag Parikh Flexi Cap Fund?"
+    }
+   ]
+  }
+ ]
+}

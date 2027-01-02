@@ -1,6 +1,7 @@
 // Shared by the Screener and Company comparison pages: one row per company, filtered and compared in the browser.
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { apiGet } from "./api";
+import { apiGet, apiSend } from "./api";
 import { MINUS, cr, nf } from "./format";
 
 /** FinLit Prism figures on a row (Gold; null when locked, not stored yet or not calculated). prism_state "stored" means a rating row exists, "none" that none does, "error" that the ratings could not be read (task #621 rework). */
@@ -34,6 +35,18 @@ export function useUniverse(enabled = true) {
       return { rows, sample: !!d.sample || rows.some((r) => r.sample), asOf: d.as_of ?? null, prism: d.prism ?? null, listed: d.listed ?? rows.length };
     },
   });
+}
+
+/** The same rows for the named companies only (task #929): a page of a member's shares does not wait for the 5 MB list of every company. */
+export const ROWS_MAX = 2500;
+export async function rowsFor(symbols: string[]): Promise<Row[]> {
+  const list = [...new Set(symbols.map((s) => s.toUpperCase()))].sort().slice(0, ROWS_MAX);
+  if (!list.length) return [];
+  return (await apiSend<{ rows: Row[] }>("POST", "/api/screener/rows", { symbols: list })).rows.map((r) => ({ ...r, name: r.name || r.symbol }));
+}
+export function useRowsFor(symbols: string[], enabled = true) {
+  const key = useMemo(() => [...new Set(symbols)].sort().join(","), [symbols]);
+  return useQuery({ queryKey: ["universe-rows", key], staleTime: 300_000, retry: 1, enabled: enabled && !!key, queryFn: () => rowsFor(key.split(",")) });
 }
 
 export type Metric = {

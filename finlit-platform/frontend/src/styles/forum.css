@@ -85,10 +85,10 @@
 .fo-cp-act { display: flex; gap: 8px; align-items: center; }
 .fo-cp-act .icon-only { width: 42px; padding: 0; }
 .fo-cp-act .icon-only svg { width: 20px; height: 20px; --flic-w: 1.6px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.fo-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 14px 0 16px; overflow-x: auto; scrollbar-width: none; }
-.fo-tabs > * { flex: none; padding: 11px 14px; border: 0; background: none; color: var(--muted); font: 600 var(--fs-14) var(--sans); text-decoration: none; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.fo-tabs { display: flex; gap: 4px; margin: 14px 0 16px; overflow-x: auto; scrollbar-width: none; }
+.fo-tabs > * { flex: none; padding: 11px 14px; border: 0; background: none; color: var(--muted); font: 600 var(--fs-14) var(--sans); text-decoration: none; cursor: pointer; border-radius: var(--ui-r-pill); }
 .fo-tabs > :hover { color: var(--text); }
-.fo-tabs > .on { color: var(--text); border-bottom-color: var(--gold); }
+.fo-tabs > .on, .fo-tabs > .on:hover { background: var(--ui-on-bg); color: var(--ui-on-fg); }
 
 /* discussion list */
 .fo-tl-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }

@@ -15,7 +15,7 @@ from fastapi.responses import Response
 from .causes import CAUSE_TEXT, SYSTEM_CAUSES, cause_of, last_failure, public_reason
 from .due import JobState, sla_status
 from .pause import KEY as PAUSE_KEY, interpret
-from .registry import JOBS_RULE, Job, build_jobs, disabled_reason
+from .registry import JOBS_RULE, Job, build_jobs, disabled_reason, limit_policy
 from .schedule import fmt_ist, ist
 from .resources import WEIGHT_DAYS, WEIGHT_HEADROOM, WEIGHT_PERCENTILE, WEIGHT_RUNS, WEIGHTS_KEY, WEIGHTS_REFRESH_S, calibrate, recent_peaks
 from .signals import BEAT_KEY, CANARY_KEY, FRESH_KEY
@@ -103,6 +103,26 @@ def cpu_top(cpu: Mapping[str, Mapping[str, Any]], n: int = CPU_TOP) -> list:
 
 NEAR_LIMIT_SHARE = 0.70      # a run that used this share of the time limit is "close"
 NEAR_LIMIT_RUNS = 6          # the last runs looked at
+BY_DESIGN_RESERVE = 0.40     # a job that stops itself at --max-minutes ended "by design" while it used at most this share of the time from there to its limit
+
+
+def own_deadline_min(job: Job) -> Optional[float]:
+    """The minutes after which the job stops itself (--max-minutes), when that is its declared behaviour at the limit; None otherwise."""
+    if not (limit_policy(job) or "").startswith("deadline") or "--max-minutes" not in job.args:
+        return None
+    return float(job.args[job.args.index("--max-minutes") + 1])
+
+
+def own_deadline_facts(job: Job, heavy: list, timed_out: bool) -> Dict[str, Any]:
+    """What the note says beside the warning for a job with its own shorter stop (27 Dec 2026: quotes stops itself at 7 of its 10 minutes, exactly 70%,
+    so every full run is noted). It decides nothing about WHEN there is a note. byDesign: every run that raised it ended soon after the job's own
+    deadline (the slice in hand is followed up); a run that hit the limit, or went far past its deadline, is never by design."""
+    own = own_deadline_min(job)
+    if own is None or not heavy:
+        return {}
+    longest = max(heavy) / 60.0
+    by_design = not timed_out and longest <= own + BY_DESIGN_RESERVE * (job.max_runtime_min - own)
+    return {"ownDeadlineMin": own, "byDesign": by_design, "longestMin": round(longest, 1), "leftMin": round(max(job.max_runtime_min - longest, 0.0), 1)}
 
 
 def near_limit(job: Job, runs: list) -> Optional[Dict[str, Any]]:
@@ -119,7 +139,8 @@ def near_limit(job: Job, runs: list) -> Optional[Dict[str, Any]]:
     if not timed_out and not (newest_heavy and len(heavy) >= 2):   # two heavy runs count only while the newest one is still heavy
         return None
     use = max((d for _, d in recent), default=0.0) / limit_s
-    return {"name": job.name, "usePct": int(round(min(use, 1.0) * 100)), "limitMin": job.max_runtime_min, "timedOut": timed_out}
+    return {"name": job.name, "usePct": int(round(min(use, 1.0) * 100)), "limitMin": job.max_runtime_min, "timedOut": timed_out,
+            **own_deadline_facts(job, heavy, timed_out or any(s == "timeout" for s, _ in recent))}
 
 
 STARVED_SHOWN = 5
@@ -368,6 +389,16 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
     # 2,500 had gone (a prune keeping only 500) while every job stayed green
     from .. import stored_coverage
     out["storedCoverage"] = stored_coverage.judge(await stored_coverage.load(store), env, now)
+    # 26 Dec 2026 (task #923, the coordinator): how far the results reader has got through the kept results filings, from its last run's record
+    # (mf_meta "run:results-reader", worker.record_run), numbers only, so its progress needs no query on the server
+    try:
+        from ..resultsread import store as rstore
+        async with store.pool.acquire() as conn:
+            raw = await conn.fetchval("SELECT value FROM mf_meta WHERE key = 'run:results-reader'")
+        out["resultsReader"] = rstore.public_progress(json.loads(raw) if isinstance(raw, str) else (dict(raw) if raw else None))
+    except Exception:   # noqa: BLE001 - a count for the status page never breaks the status page
+        log.warning("results reader progress not read", exc_info=True)
+        out["resultsReader"] = {"at": None, "note": "the results reader's last run could not be read"}
     covered = out["storedCoverage"]["ok"] is not False
     out["healthy"] = bool(alive and db_ok and not overdue and not cred and out["canary"].get("ok") is not False and out["data"].get("dataFresh") is not False
                           and covered)

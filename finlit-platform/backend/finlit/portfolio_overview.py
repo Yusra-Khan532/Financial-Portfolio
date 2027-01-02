@@ -23,10 +23,11 @@ from . import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
-from . import livequote, provider_end
+from . import livequote, provider_end, settled_shares
 from .portfolio_page import member_cache
 from .auth.entitlements import has, sees_all
 from .auth.routes import SYMBOL, Ctx, fail, secure_ctx
+from .normalize.sanity import total_only_of, total_only_text, with_no_sales
 from .prism_screen import PARTS
 from .technical_wording import rating_word
 
@@ -39,7 +40,8 @@ VERSION = 2                    # bump when the shape changes (part of the cache 
 DISCLAIMER = "Information only, not investment advice."
 
 RATIO_KEYS = ("pe", "pb", "roe", "dividend_yield", "debt_to_equity", "market_cap")
-PL_ROWS = ("revenue", "other_income", "operating_profit", "finance_costs", "profit_before_tax", "tax", "net_profit", "eps")
+PL_ROWS = ("revenue", "other_income", "operating_profit", "finance_costs", "profit_before_tax", "tax", "net_profit", "eps",
+           "total_income", "expenses", "depreciation", "exceptional_items")     # the last four are not shown: they tell what the first one is (#940, #944)
 
 
 class OverviewIn(BaseModel):
@@ -58,16 +60,17 @@ _SNAP_SQL = (
     "CASE s.section "
     "WHEN 'summary' THEN jsonb_build_object('quote', j #> '{quote}', "
     "'profile', jsonb_build_object('name', j #> '{profile,name}', 'sector', j #> '{profile,sector}', 'industry', j #> '{profile,industry}', "
-    "'subIndustry', j #> '{profile,subIndustry}', 'marketCapCr', j #> '{profile,marketCapCr}'), "
+    "'subIndustry', j #> '{profile,subIndustry}', 'marketCapCr', j #> '{profile,marketCapCr}', 'marketCapShares', j #> '{profile,marketCapShares}', 'accountsShares', j #> '{profile,accountsShares}'), "
     "'isBank', j #> '{dataQuality,isBank}', 'chosen', j #> '{dataQuality,basis,chosen}', 'statement', j #> '{meta,statement}', "
     "'generatedAt', j #> '{meta,generatedAt}', 'providerAsOf', j #> '{meta,providerAsOf}') "
     "WHEN 'ratios' THEN jsonb_build_object('latest', " + _obj(list(RATIO_KEYS), "latest") + ", 'blanks', j #> '{blanks}') "
-    "WHEN 'financials' THEN jsonb_build_object('yearly', jsonb_build_object('periods', j #> '{yearly,pl,periods}', 'ends', j #> '{yearly,pl,periodEnds}', "
+    "WHEN 'financials' THEN jsonb_build_object('yearly', jsonb_build_object('periods', j #> '{yearly,pl,periods}', 'ends', j #> '{yearly,pl,periodEnds}', 'flagged', j #> '{yearly,pl,flagged}', "
     "'rows', " + _obj(list(PL_ROWS), "yearly,pl,rows") + ", 'equity', j #> '{yearly,bs,rows,total_equity}'), "
-    "'quarterly', jsonb_build_object('periods', j #> '{quarterly,pl,periods}', 'ends', j #> '{quarterly,pl,periodEnds}', "
+    "'quarterly', jsonb_build_object('periods', j #> '{quarterly,pl,periods}', 'ends', j #> '{quarterly,pl,periodEnds}', 'flagged', j #> '{quarterly,pl,flagged}', "
     "'rows', " + _obj(list(PL_ROWS), "quarterly,pl,rows") + ")) END AS part "
     "FROM pick p JOIN snapshots s ON s.symbol = p.symbol AND s.statement = p.statement AND s.section IN ('summary', 'ratios', 'financials') "
-    "CROSS JOIN LATERAL (SELECT s.body::jsonb AS j) x")
+    "CROSS JOIN LATERAL (SELECT s.body::jsonb AS j OFFSET 0) x")     # OFFSET 0: each report is read once. Without it the planner writes the cast into every one of the
+#                                                                     50 figures and reads the whole report again for each (task #929: 102 shares, 1.8 s against 0.1 s)
 
 _PRISM_SQL = ("SELECT DISTINCT ON (symbol) symbol, final, label, status, generated_at, card, "
               "CASE WHEN status = 'NOT RATED' THEN report #> '{rating,notRatedReasons}' END AS reasons "
@@ -125,7 +128,8 @@ def _statement(table: Dict[str, Any], lender: bool) -> Dict[str, Any]:
     if not periods:
         return {"period": None, "periodEnd": None, "available": False, "why": "No profit and loss statement is stored for this company yet."}
     i = len(periods) - 1
-    rows = table.get("rows") or {}
+    table = with_no_sales({**table, "periodEnds": table.get("ends") or []})
+    rows, only = table.get("rows") or {}, total_only_of(table).get(str(periods[i]))
 
     def get(name: str) -> Optional[float]:
         r = rows.get(name)
@@ -138,6 +142,8 @@ def _statement(table: Dict[str, Any], lender: bool) -> Dict[str, Any]:
         v = get(name)
         if name == "operating_profit" and lender:
             out[name] = {"value": None, "why": "Not applicable to banks and lenders: their interest is their business, so there is no operating profit."}
+        elif v is None and name == "revenue" and only:     # task #944
+            out[name] = {"value": None, "why": f"{periods[i]}: {total_only_text(only)}."}
         elif v is None:
             out[name] = {"value": None, "why": f"{label} is not in the {periods[i]} statement."}
         else:
@@ -182,7 +188,9 @@ def holding(sym: str, parts: Dict[str, Any], prism: Optional[Dict[str, Any]], go
     Task #923: after FinEdge's feed ended (finedge_end.py), a company whose results are due and missing carries the results mark (`provider`,
     provider_end.results_mark, SEBI Reg 33), as the stock page's financials do."""
     s, r, f = parts.get("summary") or {}, parts.get("ratios") or {}, parts.get("financials") or {}
-    prof, quote = s.get("profile") or {}, s.get("quote") or {}
+    prof, quote = dict(s.get("profile") or {}), dict(s.get("quote") or {})
+    r = dict(r)
+    old_share = settled_shares.on_parts(prof, quote, r, sym)       # task #935: read straight from the table, so the settled count is laid here
     quote = livequote.overlay(quote, latest) or quote
     lender = bool(s.get("isBank"))
     yearly = f.get("yearly") or {}
@@ -207,6 +215,10 @@ def holding(sym: str, parts: Dict[str, Any], prism: Optional[Dict[str, Any]], go
     def last_end(table: Dict[str, Any]):
         ends = [e for e in (table.get("ends") or []) if e]
         return provider_end._iso_day(ends[-1]) if ends else None
+    if old_share:        # task #935: earnings per old share beside a new price, and no room here for the words
+        for col in out["financials"].values():
+            if isinstance(col.get("eps"), dict):
+                col["eps"] = {"value": None, "why": settled_shares.EPS_OUT.format(old_share)}
     mark = provider_end.results_mark(last_end(f.get("quarterly") or {}), last_end(yearly), today or provider_end.today_ist(),
                                      provider_end.served_day(s))
     if mark:

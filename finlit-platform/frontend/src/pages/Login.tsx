@@ -67,7 +67,7 @@ export function Login() {
     e.preventDefault(); setErr(null); setOfferReset(false);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) return setErr("Enter a valid email address.");
     if (mode === "signup" && !isMobile(mobile)) return setErr("Enter a valid 10-digit Indian mobile number.");
-    if (mode === "signup") { if (!terms) return setErr("Please accept the Terms and Privacy Notice to continue."); register.mutate(); } else login.mutate();
+    if (mode === "signup") { if (!terms) return setErr("Please accept the Terms and Privacy Policy to continue."); register.mutate(); } else login.mutate();
   };
   const setMode = (m: "signin" | "signup") => { setErr(null); setNeedCode(false); setUnverified(false); const p = new URLSearchParams(params); if (m === "signup") p.set("mode", "signup"); else p.delete("mode"); setParams(p, { replace: true }); };
   const busy = login.isPending || register.isPending;
@@ -126,7 +126,7 @@ export function Login() {
                 <PasswordField value={password} onChange={setPassword} autoComplete={mode === "signup" ? "new-password" : "current-password"} hint={mode === "signup"} />
               </>}
               {needCode && <label>Authenticator code<input inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={8} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} autoFocus required /></label>}
-              {mode === "signup" && <label className="chk"><input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} /><span>I agree to the <Link to="/legal/terms" target="_blank">Terms</Link> and <Link to="/legal/privacy" target="_blank">Privacy Notice</Link>. FinLit research is information, not investment advice.</span></label>}
+              {mode === "signup" && <label className="chk"><input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} /><span>I agree to the <Link to="/legal/terms" target="_blank">Terms</Link> and <Link to="/legal/privacy" target="_blank">Privacy Policy</Link>. FinLit research is information, not investment advice.</span></label>}
               {err && <div className="formerr" role="alert">{err}{unverified && <> <button type="button" className="linkbtn" onClick={() => resend.mutate()} disabled={resend.isPending}>Send the link again</button></>}{offerReset && mode === "signin" && <> <Link to={`/forgot-password${email.trim() ? `?email=${encodeURIComponent(email.trim())}` : ""}`}>Reset your password</Link></>}</div>}
               <div className="auth-submit"><button className="btn primary lg" style={{ width: "100%" }} disabled={busy}>{busy ? "One moment…" : mode === "signup" ? "Create account" : needCode ? "Verify and sign in" : "Sign in"}</button></div>
               {mode === "signin" && !needCode && <p className="auth-alt"><Link to={`/forgot-password${email.trim() ? `?email=${encodeURIComponent(email.trim())}` : ""}`}>Forgot your password?</Link></p>}

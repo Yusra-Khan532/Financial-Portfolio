@@ -58,7 +58,7 @@ def test_tega_and_ndtv_debt_to_equity_handling_is_listed():
 
 
 def test_a_clean_report_lists_nothing_and_nothing_is_changed():
-    pl = _t("yearly", ["FY24", "FY25", "FY26"], {"revenue": [100.0, 110.0, 121.0], "net_profit": [10.0, 11.0, 12.0]}, ["2024-03-31", "2025-03-31", "2026-03-31"])
+    pl = _t("yearly", ["FY24", "FY25", "FY26"], {"revenue": [100.0, 110.0, 121.0], "net_profit": [10.0, 11.0, 12.0], "tax": [3.0, 3.3, 3.6]}, ["2024-03-31", "2025-03-31", "2026-03-31"])
     section = {"yearly": {"pl": pl}}
     before = repr(section)
     assert faults.faults_of(section, {"latest": {}, "blanks": {}}) == [] and repr(section) == before

@@ -192,8 +192,8 @@ export type MfSpread = {
   /** task #493: why the funds count the same (C3); the funds with no units left out of every reading (C3); the holdings (folios and plans) behind the rows (C4) */
   basisWhy?: string | null; leftOut?: LeftOut; holdings?: number;
   readings: { together: SpreadReading & { independent: number; of: number; range: [number, number] | null }; underneath: SpreadReading & { stocks: number; inTwoOrMore: number; inTwoOrMoreShare: number };
-    overlap: SpreadReading & { top: { a: number; b: number; pct: number; n: number } | null }; theme: SpreadReading & { theme: string | null; funds: number[] };
-    houses: SpreadReading & { top: string; count: number }; assets: SpreadReading & { equityShare: number } };
+    overlap: SpreadReading & { top: { a: number; b: number; pct: number; n: number } | null; notLoaded?: number; noIsin?: number[]; noIsinPct?: Record<string, number> }; theme: SpreadReading & { theme: string | null; funds: number[] };
+    houses: SpreadReading & { top: string; count: number }; assets: SpreadReading & { equityShare: number | null; notLoaded?: number } };
   mix: { shares: number; sharesUnknown: number; debt: number; other: number };
   size: { Large: number; Mid: number; Small: number; Micro?: number; Other: number };   // FinLit's four sizes (Micro since task #262)
   /** NSE's industries (task #192), largest first; "Listed abroad" and "Not classified" are lines of their own */
@@ -202,7 +202,7 @@ export type MfSpread = {
   trendLocked?: boolean; trend?: MfTrend;
   overlap: { a: number; b: number; pct: number; n: number }[];
   together: { codes: number[]; C: number[][]; weeks: number; from: string | null; to: string | null };
-  coverage: { funds: number; disclosed: number; missing: number[]; notMatched?: number };
+  coverage: { funds: number; disclosed: number; missing: number[]; notMatched?: number; noIsin?: number[]; noIsinPct?: Record<string, number> };
   /** Task #183: the look-through grid. Keys "Macro sector|Large" (or "Sector|Small", "…|Unsized"); w = share of the whole list; every company per cell. */
   lookThrough?: Record<"macro" | "sector", Record<string, { w: number; n: number; stocks: { name: string; symbol: string | null; w: number }[] }>>;
   /** Each NSE sector's macro sector. */

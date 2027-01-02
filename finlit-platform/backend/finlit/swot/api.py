@@ -1,11 +1,13 @@
 """/api/me/portfolio-summary: the AI portfolio summary (SWOT) of the member's OWN holdings (task #551).
 
-    GET   ""           ?kind=mf|eq|combined&horizon=<years>&risk=low|medium|high
+    GET   ""           ?kind=mf|eq|combined|etf&horizon=<years>&risk=low|medium|high
                        the summary: headline, snapshot, S/W/O/T points (each with "How we got this"), worth reviewing first, data notes, checks not
-                       run, data dates and the disclaimer; `tabs` says which views the member has (Overall only when they hold both)
+                       run, data dates and the disclaimer; `tabs` says which views the member has (Overall only when they hold both);
+                       kind=etf (task #929) is the ETF portfolio page's own card and is not one of the `tabs`
     POST  "/feedback"  thumbs up / down or "Report a mistake" on one point, logged with that point's input metrics
 
 Plan rules (the portfolio pages' own): the fund summary is for members with the mutual fund area (Mutual Fund + ETF, combined, Gold, Platinum), the
+ETF summary for the same area, the
 stock summary for the equity area (Equity Portfolio, combined, Gold, Platinum), the Overall view for both. A locked FinLit score is never read: the
 Mutual Fund Score is open to every fund-area member; Prism (the stock score) is not used at all. Every read filters on the signed-in member's id;
 there is no way to ask for another member's holdings.
@@ -34,7 +36,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from ..auth.entitlements import in_area
 from ..auth.routes import Ctx, fail, limit, secure_ctx
 from ..background import spawn
-from . import data, engine, summary, writer
+from . import data, engine, etf, summary, writer
 
 log = logging.getLogger("finlit.swot")
 router = APIRouter(prefix="/api/me/portfolio-summary")
@@ -44,13 +46,14 @@ MODEL_TOKENS = 1600
 DAILY_MODEL_WRITES = 12          # per member: the model rewords at most this many summaries a day; after that the rules' sentences stay
 PLAN_WHY = {
     "mf": ("The mutual fund summary is part of the Mutual Fund + ETF, combined, Gold and Platinum plans.", "mfetf"),
+    "etf": ("The ETF summary is part of the Mutual Fund + ETF, combined, Gold and Platinum plans.", "mfetf"),
     "eq": ("The stock summary is part of the Equity Portfolio, combined, Gold and Platinum plans.", "equity"),
     "combined": ("The overall summary of funds and stocks together is part of the combined, Gold and Platinum plans.", "combined"),
 }
 
 
 def allowed(ctx: Ctx, kind: str) -> bool:
-    if kind == "mf":
+    if kind in ("mf", "etf"):
         return in_area(ctx, "mf")
     if kind == "eq":
         return in_area(ctx, "eq")
@@ -145,14 +148,15 @@ async def _reword(app, key: str, kind: str, shown: Dict[str, Any], hidden: Dict[
 async def summary_for(app, user_id: str, kind: str, goal: Dict[str, Any], model: bool = True) -> Dict[str, Any]:
     """The member's summary of one kind: from the cache when the holdings fingerprint matches, else computed (and the model's wording started)."""
     redis = app.state.store.redis
-    fp = await data.fingerprint(app, user_id)
+    fp = await etf.fingerprint(app, user_id) if kind == "etf" else await data.fingerprint(app, user_id)
     key = cache_key(user_id, kind, goal, fp)
     hit = await _read(redis, key)
     if hit is not None:
         return hit
     mf_in = await data.mf_inputs(app, user_id, goal) if kind in ("mf", "combined") else None
     eq_in = await data.eq_inputs(app, user_id, goal) if kind in ("eq", "combined") else None
-    s = summary.build(kind, mf_in=mf_in, eq_in=eq_in, goal=goal)
+    etf_in = await etf.etf_inputs(app, user_id, goal) if kind == "etf" else None
+    s = summary.build(kind, mf_in=mf_in, eq_in=eq_in, goal=goal, etf_in=etf_in)
     hidden = s.pop("_model", None)
     s["id"] = fp
     s["updatedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -180,7 +184,7 @@ async def _budget(app, user_id: str) -> bool:
 
 
 @router.get("")
-async def get_summary(request: Request, ctx: Ctx = Depends(secure_ctx), kind: Literal["mf", "eq", "combined"] = Query("mf"),
+async def get_summary(request: Request, ctx: Ctx = Depends(secure_ctx), kind: Literal["mf", "eq", "combined", "etf"] = Query("mf"),
                       horizon: Optional[int] = Query(None, ge=0, le=40), risk: Optional[Literal["low", "medium", "high"]] = Query(None)):
     if not allowed(ctx, kind):
         why, plan = PLAN_WHY[kind]
@@ -194,7 +198,7 @@ async def get_summary(request: Request, ctx: Ctx = Depends(secure_ctx), kind: Li
 
 class FeedbackIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    kind: Literal["mf", "eq", "combined"]
+    kind: Literal["mf", "eq", "combined", "etf"]
     id: str = Field(min_length=4, max_length=40, pattern=r"^[0-9a-f]+$")       # the summary's id (its holdings fingerprint)
     pointId: str = Field(min_length=3, max_length=60, pattern=r"^[a-z]+\.[A-Z]\.[a-z_.0-9]+$")
     vote: Literal["up", "down", "report"]

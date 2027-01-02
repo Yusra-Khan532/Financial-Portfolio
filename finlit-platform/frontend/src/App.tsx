@@ -9,6 +9,8 @@ import { UpdateBanner } from "./components/UpdateBanner";
 import { AppShell } from "./components/AppShell";
 import { SearchPalette } from "./components/SearchPalette";
 import { Home } from "./pages/Home";
+import { ReportRoute } from "./myReport/routes";   // task #957: My investments report
+import { PortfolioRoute } from "./portfolioPages/routes";   // task #929: the four portfolio pages, new and earlier behind one switch
 import { primeGlossary } from "./lib/glossaryStore";
 const MarketsToday = lazy(() => import("./pages/MarketsToday").then((m) => ({ default: m.MarketsToday })));
 const SeasonalityPage = lazy(() => import("./p1/season/Seasonality").then((m) => ({ default: m.SeasonalityPage })));   // task #621, pack 03 (p1_season)
@@ -92,6 +94,7 @@ const IpoPage = lazy(() => import("./pages/Ipo").then((m) => ({ default: m.IpoPa
 const BlockBulkDealsPage = lazy(() => import("./pages/BlockBulkDeals").then((m) => ({ default: m.BlockBulkDealsPage })));   // task #751 E1: the deals' Markets page
 const DealsRedirect = lazy(() => import("./pages/Deals").then((m) => ({ default: m.DealsRedirect })));   // /deals -> /markets/block-bulk-deals (tasks #727, #751)
 const IpoAllRedirect = lazy(() => import("./pages/IpoHistory").then((m) => ({ default: m.IpoAllRedirect })));   // task #329: /ipo/all -> /ipo?view=all
+const IpoDocumentPage = lazy(() => import("./pages/IpoDocument"));   // task #927
 const IpoReportPage = lazy(() => import("./pages/IpoReport").then((m) => ({ default: m.IpoReportPage })));
 const StatusPage = lazy(() => import("./pages/Status").then((m) => ({ default: m.StatusPage })));
 const ConcallMonitorPage = lazy(() => import("./pages/ConcallMonitor").then((m) => ({ default: m.ConcallMonitorPage })));
@@ -119,10 +122,6 @@ const WorldDigestPage = lazy(() => import("./pages/WorldDigest").then((m) => ({ 
 const DocumentsPage = lazy(() => import("./pages/Documents").then((m) => ({ default: m.DocumentsPage })));
 const AlertsPage = lazy(() => import("./pages/Alerts").then((m) => ({ default: m.AlertsPage })));
 const BriefPage = lazy(() => import("./pages/Brief").then((m) => ({ default: m.BriefPage })));   // task #831 (FinLit AI D10): the morning brief
-const MfPortfolioPage = lazy(() => import("./pages/MfPortfolio").then((m) => ({ default: m.MfPortfolioPage })));
-const EtfPortfolioPage = lazy(() => import("./pages/EtfPortfolio").then((m) => ({ default: m.EtfPortfolioPage })));
-const HoldingsPage = lazy(() => import("./pages/Holdings").then((m) => ({ default: m.HoldingsPage })));
-const MyInvestmentsPage = lazy(() => import("./pages/MyInvestments").then((m) => ({ default: m.MyInvestmentsPage })));   // task #137
 const ForumPage = lazy(() => import("./pages/Forum").then((m) => ({ default: m.ForumPage })));
 const EtfListPage = lazy(() => import("./pages/Etfs").then((m) => ({ default: m.EtfListPage })));
 const EtfDetailPage = lazy(() => import("./pages/Etfs").then((m) => ({ default: m.EtfDetailPage })));
@@ -132,6 +131,8 @@ const FundListPage = lazy(() => import("./pages/Funds").then((m) => ({ default: 
 const FundDetailPage = lazy(() => import("./mf/report/FundReport").then((m) => ({ default: m.FundReportPage })));   // task #546: the MF report pack
 const FundSimilarPage = lazy(() => import("./pages/FundSimilar").then((m) => ({ default: m.FundSimilarPage })));   // task #473
 const FundComparePage = lazy(() => import("./pages/Funds").then((m) => ({ default: m.FundComparePage })));
+const IpoYearPage = lazy(() => import("./pages/IpoYear").then((m) => ({ default: m.IpoYearPage })));   // task #921 part C
+const FundHousePage = lazy(() => import("./pages/FundHouse").then((m) => ({ default: m.FundHousePage })));   // task #921
 const FundInsightsPage = lazy(() => import("./pages/FundInsights").then((m) => ({ default: m.FundInsightsPage })));
 const SipPulsePage = lazy(() => import("./sippulse/SipPulse").then((m) => ({ default: m.SipPulsePage })));   // task #550
 const Admin = lazy(() => import("./pages/Admin").then((m) => ({ default: m.Admin })));
@@ -189,6 +190,7 @@ export default function App() {
             <Route path="etfs/compare-index-funds" element={<EtfVsIndexPage />} />
             <Route path="etfs/:symbol" element={<EtfDetailPage />} />
             {/* Task #317 (developer file 23): Commodity prices is off the site; its old address goes to India economy (a 301 on the server). */}
+            <Route path="team" element={<Navigate to="/about" replace />} />{/* task #784: the team is on the About page (seo.REDIRECTS) */}
             <Route path="commodities" element={<Navigate to="/macro" replace />} />
             <Route path="fund-score-screener" element={<FundScoreScreener />} />
             <Route path="methodology/mf-score" element={<MfScoreMethod />} />
@@ -198,6 +200,7 @@ export default function App() {
             <Route path="funds/insights" element={<FundInsightsPage />} />
             <Route path="sip-pulse" element={<SipPulsePage />} />
             <Route path="funds/:id" element={<FundDetailPage />} />
+            <Route path="funds/house/:slug" element={<FundHousePage />} />{/* task #921: a fund house and its funds */}
             <Route path="funds/:id/similar" element={<FundSimilarPage />} />
             <Route path="watchlist" element={<WatchlistPage />} />
             <Route path="dcf-calculator" element={<DcfPage />} />
@@ -219,16 +222,19 @@ export default function App() {
             <Route path="xirr-calculator" element={<XirrCalculator />} />
             <Route path="sharpe-ratio-calculator" element={<SharpeRatioCalculator />} />
             <Route path="sortino-ratio-calculator" element={<SortinoRatioCalculator />} />
-            <Route path="my-investments" element={<MyInvestmentsPage />} />
-            <Route path="holdings" element={<HoldingsPage />} />
-            <Route path="mf-portfolio" element={<MfPortfolioPage />} />
-            <Route path="etf-portfolio" element={<EtfPortfolioPage />} />
+            <Route path="my-investments" element={<PortfolioRoute page="all" />} />
+            <Route path="my-investments/report" element={<ReportRoute />} />
+            <Route path="holdings" element={<PortfolioRoute page="equity" />} />
+            <Route path="mf-portfolio" element={<PortfolioRoute page="mf" />} />
+            <Route path="etf-portfolio" element={<PortfolioRoute page="etf" />} />
             <Route path="alerts" element={<AlertsPage />} />
             <Route path="brief" element={<BriefPage />} />
             <Route path="forum/*" element={<ForumPage />} />
             <Route path="ipo" element={<IpoPage />} />
             <Route path="ipo/all" element={<IpoAllRedirect />} />
             <Route path="deals" element={<DealsRedirect />} />
+            <Route path="ipo/year/:year" element={<IpoYearPage />} />{/* task #921: a year of IPOs */}
+            <Route path="ipo/:id/drhp" element={<IpoDocumentPage />} />{/* task #927: the offer document, read on our own page */}
             <Route path="ipo/:id" element={<IpoReportPage />} />
             <Route path="status" element={<StatusPage />} />
             <Route path="concalls" element={<ConcallMonitorPage />} />

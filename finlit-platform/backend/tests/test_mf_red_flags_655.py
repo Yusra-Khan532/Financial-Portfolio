@@ -40,8 +40,12 @@ def fund(fk: str, ckey="large-cap", tab="equity", by=None, **kw) -> engine.Fund:
                        tab=tab, launch=kw.pop("launch", date(2015, 1, 1)), by_month=by if by is not None else navs(84, 0.01, hash(fk) % 1000), **kw)
 
 
-def universe(funds, **kw) -> engine.Universe:
-    return engine.Universe(funds={f.fkey: f for f in funds}, T=config.default_thresholds(), run=RUN, anchor=ANCHOR, **kw)
+def universe(funds, as_written=False, **kw) -> engine.Universe:
+    """as_written: the rulebook's own levels, without the owner's softer ones (27 Dec 2026), for the tests of the triggers themselves."""
+    T = config.default_thresholds()
+    if as_written:
+        T.v = {k: v for k, v in T.v.items() if k[3] not in ("red_shows_as_amber", "one_level_softer", "shows_as_watch")}
+    return engine.Universe(funds={f.fkey: f for f in funds}, T=T, run=RUN, anchor=ANCHOR, **kw)
 
 
 def peers(n=10, ckey="large-cap", tab="equity", monthly=0.01, **kw):
@@ -140,7 +144,7 @@ def aum_series(start: float, monthly: float, n=24) -> dict:
 def test_outflow_rules_count_once_at_the_worst_level_with_the_others_named():
     # NAV up 1% a month; assets down 6% a month: a net outflow over 3, 6 and 12 months, all three past Red
     f = fund("leaky", aum_m=aum_series(5000, -0.06))
-    res = engine.evaluate(universe([*peers(), f]))
+    res = engine.evaluate(universe([*peers(), f], as_written=True))
     fl = flags_of(res, "leaky")
     out = [k for k in fl if k in ("A3", "A4", "A5")]
     assert len(out) == 1 and fl[out[0]]["level"] == "red" and set(fl[out[0]]["alsoCounts"]) == {"A3", "A4", "A5"} - {out[0]}
@@ -171,7 +175,7 @@ def test_hybrid_bands_and_index_fund_cash():
                ports=[{"mk": ANCHOR, "as_of": "2026-11-30", "holdings": holdings([5.5] * 10) + holdings([45.0], "d")}])
     idx = fund("idx", "index-funds", "other", navs(84, 0.01, 6),
                ports=[{"mk": ANCHOR, "as_of": "2026-11-30", "holdings": holdings([9.5] * 10) + [["Cash", None, None, "c", 5.0, None, None]]}])
-    res = engine.evaluate(universe([*hy, low, idx]))
+    res = engine.evaluate(universe([*hy, low, idx], as_written=True))
     h1 = flags_of(res, "hlow")["H1"]
     assert h1["level"] == "red" and h1["critical"] and "Equity was 55.0%" in h1["sentence"]
     assert flags_of(res, "hlow")["H2"]["level"] == "red"                   # 55% gross equity: under the 65% tax line
@@ -183,7 +187,7 @@ def test_hybrid_bands_and_index_fund_cash():
 def test_costs_against_the_category_median_and_the_regular_plan_gap():
     ps = peers(ter_direct=0.6, ter_regular=1.4, ter_date=date(2026, 12, 11))
     dear = fund("dear", ter_direct=1.3, ter_regular=2.4, ter_date=date(2026, 12, 11))
-    fl = flags_of(engine.evaluate(universe([*ps, dear])), "dear")
+    fl = flags_of(engine.evaluate(universe([*ps, dear], as_written=True)), "dear")
     assert fl["C1"]["level"] == "red" and "0.70 percentage points above its category median" in fl["C1"]["sentence"]
     assert fl["C5"]["dataDate"] == "2026-12-11" and fl["C5"]["level"] in ("amber", "red")
 
@@ -245,7 +249,7 @@ def scheme(code, family, plan, category="Equity Scheme - Large Cap Fund", **kw):
 
 def empty_data(schemes):
     return {"schemes": schemes, "monthly": {}, "launch": {}, "ters": {}, "exits": {}, "bench": {}, "managers": {}, "aum_m": {}, "ports": {}, "etf": {},
-            "cap_rank": {}, "loss": {}, "prism": {}, "history": {}}
+            "cap_lists": [], "loss": {}, "prism": {}, "history": {}}
 
 
 def test_the_job_reads_the_direct_growth_option_and_a_one_plan_etfs_only_ter():
@@ -269,17 +273,17 @@ def test_rules_follow_sebis_categorisation_circular_of_26_feb_2026():
     assert T.get("E1", "param", "min_equity", ["multi-cap"]) == 75 and T.get("E1", "param", "max_stocks", ["focused"]) == 30
     # Value fund at 75% equity: under the new 80% floor
     v = fund("val", "value", ports=[{"mk": ANCHOR, "as_of": "2026-11-30", "holdings": holdings([7.5] * 10) + holdings([25.0], "d")}])
-    assert flags_of(engine.evaluate(universe([*peers(), v])), "val")["E1"]["level"] == "red"
+    assert flags_of(engine.evaluate(universe([*peers(), v], as_written=True)), "val")["E1"]["level"] == "red"
     # two sectoral / thematic schemes of one house overlapping above 50%: the SEBI cap applies between them too
     same = holdings([4.0] * 25)
     a = fund("th1", "sectoral-thematic", ports=[{"mk": ANCHOR, "as_of": "2026-11-30", "holdings": same}])
     b = fund("th2", "sectoral-thematic", ports=[{"mk": ANCHOR, "as_of": "2026-11-30", "holdings": same}])
-    assert flags_of(engine.evaluate(universe([a, b])), "th1")["E8"]["level"] == "red"
+    assert flags_of(engine.evaluate(universe([a, b], as_written=True)), "th1")["E8"]["level"] == "red"
     # a Life Cycle Fund's 3% first-year load is SEBI's own, not a flag
     lc = fund("lc", "life-cycle", "solution", exit_pct=3.0, exit_days=365)
-    assert "C6" not in flags_of(engine.evaluate(universe([lc])), "lc")
+    assert "C6" not in flags_of(engine.evaluate(universe([lc], as_written=True)), "lc")
     oe = fund("oe", exit_pct=3.0, exit_days=365)
-    assert flags_of(engine.evaluate(universe([*peers(), oe])), "oe")["C6"]["level"] == "red"
+    assert flags_of(engine.evaluate(universe([*peers(), oe], as_written=True)), "oe")["C6"]["level"] == "red"
 
 
 def test_the_job_is_registered_after_the_nightly_fund_loads_and_has_a_worker_command():
@@ -379,3 +383,34 @@ def test_the_doc_lists_every_rule_finlit_cannot_work_out():
         if g["state"] == "data":
             assert re.search(rf"\b{g['id']}\b", gap_part) or (g["id"].startswith("PX") and "PX3M-PX5Y" in gap_part), g["id"]
     assert "docs/MF-RED-FLAGS.md" in (Path(__file__).resolve().parents[2] / "docs/JOBS.md").read_text()
+
+
+def test_every_flag_carries_the_date_of_the_data_it_rests_on():
+    """#655 asks for the data date on every flag. On 2 Jan 2027 the live run had 508 of 4,518 flags without one: all of I8 (thin ETF trading), M3 (manager
+    load), M5 (manager's record elsewhere) and H11 (lock-in), and G1 / C6 where the launch date or the TER date was missing."""
+    d = empty_data([scheme(1, "etf", "Regular", "Other Scheme - Other ETFs", launch=None), scheme(2, "elss", "Direct", "Equity Scheme - ELSS"),
+                    *[scheme(10 + i, f"m{i}", "Direct") for i in range(12)], scheme(40, "young", "Direct")])
+    d["monthly"] = {**{c: ([SC.month_last(ANCHOR - i) for i in range(48, -1, -1)], [10 * 1.01 ** (48 - i) for i in range(48, -1, -1)]) for c in [2, *range(10, 22)]},
+                    40: ([SC.month_last(ANCHOR - i) for i in range(3, -1, -1)], [10, 10.1, 10.2, 10.3])}
+    d["etf"] = {"INF000000001": 3.0e5}
+    d["managers"] = {f"m{i}": ["A. Rao"] for i in range(12)}
+    d["exits"] = {"m0": "3% if redeemed within 1 year"}
+    d["dates"] = {"etf": {"INF000000001": date(2026, 12, 31)}, "managers": {f"m{i}": date(2026, 11, 30) for i in range(12)},
+                  "exitload": {"m0": date(2026, 12, 20)}}
+    U = job.build_universe(d, config.default_thresholds(), RUN)
+    assert U.funds["etf"].etf_traded_date == date(2026, 12, 31) and U.funds["m0"].managers_date == date(2026, 11, 30)
+    res = engine.evaluate(U)
+    got = {(fk, x["id"]): x["dataDate"] for fk, r in res.items() for x in r["flags"]}
+    assert got[("etf", "I8")] == "2026-12-31"                         # the last session the 20-session average covers
+    assert got[("m0", "M3")] == "2026-11-30"                          # the disclosure that names the manager
+    assert got[("m0", "C6")] == "2026-12-20"                          # the disclosure that gives the exit load, not the TER date
+    assert got[("elss", "H11")] == RUN.isoformat()
+    assert got[("young", "G1")] == SC.month_last(ANCHOR - 3).isoformat()   # no launch date: the first stored month-end its age is counted from
+    assert all(v for v in got.values()), [k for k, v in got.items() if not v]
+
+
+def test_the_managers_record_elsewhere_is_dated_at_the_month_end_of_the_ranks():
+    weak = [fund(f"w{i}", by=navs(84, 0.001, i), managers=["A. Rao"]) for i in range(4)]
+    res = engine.evaluate(universe([*peers(20), *weak, fund("mine", by=navs(84, 0.03, 77), managers=["A. Rao"])], as_written=True))
+    m5 = flags_of(res, "mine")["M5"]
+    assert m5["dataDate"] == SC.month_last(ANCHOR).isoformat()

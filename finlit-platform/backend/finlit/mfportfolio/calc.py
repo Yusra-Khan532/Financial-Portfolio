@@ -147,7 +147,7 @@ def value_holding(h: Dict[str, Any], s: Optional[Dict[str, Any]], data_date: Opt
 
 def summarize(rows: List[Dict[str, Any]], score_locked: bool) -> Dict[str, Any]:
     """Totals over the holdings' rows (as `value_holding` made them, plus the scheme facts). Sums use Decimal; the gain covers only the funds whose cost AND
-    value are both known, and says how many that is. `score` is the value-weighted Health Score when EVERY fund has one, else None with the reason."""
+    value are both known, and says how many that is. `score` is `list_score`: the funds with units and a score, by value."""
     n = len(rows)
     valued = [r for r in rows if r["current"] is not None]
     both = [r for r in valued if r["invested"] is not None]
@@ -194,21 +194,39 @@ def summarize(rows: List[Dict[str, Any]], score_locked: bool) -> Dict[str, Any]:
                           "no_nav": "Your funds have no NAV yet, so no XIRR can be worked out.",
                           "future": "A buy or sale is dated after the latest NAV date, so no XIRR can be worked out yet."}.get(
                               one or "", "No fund has every buy dated and priced, with a NAV, yet: add the dates and buy NAVs to see the XIRR.")
-    if score_locked:
-        out["score"] = {"locked": True, "value": None, "label": None, "why": None}
-    else:
-        finals = [(r["score"]["final"], dec(r["current"]) if r["current"] is not None else Decimal(1)) for r in rows if r.get("score") and r["score"].get("final") is not None and (r["current"] is not None or not valued)]   # followed funds only: every fund counts the same
-        scored = len(finals)
-        n_eff = n if not valued else n - followed       # beside funds that have a value, followed ones stay out of the weighted score
-        left = n - n_eff                                 # task #493 (C3): how many funds with no units the score leaves out, said on the page
-        if n_eff and scored == n_eff and sum(w for _, w in finals) > 0:
-            tot = sum(w for _, w in finals)
-            val = round(float(sum(Decimal(str(f)) * w for f, w in finals) / tot), 1)
-            out["score"] = {"locked": False, "value": val, "label": label_of(val), "why": None, "funds": n_eff, "leftOut": left}
-        else:
-            missing = n_eff - scored
-            out["score"] = {"locked": False, "value": None, "label": None, "funds": scored, "leftOut": left,
-                            "why": f"{missing} of {n_eff} funds {'has' if missing == 1 else 'have'} no score, so a portfolio score is not shown." if n_eff else None}
+    out["score"] = {"locked": True, "value": None, "label": None, "why": None} if score_locked else list_score(
+        [{"key": r.get("code"), "value": r["current"], "followed": bool(r.get("followed")), "score": (r.get("score") or {}).get("final"),
+          "parts": (r.get("score") or {}).get("parts")} for r in rows])
+    return out
+
+
+SCORE_PARTS = ("performance", "risk", "cost", "quality")
+
+
+def list_score(funds: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """The Mutual Fund Score of a list of funds (task #929, change 7): the one function behind the MF portfolio and All my investments, so both pages show
+    the same figure. It counts the funds that have units (a value) AND a score, by value; when no fund has a value, every fund with a score counts the same.
+    `funds`: [{key, value (rupees or None), followed, score, parts}]. The answer says how many it counts (`funds`), which (`counted`), how many funds with
+    units have no score (`noScore`), how many without units it leaves out (`leftOut`), and the share of the valued money it covers (`covers`, %)."""
+    valued = [f for f in funds if f.get("value") is not None and float(f["value"]) > 0]
+    pool = valued or funds
+    left = len([f for f in funds if f not in valued and f.get("followed")]) if valued else 0
+    use = [(f, dec(f["value"]) if valued else Decimal(1)) for f in pool if f.get("score") is not None]
+    none = len(pool) - len(use)
+    out: Dict[str, Any] = {"locked": False, "value": None, "label": None, "why": None, "funds": len(use), "leftOut": left, "noScore": none,
+                           "counted": [f.get("key") for f, _ in use], "parts": None, "byValue": bool(valued), "covers": None}
+    if not use:
+        if pool:
+            out["why"] = f"None of your {len(pool)} funds has a score yet." if len(pool) > 1 else "Your fund has no score yet."
+        return out
+    tot = sum(w for _, w in use)
+    val = round(float(sum(Decimal(str(f["score"])) * w for f, w in use) / tot), 1)
+    parts: Dict[str, Optional[float]] = {}
+    for k in SCORE_PARTS:
+        have = [(Decimal(str(f["parts"][k])), w) for f, w in use if (f.get("parts") or {}).get(k) is not None]
+        parts[k] = round(float(sum(v * w for v, w in have) / sum(w for _, w in have)), 1) if have else None
+    every = sum(dec(f["value"]) for f in valued) if valued else Decimal(len(pool))
+    out.update(value=val, label=label_of(val), parts=parts, covers=round(float(tot / every * 100), 1))
     return out
 
 

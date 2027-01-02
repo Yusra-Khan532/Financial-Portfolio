@@ -16,6 +16,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Tuple
 
+# The company that runs the site, as its certificate of incorporation of 30 Dec 2026 gives it; frontend content/site.ts REGISTERED says the same
+# (tests/test_company_details.py). Never the PAN, the TAN or a director's details.
+COMPANY = {"name": "Bodhvest Ventures Private Limited", "cin": "U66190MP2026PTC089185",
+           "office": "P No 1040, New Adarsh Colony, Jabalpur 482002, Madhya Pradesh, India"}
+RUN_BY = f"FinLit Ventures (FinLit) is run by {COMPANY['name']}, a company registered in India (CIN {COMPANY['cin']}). Registered office: {COMPANY['office']}."
+GRIEVANCE = "Divyanshi Shrivastava"   # who answers complaints, named by the owner on 31 Dec 2026; site.ts REGISTERED.grievance
+GRIEVANCE_LINE = f"Complaints: {GRIEVANCE}, Grievance Officer, contact@finlitventures.com. We acknowledge a complaint within 48 hours and resolve it within one month."
+
 
 @dataclass(frozen=True)
 class PageText:
@@ -23,6 +31,10 @@ class PageText:
     sections: Tuple[Tuple[str, Tuple[str, ...]], ...]    # (the page's own heading for a part, what that part shows)
     examples: Tuple[Tuple[str, str], ...] = ()           # (link text, address) the page leads to
     lists: Tuple[Tuple[str, Tuple[Tuple[str, str, str], ...]], ...] = ()   # a hub's linked lists: (heading, ((name, address, line), ...))
+
+
+# Task #784: the questions at the foot of the About page; a byte-for-byte copy of frontend/src/content/aboutQuestions.json (tests/test_team_784.py)
+ASKED = json.loads((Path(__file__).resolve().parent / "about_questions.json").read_text(encoding="utf-8"))["questions"]
 
 
 def _e(s: str) -> str:
@@ -47,18 +59,37 @@ PATH_LINKS: Tuple[Tuple[str, str, str], ...] = tuple(
     for x in json.loads((Path(__file__).with_name("data") / "learning_paths.json").read_text(encoding="utf-8"))["paths"])
 
 
+# Task #667: the place of the second copy of the database backups, as the privacy notice names it. None: there is no such copy and the text names none.
+# The same line is in frontend/src/content/secondBackup.ts; tests/test_privacy_hosting_700.py keeps the two equal.
+# >>> FILL IN with that one, for example: {"by": "Provider Ltd", "where": "City, Country", "days": 35}
+SECOND_COPY = None
+
+
+def second_copy_text(c) -> Tuple[str, str]:
+    """What it adds to "Who sees it" and to "Where it is stored"."""
+    return ("", "") if not c else (f" {c['by']} also keeps a copy of the database backups.",
+                                   f" Once a day one backup copy is also sent, over an encrypted connection, to storage run by {c['by']} in {c['where']}, and deleted there after {c['days']} days.")
+
+
 TEXT: Dict[str, PageText] = {
     "": PageText(
         "The FinLit home page is the front door to the site's research on Indian stocks and mutual funds. A visitor can look up a company they own, watch a short tour of the live site, see example readings from FinLit Prism and Mutual Fund Score, browse the tools area by area and compare the plans.",
         (
-            ("Check a company you own", ("A search box takes a company's name, with quick picks for Reliance, HDFC Bank, Infosys and ITC.", "Beside it: Start free, See a sample company report and Watch FinLit in 40 seconds, a tour of the live site.", "The line under it reads: Updated after every market close · Information only · Not investment advice.",)),
+            ("Check a company you own", ("A search box takes a company's name, with quick picks for Reliance, HDFC Bank, Infosys and ITC.", "Beside it: Start free, See a sample company report and Watch FinLit in 50 seconds, a tour of the live site.", "The line under it reads: Updated after every market close · Information only · Not investment advice.",)),
+            ("Your research lives in ten places. The answer lives in none.", ("Six everyday research problems, such as scattered tools, funds that are hard to compare and filings that get buried, each next to what FinLit gives instead.",)),
+            ("Every company and fund, scored and explained.", (
+                "FinLit Prism: a company score on 4 Fundamental Areas (Growth, Valuation, Quality, Risk), with 2 Technical Views kept apart, shown on an example of Reliance Industries.",
+                "Mutual Fund Score: one fund score from Performance, Risk, Cost and Quality against similar funds, shown on an example fund; it describes the past, not a forecast.")),
+            ("A score you can trust explains itself.", ("A table sets an AI chatbot rating and a typical platform score beside FinLit Prism and Mutual Fund Score: the method, the sector context, the years of data and how much of the working is shown.",)),
+            ("Your money deserves an answer you can check.", ("FinLit AI beside standard AI chatbots: the documents and data functions its answers come from, and the check of each figure against its source. It describes and does not advise.",)),
+            ("Life gets busy. FinLit watches what you can’t.", ("Example screens of the Advanced stock screener, All my investments, Alerts, Chart builder, Results, News sentiments, Sector Rotation and the Dashboard. The portfolios and the screener's scores on them are examples.",)),
             ("The platform", ("Tools in six areas: Discover, Company 360, Quant Lab, Track & manage, Follow the market, and Learn & connect; pick one to see its tools and their plans.",)),
-            ("FinLit Prism", ("A company score on 4 Fundamental Areas (Growth, Valuation, Quality, Risk), with 2 Technical Views kept apart, shown on an example of Reliance Industries.",)),
-            ("Mutual Fund Score", ("One fund score from Performance, Risk, Cost and Quality against similar funds, shown on an example fund; it describes the past, not a forecast.",)),
-            ("Where would you like to begin?", ("Four starting points, from Small & mid portfolios to Active stock investor, each opening the plan that fits.",)),
-            ("Start free. Add Prism when you need it.", ("A plan table marking each tool as in the plan, in the plan with a limit, not in the plan, or an Add-on.",)),
+            ("Where would you like to begin?", ("Let’s start opens three starting points: Mutual Funds, Equities and Investment Intelligence, each with the tools it leads to.",)),
+            ("Indian stock research tools, compared.", ("On the Compare page: dated side-by-side articles on the kinds of tools Indian investors use, such as stock screeners, broker apps, fund sites and AI chatbots.",)),
         ),
-        (("See a sample company report", "/stocks/RELIANCE"), ("Open FinLit Prism", "/prism/RELIANCE"), ("Open Mutual Fund Score", "/funds/122639"),)),
+        (("See a sample company report", "/stocks/RELIANCE"), ("Open FinLit Prism", "/prism/RELIANCE"), ("Open Mutual Fund Score", "/funds/122639"),),
+        (("Start free. Add Prism when you need it.", (
+            ("Plans and pricing", "/plans", "on the plans view, four starting points, from Small & mid portfolios to Businesses & teams, and a table that marks each tool as included, with a limit, not included or an add-on."),)),)),
     "companies": PageText(
         "The Companies page on FinLit is an A to Z index of the companies listed on India's exchanges. A visitor picks a letter, sees that letter's companies with their symbol and sector, and opens any name to read its full company report. It also links to the company report search, the stock screener and the glossary.",
         (
@@ -472,21 +503,23 @@ TEXT: Dict[str, PageText] = {
     "services": PageText(
         "FinLit's Services page describes five conversations with the FinLit team, from a first investment to a second look at an existing portfolio, each with an Enquire button. It lists the session options, whose prices are still to be announced, introduces the DCF calculator from the Gold plan, and states plainly what the team does not do.",
         (
-            ("Talk to someone about your money.", ("Under the Services label, the opening line runs from a first investment to a portfolio review and offers a first session to anyone unsure which fits.",)),
-            ("Five services", ("Numbered cards for 0 → 1 investing, Wealth planning, Family financial planning, Global investing, and Portfolio review & stock selection, each with a short description.", "Each Enquire button opens a short form, Tell us what you need.",)),
+            ("Talk to someone about investing.", ("Under the Services label, the opening line runs from a first investment to a portfolio review and offers a first session to anyone unsure which fits.",)),
+            ("Five services", ("Numbered cards for 0 → 1 investing, Wealth planning, Family financial planning, Global investing, and Portfolio review & stock research, each with a short description.", "Each Enquire button opens a short form, Tell us what you need.",)),
             ("What a session costs", ("First Session, 1 Month, 3 Months, 6 Months and 1 Year, each with an Enquire button; every price reads Price to be announced.", "A note says the website tools (screener, scores, watchlists) are separate and are on the Plans page.",)),
             ("DCF calculator", ("Labelled Gold tool: it works out a company's value from the cash it is expected to generate, with every step shown, sensitivity grids, reverse DCF, and bear, base and bull cases.", "It links to the DCF calculator, part of the Gold plan.",)),
-            ("What we do not do", ("The team does not pick stocks for anyone or make claims about returns, does not manage money or place trades, and is not registered with SEBI or AMFI.", "Investments in securities markets carry market risks, and money can be lost.",)),
+            ("What we do not do", ("The team does not pick stocks or amounts for anyone or make claims about returns, does not manage money or place trades, and is not registered with SEBI or AMFI.", "Investments in securities markets carry market risks, and money can be lost.",)),
         ),
         (("Plans page", "/plans"), ("DCF calculator", "/dcf-calculator"),)),
     "about": PageText(
-        "The About page introduces FinLit Ventures through the person who leads its research, with their credentials, four cards on what FinLit works on and three working habits, and ends with a link to why FinLit began. It also states that those credentials are not a SEBI registration and that FinLit is not registered with SEBI or AMFI.",
+        "The About page introduces FinLit Ventures through its founder, who leads the research, and its five co-founders with their roles, then four cards on what FinLit works on and three working habits. It also states that the credentials shown are not a SEBI registration and that FinLit is not registered with SEBI or AMFI.",
         (
             ("A small team that likes explaining things.", ("Under the About FinLit label, the page says FinLit is an Indian stock and mutual fund research platform: company filings explained in plain English.",)),
-            ("Who leads the research", ("A portrait and profile of the person who leads FinLit's research, an independent equity investor and researcher, with a LinkedIn link.", "Credentials are listed: B.Tech and a minor in finance from IIT Kanpur, CFA Level I cleared and NISM certified research analyst; the page says these are credentials, not a SEBI registration, and FinLit is not registered with SEBI or AMFI.",)),
+            ("Who leads the research", ("A portrait and profile of Nishant Jain, the founder, who leads FinLit's research: an independent equity investor and researcher, with a LinkedIn link.", "Credentials are listed: B.Tech and a minor in finance from IIT Kanpur, CFA Level I cleared and NISM certified research analyst; the page says these are credentials, not a SEBI registration, and FinLit is not registered with SEBI or AMFI.",)),
+            ("The co-founders", ("Pranshu Mishra: co-founder and Chief Technology Officer (CTO) (JEC, AI Engineer). Chinmay Jain: co-founder and Chief Operating Officer (COO) (NIT Allahabad). Rochak Jain: co-founder and Chief Business Officer (CBO) (IIT Roorkee, IIM Bangalore). Vedant Borse: co-founder and Chief Marketing Officer (CMO) (SCMS Pune). Yusra Khan: co-founder, Product & Analytics (IIT Kanpur).",)),
             ("What we work on", ("Four cards: Research (how a company earns, how much debt it carries and whether the price asks too much), Portfolio thinking (how much sits in each name and what could go wrong together), Explaining, and Beyond India (options abroad, their costs and risks).",)),
             ("Three habits", ("Think for yourself, Keep it simple and Stay steady, each in one line, followed by a button, Why we started FinLit.",)),
             ("Our standards", ("Under How we publish, three cards open the Editorial policy (how figures and readings are made and checked), Corrections (how to report an error and how fixes are dated) and Data sources (every source and how often it is read).",)),   # task #679
+            *((x["q"], (x["a"],)) for x in ASKED),   # task #784: Questions about FinLit Ventures
         ),
         (("Why we started FinLit", "/why-we-exist"), ("Editorial policy", "/editorial-policy"), ("Data sources", "/data-sources"))),
     "why-we-exist": PageText(
@@ -504,6 +537,7 @@ TEXT: Dict[str, PageText] = {
             ("Write to us.", ("Under the Contact label: tell us what you need; a person reads every message, and the team usually replies within one working day.",)),
             ("Send message", ("Fields for Name, Email, Mobile (optional), Subject (optional) and Message, with a Send message button.", "The form checks the entries first, for example a valid email address and a message of at least 10 characters, and shows Message sent once it goes through.",)),
             ("Prefer email?", ("The team's address, contact@finlitventures.com, with links to FinLit on LinkedIn and FinLit on Instagram.", "A note says the team cannot give personal investment advice and asks visitors not to send account numbers or passwords, and that FinLit Ventures is a technology company not registered with SEBI or AMFI.",)),
+            ("Company details", (RUN_BY, GRIEVANCE_LINE)),
         ),
         ()),
     "learn": PageText(
@@ -548,43 +582,73 @@ TEXT: Dict[str, PageText] = {
         ),
         (("Sector Pulse", "/sectors"), ("Rotation corners (glossary)", "/glossary/rotation-corners"), ("Rotation rank (glossary)", "/glossary/rotation-rank"),)),
     "legal/terms": PageText(
-        "FinLit's Terms of use are the conditions for anyone visiting the FinLit Ventures site. They cover who runs it, that its research is information rather than advice, permitted use, how far the data can be relied on, where plans and payments stand, the limit of liability and whom to contact. The page is marked as a draft.",
+        "FinLit's Terms of use are the conditions for anyone visiting the FinLit Ventures site. The page opens with the main points in plain words: who runs it, that its research is information rather than advice, permitted use, how far the data can be relied on and where payments stand. The full terms, in 36 numbered parts, follow.",
         (
-            ("Who we are", ("FinLit Ventures (FinLit) offers investment research information, portfolio reviews and planning conversations through this website.",)),
+            ("Who we are", (RUN_BY, "FinLit offers investment research information, portfolio reviews and planning conversations through this website.",)),
             ("Information, not advice", ("FinLit Ventures is a technology company not registered with SEBI or AMFI, its research is information only and not investment advice, and nothing on the site is an offer, or advice to trade or keep, any security.",)),
             ("Using the site", ("You may use the site for your own personal, lawful purposes, but not scrape it, try to break its security or resell its data.",)),
             ("Accuracy", ("Figures come from company filings and market data providers and pass automated checks before a report is published, but data can still be late, incomplete or wrong and prices may lag the exchange, so the terms ask you to check the company's own filings before acting.",)),
             ("Plans and payments", ("Paid website plans are not on sale yet, sessions and reviews from the Services page are arranged with the team directly, and changes to prices or features are announced before they apply.",)),
             ("Liability", ("As far as the law allows, FinLit is not liable for losses from decisions made using the site.",)),
-            ("Contact", ("Questions go to contact@finlitventures.com.",)),
+            ("Contact", ("Questions go to contact@finlitventures.com.", GRIEVANCE_LINE)),
+            ("The full terms of use", ("The complete document covers accounts and security, permitted and prohibited use, intellectual property, FinLit Prism and the other scoring models, calculators, market data, AI answers, subscriptions, payments, the browser extension, liability, suspension, and changes to the terms.", "Indian law applies, with the courts at Jabalpur, Madhya Pradesh, subject to consumer rights.")),
         ),
-        (("Privacy notice", "/legal/privacy"), ("Research disclosures", "/legal/disclosures"),)),
+        (("Privacy policy", "/legal/privacy"), ("Refund and cancellation policy", "/legal/refunds"), ("Disclaimer", "/legal/disclaimer"),)),
     "legal/privacy": PageText(
-        "FinLit's Privacy notice explains what personal data the FinLit Ventures website collects, why, and what happens to it. It covers counting visits without cookies, Google Analytics only after consent, sign-in, the AI chat, the service providers involved, where data is stored, your rights and how long data is kept. The page is marked as a draft.",
+        "FinLit's Privacy policy explains what personal data the FinLit Ventures website collects, why, and what happens to it. It opens with today's facts in plain words: visit counts without cookies, Google Analytics only after consent, sign-in, the AI chat, the service providers and where data is stored. The full policy follows.",
         (
             ("What we collect", ("Details you give (name, email, mobile, messages) when you contact FinLit, enquire about a service or create an account, plus basic usage data needed to run and secure the site.",)),
             ("Why", ("To reply to you, deliver services, keep the site secure and improve it; consent is asked where the law requires it and can be withdrawn at any time.",)),
             ("Counting visits", ("Page opens are counted on FinLit's own server without cookies or anything that identifies you; your internet address is used for about a minute and not kept, and administrator and automated visits are not counted.",)),
             ("Google Analytics, only if you accept", ("Google Analytics loads only if you choose Accept on the cookie banner, then sets two cookies and receives page, device and approximate location details, never your name, email or account number; Decline or no choice loads nothing from Google, and Cookie settings changes it at any time.",)),
             ("Sign-in", ("You sign in with an email address and a password; only a salted, one-way hash of the password is kept, and administrators also use an authenticator app.",)),
-            ("AI assistant", ("FinLit AI's answers, and Global Desk answers, are built from FinLit's own data, filings and reports, with sources; a question, with what it needs from your account to answer it, is handled on FinLit's own server; the notice asks you not to type personal details or account numbers.",)),
-            ("Who sees it", ("The service providers that help run the site (Amazon Web Services and Cloudflare for hosting, MongoDB Atlas for blog content and form messages, Resend and Amazon Web Services for email, and Google for accepted analytics) process data on FinLit's behalf under their standard terms; personal data is not sold.",)),
-            ("Where it is stored", ("FinLit's server and its databases run on Amazon Web Services in Sydney, Australia, so account data is stored outside India; visits pass through Cloudflare's network, blog content and form messages are kept in MongoDB Atlas, and backups are copied over an encrypted connection to a second FinLit server in Sydney.",)),
-            ("Your rights", ("You can ask to access, correct, export or delete your data, or withdraw consent, by writing to contact@finlitventures.com.",)),
+            ("AI assistant", ("If you use the FinLit AI chat, its answers are built from FinLit's own data, filings and reports, with sources. Your question, the recent messages in that chat and the FinLit data needed to answer it may be sent to an outside AI service, which writes the answer for us. Your name, email, phone number, watchlist, portfolio, alerts and the facts you asked FinLit AI to remember are not sent with it; questions about them are answered on FinLit's own server. The same applies to questions you ask on the Global Desk. Do not type personal details or account numbers into the chat.",)),
+            ("Who sees it", ("The service providers that help run the site (Amazon Web Services and Cloudflare for hosting, MongoDB Atlas for blog content and form messages, Resend and Amazon Web Services for email, an outside AI service, for the FinLit AI chat as described above, and Google for accepted analytics) process data on FinLit's behalf under their standard terms; personal data is not sold." + second_copy_text(SECOND_COPY)[0],)),
+            ("Where it is stored", ("FinLit's server and its databases run on Amazon Web Services in Sydney, Australia, so account data is stored outside India; visits pass through Cloudflare's network, blog content and form messages are kept in MongoDB Atlas, and backups are copied over an encrypted connection to a second FinLit server in Sydney." + second_copy_text(SECOND_COPY)[1],)),
+            ("Your rights", ("You can ask to access, correct, export or delete your data, or withdraw consent, by writing to contact@finlitventures.com.", GRIEVANCE_LINE, RUN_BY, "The company decides why and how your personal data is used.")),   # the page's "Who we are"; a page has ten parts at most
             ("Retention", ("Data is kept only as long as the stated purposes or the law require.",)),
         ),
-        (("Terms of use", "/legal/terms"), ("Research disclosures", "/legal/disclosures"),)),
+        (("Terms of use", "/legal/terms"), ("Cookie policy", "/legal/cookies"), ("Research disclosures", "/legal/disclosures"),)),
+    "legal/cookies": PageText(
+        "FinLit's Cookie policy lists the small files the FinLit Ventures website stores in a browser. It names the one cookie that keeps a member signed in and the two that Google Analytics sets after a visitor accepts them, says that no advertising cookies are used today, and explains how to change the choice later.",
+        (
+            ("The sign-in cookie, always needed", ("Signing in sets one cookie, __Host-fl_session, holding a random code and no name, email address or password; for members it lasts up to 30 days and ends sooner after 7 days without a visit or on signing out.",)),
+            ("Google Analytics, only if you accept", ("Accept on the cookie banner lets Google Analytics set two cookies, _ga and _ga_5LBVRHGNM0, kept for up to a year; Decline, or no choice, sets neither.",)),
+            ("Advertising cookies", ("There are none on the site today, and Google's advertising features are off.",)),
+            ("Your settings", ("Choices such as the light or dark theme, and the cookie choice itself, stay in the browser's own storage, not in a cookie.",)),
+            ("The full cookie policy", ("The policy explains what cookies are, the uses FinLit may make of them, that consent is asked for non-essential cookies where the law requires it, and that a visitor can change or withdraw a choice at any time.",)),
+        ),
+        (("Privacy policy", "/legal/privacy"), ("Terms of use", "/legal/terms"),)),
+    "legal/refunds": PageText(
+        "FinLit's Refund and cancellation policy sets out what happens after a payment to FinLit Ventures. It says which payments can be returned, how a member asks to end a subscription and when that takes effect, how each request is reviewed, and which route an approved refund takes back to the person who paid.",
+        (
+            ("Where things stand today", ("Paid website plans are not on sale yet, so there is no subscription to cancel or renew on the site; sessions and reviews from the Services page are arranged with the team directly, and payment questions go to contact@finlitventures.com.",)),
+            ("The policy", (
+                "Purchases and subscriptions are generally final and non-refundable, except for duplicate payments, verified billing errors, technical failures attributable to FinLit, or where the law requires a refund.",
+                "A cancellation can be requested through the site or by email. It ordinarily takes effect from the next billing cycle, with no refund for the unused part of an active subscription, subject to the law.",
+                "Eligible refund requests are reviewed case by case, and an approved refund ordinarily goes back by the original payment method, in the time the payment gateway or bank takes.",)),
+        ),
+        (("Terms of use", "/legal/terms"), ("Plans", "/plans"),)),
+    "legal/disclaimer": PageText(
+        "FinLit's Disclaimer states what the content of the FinLit Ventures website is for: information, education and analysis. It explains how FinLit Prism and the Mutual Fund Health Score are meant to be read, where data and AI answers can fall short, and that every investment decision remains the reader's own responsibility.",
+        (
+            ("What the content is for", ("Data, research, tools, screeners, calculators, scores and insights are provided strictly for informational, educational and analytical purposes, and none of it is investment advice, financial planning, portfolio management or an offer to trade.",)),
+            ("The scores", ("FinLit Prism, the Mutual Fund Health Score, rankings and AI-generated insights rest on methods, assumptions and data sources that can have limits, errors or changes; they help a reader understand a company or fund, are not a guarantee of performance, and are not meant to be the sole or main basis of a decision.",)),
+            ("Risk", ("Investments are subject to market risks, including possible loss of capital, and past performance does not indicate future results; the page asks readers to check all information themselves and to consult a SEBI-registered investment adviser or another qualified professional before deciding.",)),
+            ("Third-party data", ("FinLit does not guarantee the accuracy, completeness, reliability or timeliness of information obtained from other sources.",)),
+        ),
+        (("Research disclosures", "/legal/disclosures"), ("Terms of use", "/legal/terms"),)),
     "legal/disclosures": PageText(
         "FinLit's Research disclosures page states the limits of the research shown on the site. It says FinLit is not a registered adviser, explains that scores and notes come from fixed software rules, describes the FinLit Prism model and what it cannot do, lists possible conflicts, explains how company logos are used, and repeats the market risk warning.",
         (
-            ("Not a registered adviser", ("FinLit Ventures is a technology company not registered with SEBI or AMFI, and research shown on the site is information only, not investment advice.",)),
+            ("Not a registered adviser", ("FinLit Ventures is a technology company not registered with SEBI or AMFI, and research shown on the site is information only, not investment advice.", f"The same is true of {COMPANY['name']}, the company that runs FinLit.")),
             ("How scores are made", ("Scores, pros and cons, and notes are made automatically by fixed rules from filings and market data, are not reviewed one by one by an analyst and can be wrong or out of date; the FinLit AI chat's answers are built from FinLit's own data, filings and reports, with sources, and can also make mistakes.",)),
             ("Model", ("FinLit Prism, FinLit's only company score, weighs four financial-health parts (Growth & Profitability, Valuation, Quality, Risk), each read against the company's industry group; its two technical views are shown separately and are not part of the score, and the score has not been back-tested against future returns and does not predict them.",)),
             ("Conflicts", ("Team members may own or trade securities discussed on the site, before or after anything is published, and the Portfolio page's realised results from one broker statement are an unaudited record of past trades that says nothing about future returns.",)),
             ("Company names and logos", ("Names, logos and trademarks belong to their owners; a logo appears unchanged beside its company's name only to identify it and implies no endorsement or link, and a company can ask through the contact page to change or remove it.",)),
             ("Risk", ("Investments in securities markets carry market risks, including the loss of your capital, and the page asks you to read all related documents carefully before investing.",)),
         ),
-        (("Terms of use", "/legal/terms"), ("Privacy notice", "/legal/privacy"),)),
+        (("Terms of use", "/legal/terms"), ("Disclaimer", "/legal/disclaimer"), ("Privacy policy", "/legal/privacy"),)),
     "pricing": PageText(
         "FinLit's Plans page sets Free beside Gold, Platinum and the two one-area plans, Mutual Fund + ETF and Equity Portfolio, in one table of tools grouped by area. Visitors open an area to see which tools and limits each plan includes. Paid plans read Launching soon, and anyone can start on Free without a card.",
         (

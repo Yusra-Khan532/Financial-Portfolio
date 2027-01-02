@@ -12,8 +12,8 @@ export type AiModesBody = { outside: boolean; outsideBy: string | null; outsideA
 /** The owner, 22 Dec 2026 (PR #2163): the Privacy notice and the research Disclosures say FinLit AI's answers are built from FinLit's own data and
  *  handled on FinLit's own server, which holds only while outside AI is off. Shown while it is on, and asked before it is switched on, here and in
  *  Console > Feature switches. */
-export const AI_OUTSIDE_WARNING = "The Privacy and Disclosures pages say FinLit AI's answers are built from FinLit's own data and handled on FinLit's own server. "
-  + "Switch outside AI off, or change those pages first.";
+export const AI_OUTSIDE_WARNING = "The Privacy page says that questions in the FinLit AI chat and on the Global Desk may be sent to an outside AI service, and that account data is never sent. "
+  + "Every other feature must stay on Local. Set a daily budget first.";
 /** Asks before outside AI is switched on (true: go ahead). */
 export const confirmOutsideOn = (): boolean => window.confirm(`Switch outside AI on? ${AI_OUTSIDE_WARNING}`);
 const MODES: { id: AiMode; label: string }[] = [{ id: "outside", label: "Outside" }, { id: "local", label: "Local" }, { id: "off", label: "Off" }];

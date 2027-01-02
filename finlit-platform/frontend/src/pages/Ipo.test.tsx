@@ -12,6 +12,8 @@ import { listingMove, timeline } from "../lib/ipo";
 const st = vi.hoisted(() => ({ data: [] as unknown[], gmp: undefined as unknown, board: "" }));
 const HIST = vi.hoisted(() => ({ items: [] as unknown[], asOf: "2026-10-20", updatedAt: null, note: "",
   sources: { issue: { name: "InvestorGain", url: "https://www.investorgain.com/", what: "" }, nse: { name: "NSE", url: null, what: "" }, prices: { name: "NSE", url: null, what: "" } } }));
+// task #927: no offer document is held in these tests (the button has its own: components/ipo/ReadDrhp.test.tsx)
+vi.mock("../lib/ipoDocs", async (orig) => ({ ...(await orig<typeof import("../lib/ipoDocs")>()), useIpoDocIndex: () => ({ data: { docs: {}, notPublic: [] }, isError: false }) }));
 vi.mock("../lib/deals", async (orig) => ({ ...(await orig<typeof import("../lib/deals")>()), useIpoDeals: () => ({ data: undefined, isLoading: true, isError: false }) }));
 vi.mock("../lib/ipo", async (orig) => ({ ...(await orig<typeof import("../lib/ipo")>()), useIpos: () => ({ data: st.data, isLoading: false, isError: false }),
   useGmpRecord: (b: string) => { st.board = b; return { data: st.gmp, isLoading: false, isError: false }; } }));
@@ -123,7 +125,7 @@ describe("What GMP said vs what actually listed (task #307; under the Listed tab
     st.gmp = GMP;
     listedPage(); openGmp();
     fireEvent.click(within(gmpSec()).getByRole("button", { name: "Table" }));
-    expect([...gmpSec().querySelectorAll("thead th")].map((t) => t.textContent)).toEqual(["Issue", "Listed", "GMP said", "Listed vs issue", "Gap", "Subscribed", "Result"]);
+    expect([...gmpSec().querySelectorAll("thead th")].map((t) => t.textContent)).toEqual(["Issue", "Listed", "GMP said", "Listed vs issue", "Gap", "Subscribed", "Result", "Offer document"]);
     const row = (n: string) => within(gmpSec()).getAllByRole("row").find((r) => r.textContent!.startsWith(n))!;
     expect(row("bls").textContent).toContain("+19.3 pts"); expect(row("bls").textContent).toContain("Listed higher");
     expect(row("capd").textContent).toContain("Opened at the +90% cap");

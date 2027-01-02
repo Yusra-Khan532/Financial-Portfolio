@@ -64,7 +64,7 @@ A locked value arrives as `null` and the answer carries `locked: {field: plan}`,
 4. **swap** atomically. Any failure or kill leaves the last good set serving.
 5. **record**: job log, `last_run.json`, Postgres (`record_run`, key `run:refresh-sectors`, visible at `/api/mf/status`), and `GET /api/sectors/status` (date of data, stocks counted, stock files, errors, how the last run ended and why). `/api/jobs/status` shows the job and the dataset "Sector pulse: board date vs expected session".
 
-Result words: `ok`, `unchanged` (the price files are what the live set was built from), `behind` (data older than the latest session: retried after 30, 60, 120 minutes; the reason says what the feed and the download said), `error` (reason in plain words). Exit code 1 for `behind` and `error` so the supervisor retries and, after three, tells the founder.
+Result words: `ok`, `unchanged` (the price files are what the live set was built from), `behind` (data older than the latest session: retried after 30, 60, 120 minutes; the reason says what the feed and the download said), `error` (reason in plain words). Exit code 1 for `behind` and `error` so the supervisor retries and, after three, tells the founder. The latest session is never a weekend day or a listed exchange holiday (`sector_job.trading_day_on_or_before`, with the one list in `finedge_capture.exchange_holidays()`; more days go in `FINEDGE_CAPTURE_HOLIDAYS`): on 26 Dec 2026 the job asked for a session of 25 Dec, called each good build `behind` and built again (#881). A holiday missing from the list is still learnt from the `technicals` job, when Dhan answers.
 
 When there is nothing to show, every route answers 503 `Sector data is not loaded yet: <why>` (job switched off / first run not finished / the last run's own reason), and every page shows that sentence.
 
@@ -171,7 +171,7 @@ A real NSE fetch (the sandbox cannot reach NSE; the refusal path, partial and ti
 | Pages say "Sector data is not loaded yet: the nightly sector job is switched off" | `SECTORS_ENABLED` is not 1 | upload the folder, set it, restart |
 | "... the NSE data folder /data/nse does not exist" | upload not done or mount missing | section 4; check `ls /opt/finlit/data/nse` |
 | `behind`: "NSE's archive refused this server" | NSE blocks the address and the relay is not set or cannot reach NSE | check `EXCHANGE_RELAY_URL`/`AMFI_RELAY_URL` in `.env.aws`, then section 7 |
-| `behind` with "NSE had not published a newer file" | normal before about 19:00 or on a holiday | none; retried automatically |
+| `behind` with "NSE had not published a newer file" | normal before about 19:00, or after a holiday that is not in the list (section 3, "Result words") | none; retried automatically |
 | job state "waiting for memory" | the job needs about 550 MB free (450 + 100 for the site) and something else is using it | none: it starts by itself when memory is free (section 8) |
 | `error`: "The new set was not published (...)" | a check failed; the old set keeps serving | read the reason; run again with `--force` after fixing |
 | a stock shows "Industry not yet classified" | new listing NSE has not classified | picked up when `fetch-nse` can read NSE's website API (it sometimes refuses scripts) |

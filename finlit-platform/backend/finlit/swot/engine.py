@@ -21,11 +21,11 @@ from .metrics import horizon_band, band_words
 QUADS = ("S", "W", "O", "T")
 QUAD_NAMES = {"S": "Strengths", "W": "Weaknesses", "O": "Opportunities", "T": "Threats"}
 # Two decimals for cost and yield figures; one elsewhere.
-DP2 = {"weighted_ter", "weighted_ter_direct_equity", "yield_on_cost", "combined_cost", "debt_to_equity", "interest_cover", "weighted_beta"}
+DP2 = {"weighted_ter", "weighted_ter_direct_equity", "yield_on_cost", "combined_cost", "debt_to_equity", "interest_cover", "weighted_beta", "etf_cost", "etf_ter", "etf_gap", "etf_gap_widest"}
 # Ground rule 3: data older than this is flagged as stale (days).
 STALE_DAYS = {"nav": 7, "price": 7, "returns": 10, "ter": 70, "holdings": 75, "results": 150, "ownership": 150, "screen": 10}
 PAGES = {"fund": "Mutual fund page", "stock": "Stock page", "compare": "Compare", "overlap": "Overlap", "mfportfolio": "Mutual fund portfolio",
-         "holdings": "Equity portfolio", "myinvestments": "All my investments", "funds": "Mutual funds", "sectors": "Sector Pulse", "results": "Results"}
+         "holdings": "Equity portfolio", "myinvestments": "All my investments", "funds": "Mutual funds", "sectors": "Sector Pulse", "results": "Results", "etf": "ETF page", "etfportfolio": "ETF portfolio"}
 
 
 @lru_cache(maxsize=1)
@@ -63,7 +63,7 @@ def threshold_of(rule: Dict[str, Any], band: Dict[str, Any]) -> Any:
         if k == "equity":
             return (band["equity_min"], band["equity_max"])
         return band[k]
-    return t
+    return tuple(t) if isinstance(t, list) else t
 
 
 def compare(v: Optional[float], comp: str, t: Any) -> bool:
@@ -160,8 +160,8 @@ def run(kind: str, metrics: Dict[str, Any], goal: Optional[Dict[str, Any]] = Non
     band = horizon_band(cfg, goal)
     bw = band_words(band)
     limits = cfg["limits"]
-    few_n = limits["few_funds"] if kind == "mf" else limits["few_stocks"] if kind == "eq" else 0
-    few = kind in ("mf", "eq") and 0 < holdings_count < few_n
+    few_n = limits["few_funds"] if kind == "mf" else limits["few_stocks"] if kind == "eq" else limits["few_etfs"] if kind == "etf" else 0
+    few = kind in ("mf", "eq", "etf") and 0 < holdings_count < few_n
     per_quad = limits["points_per_quadrant_combined"] if kind == "combined" else limits["points_per_quadrant"]
     fired: List[Dict[str, Any]] = []
     skipped: List[Dict[str, Any]] = []
@@ -268,9 +268,10 @@ def run(kind: str, metrics: Dict[str, Any], goal: Optional[Dict[str, Any]] = Non
     note = None
     if few:
         note = ("With fewer than 2 funds, overlap, spread and other portfolio checks do not apply, so only Strengths and Weaknesses are shown."
-                if kind == "mf" else "With fewer than 3 stocks, spread and portfolio checks do not apply, so only Strengths and Weaknesses are shown.")
+                if kind == "mf" else "With one ETF, spread and portfolio checks do not apply, so only Strengths and Weaknesses are shown."
+                if kind == "etf" else "With fewer than 3 stocks, spread and portfolio checks do not apply, so only Strengths and Weaknesses are shown.")
     return {"kind": kind, "few": few, "note": note, "points": by_quad, "fired": fired, "review": [_review(p) for p in review],
-            "skipped": _dedupe(skipped), "headline": headline(by_quad), "goalNote": None if goal.get("years") is not None else w.NO_GOAL, "band": band}
+            "skipped": _dedupe(skipped), "headline": headline(by_quad), "goalNote": None if goal.get("years") is not None or kind == "etf" else w.NO_GOAL, "band": band}
 
 
 def _rank_key(p: Dict[str, Any]) -> Tuple:
@@ -351,7 +352,7 @@ def snapshot(kind: str, metrics: Dict[str, Any], count: int) -> Dict[str, Any]:
     """The snapshot line: value, XIRR, number of holdings, equity share, weighted cost (each only when known)."""
     parts = []
     v = metrics.get("portfolio_value", {}).get("value")
-    noun = {"mf": ("fund", "funds"), "eq": ("stock", "stocks"), "combined": ("holding", "holdings")}[kind]
+    noun = {"mf": ("fund", "funds"), "eq": ("stock", "stocks"), "combined": ("holding", "holdings"), "etf": ("ETF", "ETFs")}[kind]
     if v is not None:
         parts.append(f"{w.rupees(v)} in {count} {noun[0] if count == 1 else noun[1]}")
     x = metrics.get("portfolio_xirr", {}).get("value")
@@ -365,4 +366,8 @@ def snapshot(kind: str, metrics: Dict[str, Any], count: int) -> Dict[str, Any]:
     ter = (metrics.get("weighted_ter") or {}).get("value")
     if ter is not None:
         parts.append(f"weighted cost {w.pct(ter, 2)}")
+    if kind == "etf":
+        ter = (metrics.get("etf_cost") or {}).get("value")
+        if ter is not None:
+            parts.append(f"cost {w.pct(ter, 2)} a year")
     return {"text": " · ".join(parts), "value": v, "xirr": x, "equityShare": eqs, "cost": ter, "count": count}

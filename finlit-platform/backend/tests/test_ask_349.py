@@ -346,7 +346,7 @@ async def test_cache_the_tools_payload_is_byte_identical_for_every_kind_of_quest
         payloads.add(json.dumps(client.calls[0]["tools"], ensure_ascii=False))
         systems.add(json.dumps(client.calls[0]["system"], ensure_ascii=False))
     assert len(kinds_seen) >= 6                                                     # the questions really are of different kinds
-    assert len(payloads) == 1 and len(systems) == 1 and payloads == {json.dumps(T.definitions(), ensure_ascii=False)}
+    assert len(payloads) == 1 and len(systems) == 1 and payloads == {json.dumps(T.definitions(account=False), ensure_ascii=False)}   # W1b: the writer's list, never the account tools
     assert any(routing.web_domains(list(k)) for k in kinds_seen)                    # and some of them would have carried allowed_domains before
 
 

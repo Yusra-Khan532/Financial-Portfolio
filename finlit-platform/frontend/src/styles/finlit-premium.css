@@ -93,26 +93,28 @@
    A header row with every column in it (no rowspan above, no colspan in it)
    maps each header to its column; a table with merged headers marks the
    cells itself (CompaniesGrid.tsx).
+   The My investments report (.rpt, task #957) keeps its approved weights: its
+   sorted heading shows an arrow.
    --------------------------------------------------------------------- */
-:where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]),
-:where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]) :is(button, span:not(.sr):not(.sr-only)) { color: var(--gold) !important; }
+:where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]):not(:where(.pf-pages th, .rpt th)),
+:where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]):not(:where(.pf-pages th, .rpt th)) :is(button, span:not(.sr):not(.sr-only)) { color: var(--gold) !important; }   /* tasks #929 and #957: the portfolio pages and the report keep the colour of the heading's group */
 :where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]) { font-weight: 700; }
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(1):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(1),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(2):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(2),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(3):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(3),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(4):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(4),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(5):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(5),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(6):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(6),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(7):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(7),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(8):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(8),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(9):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(9),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(10):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(10),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(11):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(11),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(12):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(12),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(13):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(13),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(14):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(14),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(15):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(15),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(16):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(16),
+:where(.shell) table:not(:where(.rpt table)):not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(1):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(1),
+:where(.shell) table:not(:where(.rpt table)):not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(2):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(2),
+:where(.shell) table:not(:where(.rpt table)):not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(3):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(3),
+:where(.shell) table:not(:where(.rpt table)):not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(4):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(4),
+:where(.shell) table:not(:where(.rpt table)):not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(5):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(5),
+:where(.shell) table:not(:where(.rpt table)):not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(6):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(6),
+:where(.shell) table:not(:where(.rpt table)):not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(7):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(7),
+:where(.shell) table:not(:where(.rpt table)):not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(8):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(8),
+:where(.shell) table:not(:where(.rpt table)):not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(9):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(9),
+:where(.shell) table:not(:where(.rpt table)):not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(10):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(10),
+:where(.shell) table:not(:where(.rpt table)):not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(11):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(11),
+:where(.shell) table:not(:where(.rpt table)):not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(12):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(12),
+:where(.shell) table:not(:where(.rpt table)):not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(13):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(13),
+:where(.shell) table:not(:where(.rpt table)):not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(14):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(14),
+:where(.shell) table:not(:where(.rpt table)):not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(15):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(15),
+:where(.shell) table:not(:where(.rpt table)):not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(16):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(16),
 :where(.shell) td.fp-sort { font-weight: 600 !important; color: var(--text); }
 :where(.shell) td.fp-sort > :is(span, b, a, div, small):not(.sr):not(.sr-only):not(.ssp):not(.sx-cap) { font-weight: 600 !important; }
 

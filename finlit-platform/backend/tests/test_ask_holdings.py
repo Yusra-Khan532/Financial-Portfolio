@@ -259,7 +259,7 @@ async def test_the_weight_matches_the_equity_portfolio_pages_function(app):
 # ------------------------------------------------------------------------------------------------------------------ 6. the whole answer
 
 @pg
-async def test_a_holder_gets_the_block_in_the_note_and_the_relation_event_before_the_words(app):
+async def test_a_holder_gets_the_relation_event_before_the_words_and_the_writer_gets_no_block(app):
     m, uid = await member(app, "hold-6@example.com")
     await closes(app, {"RELIANCE": 2950})
     await put_state(app, uid, [h("RELIANCE", 40, 2400, owned=True)], lists=[{"id": "a", "name": "Energy", "symbols": ["RELIANCE"]}])
@@ -274,9 +274,12 @@ async def test_a_holder_gets_the_block_in_the_note_and_the_relation_event_before
     tags = dict(ev)["relation"]["tags"]
     assert [t["text"] for t in tags] == ["You hold this", "On your watchlist", "Alert set"]
     assert tags[0]["tip"] == "40 shares · 100.0% of your Equity portfolio by value (close 21 Nov 2026)"
+    # WRITER W1b (24 Dec 2026): account data stays home. The block was sent with the question (task #349 PR 4); the member still gets their
+    # tags above, built here, but nothing of the relation reaches the outside writer: not in the question's turn, nor anywhere in the request.
     text = sent(client)
-    assert "<member_relation company=\"RELIANCE\">\n- Equity portfolio: 40 shares; ₹1,18,000 at ₹2,950 (close 21 Nov 2026)" in text
-    assert "</member_relation>\n" + mine.INSTRUCTION in text and text.endswith("how is reliance doing?")
+    assert text.endswith("how is reliance doing?") and "<member_relation" not in text and mine.INSTRUCTION not in text
+    whole = json.dumps(client.calls[0], default=str)
+    assert not [v for v in ("member_relation", "40 shares", "1,18,000", "2,400", "'Energy'", "Watchlist '", "Alert set", "₹3,000", "get_my_") if v in whole]
     assert client.calls[0]["system"][0]["text"] == service.SYSTEM                 # never in the system prompt (the provider's cache)
 
 

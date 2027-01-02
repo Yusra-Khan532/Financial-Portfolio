@@ -17,6 +17,8 @@ import type { IpoRow } from "../lib/ipoHistory";
 const st = vi.hoisted(() => ({ data: [] as unknown[], gmp: undefined as unknown }));
 const HIST = vi.hoisted(() => ({ items: [] as unknown[], asOf: "2026-10-20", updatedAt: null, note: "",
   sources: { issue: { name: "InvestorGain", url: "https://www.investorgain.com/", what: "" }, nse: { name: "NSE", url: null, what: "" }, prices: { name: "NSE", url: null, what: "" } } }));
+// task #927: no offer document is held in these tests (the button has its own: components/ipo/ReadDrhp.test.tsx)
+vi.mock("../lib/ipoDocs", async (orig) => ({ ...(await orig<typeof import("../lib/ipoDocs")>()), useIpoDocIndex: () => ({ data: { docs: {}, notPublic: [] }, isError: false }) }));
 vi.mock("../lib/deals", async (orig) => ({ ...(await orig<typeof import("../lib/deals")>()), useIpoDeals: () => ({ data: undefined, isLoading: true, isError: false }) }));
 vi.mock("../lib/ipo", async (orig) => ({ ...(await orig<typeof import("../lib/ipo")>()), useIpos: () => ({ data: st.data, isLoading: false, isError: false }),
   useGmpRecord: () => ({ data: st.gmp, isLoading: false, isError: false }) }));
@@ -166,7 +168,7 @@ describe("sorting (developer files 28 and 29; the pack's columns since task #716
   it("Listed in the last 30 days: every column sorts, highest or newest first, reversed on the second press, blanks last", () => {
     page("/ipo?tab=listed");
     const names = () => [...document.querySelectorAll(".ipd-t tbody .ipd-nm__n")].map((e) => e.textContent);
-    expect([...document.querySelectorAll(".ipd-t thead th")].map((t) => t.textContent!.replace(/ [↓↑]$/, ""))).toEqual(["Company", "Listed", "Issue price", "Listing price", "Listing gain", "GMP said", "Subscribed", "Issue size"]);
+    expect([...document.querySelectorAll(".ipd-t thead th")].map((t) => t.textContent!.replace(/ [↓↑]$/, ""))).toEqual(["Company", "Listed", "Issue price", "Listing price", "Listing gain", "GMP said", "Subscribed", "Issue size", "Offer document"]);
     expect(names()).toEqual(["Beta Listed", "Alpha Listed"]);                                    // newest listing first
     fireEvent.click(screen.getByRole("button", { name: /^Issue size/ }));
     expect(names()).toEqual(["Alpha Listed", "Beta Listed"]);                                    // a blank goes last
