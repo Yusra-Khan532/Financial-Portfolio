@@ -26,7 +26,7 @@ const NEW = ([["sales_fy", "Sales FY", "Cr"], ["sales_fy1", "Sales FY-1", "Cr"],
 const st = vi.hoisted(() => ({ on: true, runs: [] as { query: string }[] }));
 const ratiosData = () => ({ ratios: st.on ? [...TODAY, ...NEW] : TODAY, aliases: st.on ? 1600 : 1526, examples: [], limits: { chars: 2000, export: false, conditions: 30, rows: null }, recentResults: { available: false },
   operators: [], plan: "silver", total: 5813, withReport: 5000, defaultColumns: ["market_cap", "price"], ...(st.on ? { p2Compare: true } : {}) });
-vi.mock("../../lib/auth", () => ({ useAuth: () => ({ user: { id: "u1" } }) }));
+vi.mock("../../lib/auth", () => ({ useAuth: () => ({ user: { id: "u1" } }), useAuthMaybe: () => null }));
 vi.mock("../../lib/demo", () => ({ DEMO: false }));
 vi.mock("../../lib/ui", () => ({ useUI: () => ({ toast: vi.fn(), upgrade: vi.fn() }), TIER: { basic: { n: "Free", ic: "sprout" }, silver: { n: "Silver", ic: "medal" }, gold: { n: "Gold", ic: "crown" } } }));
 vi.mock("../../lib/query", async (orig) => ({

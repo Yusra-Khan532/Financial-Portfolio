@@ -6,6 +6,7 @@ import { Gate, LockTier, OpenAccess } from "../components/Gate";
 import { useReportBasis, useReportPeriod } from "../lib/reportView";
 import { Info } from "../components/Info";
 import { PriceChart } from "../charts/PriceChart";
+import { usePriceLevels } from "../alerts2/AddAlert";   // task #958
 import { IntradayChart } from "../charts/IntradayChart";
 import { RsiGauge, Spark } from "../charts/Small";
 import { ChartHelp } from "../components/ChartHelp";
@@ -122,6 +123,7 @@ export function PriceSection({ s, symbol, ratios }: { s: Summary; symbol: string
   const [intra, setIntra] = useState<IntradayRange | null>(null);
   const [ind, setInd] = useState({ e50: true, e200: false, vol: true });
   const [view, setView] = useState<PriceView>("line");
+  const levels = usePriceLevels(symbol);   // task #958: the member's own price alerts as dashed lines; none while the feature is off
   const [meas, setMeas] = useState<{ on: boolean; out: string | null }>({ on: false, out: null });   // task #659 E24: Measure, the change between two clicks
   const { has, upgrade } = useUI();
   const { user } = useAuth();
@@ -169,7 +171,8 @@ export function PriceSection({ s, symbol, ratios }: { s: Summary; symbol: string
           {intra ? <IntradayBody q={iq} data={idata} showVol={e("vol", ind.vol)} chg={chg} view={candles ? "candles" : "line"} /> : <>
           {isLoading && <div className="skeleton" style={{ height: 340 }} />}
           {isError && <p className="muted">Price history is unavailable right now.</p>}
-          {data && series && c.length > 1 && <PriceChart data={data} min={470 + room.px} showEma50={e("e50", ind.e50)} showEma200={e("e200", ind.e200)} showVol={e("vol", ind.vol)} candles={candles} measure={meas.on} onMeasure={(out) => setMeas((m) => ({ ...m, out }))} />}
+          {data && series && c.length > 1 && <PriceChart data={data} min={470 + room.px} showEma50={e("e50", ind.e50)} showEma200={e("e200", ind.e200)} showVol={e("vol", ind.vol)} candles={candles} measure={meas.on} onMeasure={(out) => setMeas((m) => ({ ...m, out }))} levels={levels} />}
+          {data && series && levels.length > 0 && <p className="faint" style={{ fontSize: "var(--fs-12)", margin: "10px 0 0" }}>Dashed lines are the price alerts you have set.</p>}{/* task #958 */}
           {meas.on && meas.out && <p className="pc-meas" role="status">{meas.out}</p>}
           {data && !data.complete && <p className="faint" style={{ fontSize: "var(--fs-12)", margin: "10px 0 0" }}>History for this company starts {data.startsAt ? dateIN(data.startsAt, { month: "short", year: "numeric" }) : "later"}, so this range is shorter than {range}.</p>}
           {data && <div className="legend"><span className={"chip " + ((chg ?? 0) >= 0 ? "up" : "down")}>{signed(chg)} since {c.length ? dateIN(series!.t[0]) : "the start"}, price only</span>{candles ? <CandleKey /> : <span><i className="ln" style={{ background: "var(--line)" }} />Close</span>}{e("e50", ind.e50) && <span><i className="ln" style={{ background: "var(--c2)" }} />EMA 50</span>}{e("e200", ind.e200) && <span><i className="ln" style={{ background: "var(--c3)" }} />EMA 200</span>}{e("vol", ind.vol) && VOL_KEY(candles ? "candles" : "line")}{data.provisionalLastBar && <span className="faint">Latest bar is the live quote</span>}</div>}

@@ -382,6 +382,8 @@ growing after 30 days). Above 50 MB a month at about 130 answers a day, so it st
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
 | `member_brief` (migration `310_member_brief.sql`): one row per member and weekday with something new: the brief's lines (companies, figures, source links; nothing the member typed) | new table; measured about 830 bytes a row stored (1,000 members, 21 lines each on a local copy); for 1,000 such members about 0.2 GB a year (not measured live) | the database | `DROP TABLE member_brief` and revert the PR |
+| `alert_rules`, `alert_rule_state`, `alert_automatic`, `alert_settings`, `whatsapp_contacts`, `alert_events`, `alert_messages`, `alert_message_events`, `alert_weekly`, `company_news`, `company_news_filings`, `community_posts`, `alert_options`, `alert_testers` (migrations 380 and 381, task #958) | new tables, empty while the switch `alerts_v2` is off; about 1 kB for each sent alert; a removed alert goes after 30 days; a member's rows go with the account (`ON DELETE CASCADE`) | the database | `backend/finlit/alerts2/undo.sql`, by hand and after a backup; today's `alerts` table is never changed by it |
+| Redis `alerts2:base:<day>`, `alerts2:done:<message>`, `alerts2:told:<cause>:<day>` | the 52-week range and usual volume of the names with an alert (about 150 bytes a name), and small marks | Redis | expire on their own (20 hours to 3 days) |
 | `member_trend_alert` (same migration): one short row per member, company, quarter and measure already alerted | new table | the database | `DROP TABLE member_trend_alert` |
 | `notifications` rows of kind `brief` and `trend` | one a member a morning, plus one per trend break | the existing bell table | the member clears them |
 
