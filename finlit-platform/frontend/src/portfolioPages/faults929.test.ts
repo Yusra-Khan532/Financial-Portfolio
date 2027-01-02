@@ -4,7 +4,9 @@
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { dataOf, draw, type Drawn } from "./__fixtures__/draw";
 import { made, type Made } from "./__fixtures__/made";
+import { search } from "./files";
 import type { PageKey } from "./types";
+import { askAgain } from "./usePageData";
 
 beforeAll(() => {
   window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as unknown as typeof window.matchMedia;
@@ -118,5 +120,45 @@ describe("all four pages", () => {
   });
   it("S6: counts and grammar follow the number", () => {
     for (const n of [1, 2]) for (const p of ["all", "equity", "mf", "etf"] as const) { const t = show(p, { n, funds: n, etfs: n }).text(); expect(t, p).not.toMatch(/(?<![\d.,])1 (shares|funds|ETFs|sizes|sectors|companies|holdings|things)\b(?! (hold|to))|same than|(?<![\d.,])[2-9] (share|fund|ETF|company)\b(?![- ’'])/); }
+  });
+});
+
+// The live check of 1 Jan 2027: the latest prices did not come, and the page asked the member for buy prices that were there.
+describe("when the latest prices did not come", () => {
+  const noPrices = (m: M) => { any(m.all.first.parts.all).shares.forEach((s: { price: unknown; chg1d: unknown }) => { s.price = null; s.chg1d = null; }); any(m.equity.first.parts.overview).holdings.forEach((h: { price: unknown; changePct: unknown }) => { h.price = null; h.changePct = null; }); };
+  const row = (d: Drawn, name: string) => [...d.root.querySelectorAll("tr")].find((r) => r.textContent?.trim().startsWith(name))!;
+  it("All my investments shows what was paid, says the prices are missing and does not ask for buy prices", () => {
+    const r = row(show("all", FULL, "", "all", noPrices), "Shares").textContent!;
+    expect(r).toContain("Prices not loaded"); expect(r).not.toContain("Add prices"); expect(r).toMatch(/9 held₹[\d,]+–/);
+    expect(row(show("all", FULL), "Shares").textContent).not.toContain("not loaded");
+  });
+  it("the total says what it covers, and no kind gets a part of a total that is not whole", () => {
+    const d = show("all", FULL, "", "all", noPrices), lab = d.root.querySelector(".hcv .lab")!.textContent!;
+    expect(lab).toMatch(/on \d+ of 18/); expect(d.root.querySelector(".sc .sc-h")!.textContent).toMatch(/on \d+ of 18/);
+    const inv = (n: string) => Number((row(d, n).querySelectorAll("td, th")[1].textContent!.match(/₹([\d,]+)/) ?? ["", "0"])[1].replace(/,/g, ""));
+    expect(Math.abs(inv("Shares") + inv("Mutual funds") + inv("ETFs") - inv("All together"))).toBeLessThan(3); expect(inv("Shares")).toBeGreaterThan(0); expect(row(d, "ETFs").textContent).not.toMatch(/\d%(?= of all)|100%/); expect(d.text()).toContain("without 9 holdings whose latest price could not be loaded just now");
+    const w = show("all", FULL); expect(w.root.querySelector(".hcv .lab")!.textContent).not.toMatch(/ of 18/); expect(w.text()).not.toContain("could not be loaded just now");
+  });
+  it("a share that really has no buy price still gets the button", () => {
+    expect(row(show("all", { ...FULL, bare: "price" }), "Shares").textContent).toContain("Add prices");
+  });
+  it("Equity portfolio: no line asks the member to add anything, and the invested money stays", () => {
+    for (const o of [{ n: 9 }, { n: 1 }]) { const t = show("equity", o, "portfolio", "shares", noPrices).text(); expect(t).not.toMatch(/Add price|needs buy prices|No buy prices yet|with a quantity/); expect(t).toMatch(/Invested ?₹[\d,]+/); }
+  });
+  it("some prices missing: the gain says which holdings it covers", () => {
+    const t = show("equity", { n: 9 }, "portfolio", "shares", (m) => { any(m.equity.first.parts.overview).holdings[0].price = null; }).text();
+    expect(t).toContain("on 8 of 9"); expect(t).not.toMatch(/Add prices|8 with a quantity/);
+  });
+  it("a part the busy server did not give is asked for again a few times; a locked or complete one is not", () => {
+    const a = (failed: object, parts: object = {}) => ({ page: "equity", part: "first", at: "", parts, failed }) as never;
+    expect(askAgain(a({ overview: { status: "error", why: "" } }), 1)).toBe(20_000); expect(askAgain(a({ overview: { status: "error", why: "" } }), 6)).toBeNull();
+    expect(askAgain(a({ overview: { status: "plan_required", why: "", plan: "gold" } }), 1)).toBeNull(); expect(askAgain(a({}), 1)).toBeNull(); expect(askAgain(undefined, 0)).toBeNull();
+    expect(askAgain(a({}, { overview: { holdings: [{ status: "preparing" }] } }), 9)).toBe(20_000);
+  });
+  it("a search asks for the prices of what it found, and still answers when they do not come", async () => {
+    const index = made(FULL).index, name = index!.rows[0][1].split(" ")[0], asked: string[][] = [], px = new Map<string, { price: number; cap: number }>();
+    const k = { index, priceOf: (s: string) => px.get(s), look: async (L: string[]) => { asked.push(L); L.forEach((s) => px.set(s, { price: 123, cap: 5000 })); } };
+    const got = await search(name, "eq", k); expect(got[0].p).toBe(123); expect(asked).toEqual([got.map((x) => x.s)]);
+    const none = await search(name, "eq", { index, priceOf: () => undefined, look: () => Promise.reject(new Error("busy")) }); expect(none.map((x) => x.s)).toEqual(got.map((x) => x.s)); expect(none[0].p).toBeNull();
   });
 });

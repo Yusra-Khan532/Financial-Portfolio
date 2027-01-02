@@ -7,7 +7,7 @@ import { apiGet, useSearchIndex, type ApiError } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { marketOpen } from "../lib/liveQuote";
 import { usePortfolio } from "../lib/portfolio";
-import { useUniverse } from "../lib/screener";
+import { rowsFor, useRowsFor } from "../lib/screener";
 import { useChanges } from "../lib/whatChanged";
 import { useWatchlist } from "../lib/watchlist";
 import { BENCHMARKS, GOALS, HORIZONS, RISKS, loadChoices, saveChoices, type Choices } from "../portfolio/useScore";
@@ -29,12 +29,19 @@ const why = (e: ApiError | null | undefined): string | null => {
   return typeof t === "string" && t ? t : "It could not be loaded just now.";
 };
 
+/** When to read an answer again by itself: a share just added is still being read by the server; a part that did not come because the server was busy is
+ *  asked for again a few times, so the page fills in without the member doing anything (task #929). Null: no reason to. */
+export function askAgain(a: Answer<unknown> | undefined, times: number): number | null {
+  if ((a?.parts as Partial<EqFirst> | undefined)?.overview?.holdings?.some((h) => h.status === "preparing")) return 20_000;
+  return times <= 5 && Object.values(a?.failed ?? {}).some((f) => f.status === "error") ? 20_000 : null;
+}
+
 /** One answer of the pages' route. While a changed list is read again, the figures on screen stay. */
 function useAnswer<P>(page: PageKey, part: "first" | "rest" | "leaders", enabled: boolean, sig = "", query = "", every: number | false = false) {
   return useQuery<Answer<P>, ApiError>({
     queryKey: [ROOT_KEY, page, part, sig, query], enabled, placeholderData: keepPreviousData, staleTime: part === "first" ? 30_000 : 5 * 60_000, retry: (n, e) => n < 1 && (e.status ?? 500) >= 500,
     queryFn: () => apiGet<Answer<P>>(`/api/me/portfolio-pages/${page}?part=${part}${query}`),     // a share just added is still being read by the server: ask for it again in a while
-    refetchInterval: (q) => ((q.state.data?.parts as Partial<EqFirst> | undefined)?.overview?.holdings?.some((h) => h.status === "preparing") ? 20_000 : every),
+    refetchInterval: (q) => askAgain(q.state.data, q.state.dataUpdateCount) ?? every,
   });
 }
 
@@ -64,7 +71,7 @@ export function usePageData(page: PageKey) {
   const eq2 = useAnswer<EqRest>("equity", "rest", page === "equity" && opened && symbols.length > 0, sig, c), mf2 = useAnswer<MfRest>("mf", "rest", mfOn && opened && !!mf1.data?.parts.portfolio?.holdings.length);
   const etf2 = useAnswer<EtfRest>("etf", "rest", etfOn && opened && !!etf1.data?.parts.portfolio?.items.length), all2 = useAnswer<AllRest>("all", "rest", page === "all" && opened, sig);
   const later = page === "equity" && eq2.isFetched, eq3 = useAnswer<EqLeaders>("equity", "leaders", later && symbols.length > 0, sig);
-  const board = useBoardFor(symbols, later && symbols.length > 0), uni = useUniverse(page === "equity" && opened);
+  const board = useBoardFor(symbols, later && symbols.length > 0), themed = useMemo(() => (board.data?.rows ?? []).map((r) => r.s), [board.data]), uni = useRowsFor(themed, page === "equity");      // the companies of your themes, never the whole list
   const watchState = useWatchlist(), watch = useMemo(() => (page === "equity" ? [...new Set(watchState.lists.flatMap((l) => l.symbols))].slice(0, 300) : NO_SYMBOLS), [page, watchState]);
   const through = all1.data?.parts.all?.changes, allSyms = useMemo(() => (page === "all" && through ? [...new Set([...through.direct, ...through.through])] : NO_SYMBOLS), [page, through]);
   const wq = useChanges(later ? watch : NO_SYMBOLS), aq = useChanges(allSyms);
@@ -90,7 +97,7 @@ export function usePageData(page: PageKey) {
     const base = emptyData(today), e = { first: why(eq1.error), rest: why(eq2.error), leaders: why(eq3.error), themes: board.error ? "The themes could not be loaded just now." : null };
     let part: Partial<PageData>;
     if (page === "equity") {
-      part = equityData({ symbols, names, first: eq1.data, rest: eq2.data, leaders: eq3.data, err: e, board: board.data, universe: uni.data?.rows });
+      part = equityData({ symbols, names, first: eq1.data, rest: eq2.data, leaders: eq3.data, err: e, board: board.data, universe: uni.data });
       part.asOf = asOfLine([part.priceDate && `Prices: close of ${onDay(part.priceDate)}`, `Filings: last ${part.wcDays ?? 90} days`, part.to && `Risk figures: weekly closes to ${onDay(part.to)}`]);
       part.watch = watch; part.watchRows = filings(wq.data);
     } else if (page === "mf") part = mfData({ first: mf1.data, rest: mf2.data, list: mfL ?? null, err: { first: why(mf1.error), rest: restErr(mf1, mf2, "portfolio") } });
@@ -158,8 +165,12 @@ export function usePageData(page: PageKey) {
   }, []);
   const answers = useCallback((a: number[]) => { const c = choicesOf(a); saveChoices(c); setChoices(c); }, []);
   const setGoal = useCallback((g: Goal) => { saveGoal(g); setGoalState(g); }, []);
-  const uniRows = uni.data?.rows, prices = useMemo(() => new Map((uniRows ?? []).map((r) => [r.symbol, { price: r.price ?? null, cap: r.market_cap ?? null }])), [uniRows]);
-  const known: Known = useMemo(() => ({ index: idx.data, priceOf: (s) => prices.get(s) }), [idx.data, prices]);
+  // the price and market value of companies named in a file or a search: asked for by name when they are needed, kept while the page is open
+  const prices = useRef(new Map<string, { price: number | null; cap: number | null }>());
+  const known: Known = useMemo(() => ({ index: idx.data, priceOf: (s) => prices.current.get(s), look: async (list) => {
+    const need = list.filter((s) => !prices.current.has(s)); if (!need.length) return;
+    for (const r of await rowsFor(need)) prices.current.set(r.symbol, { price: r.price ?? null, cap: r.market_cap ?? null });
+  } }), [idx.data]);
   return { data, stored, ready, state, idx: idx.data, known, kinds: KINDS_OF[page], again, lists, retry, askAi, answers, goal, setGoal, setSaving };
 }
 
