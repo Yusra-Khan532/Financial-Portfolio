@@ -54,8 +54,9 @@ from .auth.service import Ctx, current
 from .premium import gateway_token
 from .technical_wording import rating_word, relabel_technical
 from .prism_candles import mark_down, supplied_candles
+from .prism_listed import listed_review, listed_view, private_view
 from .prism_public import public_report, public_summary
-from .prism_view import card_view, freshness_view, page_view
+from .prism_view import card_view, freshness_view, page_view, rnd
 from . import prism_screen
 from . import prism_benchmarks
 
@@ -265,8 +266,9 @@ def _shape(row, cached: bool, refreshing: bool = False) -> Dict[str, Any]:
     report = json.loads(row["report"])
     if isinstance(report.get("technicalAssessment"), dict):       # reports stored before the mapping existed carry the model's raw words
         report["technicalAssessment"] = relabel_technical(report["technicalAssessment"])
-    # task #220 (README 4.1 to 4.3): what leaves the server is built from the allow-list of what the page renders, rounded as it shows
-    return page_view({**public_report(report), "cached": cached, "technical": _tech_state(row, refreshing)})
+    # task #220 (README 4.1 to 4.3): what leaves the server is built from the allow-list of what the page renders, rounded as it shows;
+    # 25 Dec 2026: and cut to the measures and signals a report lists (prism_listed.py). `_private` serves the rest to administrators.
+    return listed_view(page_view({**public_report(report), "cached": cached, "technical": _tech_state(row, refreshing)}))
 
 
 def _tech_state(row, refreshing: bool = False) -> Dict[str, Any]:
@@ -279,11 +281,8 @@ def _tech_state(row, refreshing: bool = False) -> Dict[str, Any]:
 
 
 def _lines(view: Dict[str, Any], bucket: str, count: int = 2) -> list:
-    """The first `count` plain-English pros (or cons) of the review, taken part by part in the review's own order."""
-    out = []
-    for part in (view.get("review") or {}).get("parts") or []:
-        out.extend(str(i["summary"]) for i in part.get(bucket) or [] if isinstance(i, dict) and i.get("summary"))
-    return out[:count]
+    """The first `count` plain-English pros (or cons) of the review, taken part by part in the review's own order; only of measures a report lists."""
+    return listed_review(view, bucket)[:count]
 
 
 def _summary(row, refreshing: bool = False) -> Dict[str, Any]:
@@ -310,6 +309,8 @@ def _tech_scores(view: Dict[str, Any]) -> Dict[str, Any]:
         h = tech.get(key)
         if isinstance(h, dict):
             out[key] = {k: h.get(k) for k in ("score", "rating", "provisional", "youngListing") if k in h}
+            if "score" in out[key]:
+                out[key]["score"] = rnd(out[key]["score"], 0)      # whole, as every page shows it
     if isinstance(tech.get("verdict"), dict):
         out["alignment"] = tech["verdict"].get("label")
     return out
@@ -762,6 +763,24 @@ async def latest(request: Request, symbol: str = Query("", max_length=40), state
     return _reply(body)
 
 
+@router.get("/private", include_in_schema=False)
+async def private(request: Request, report: str = Query("", max_length=40)) -> JSONResponse:
+    """What the report with this id leaves out for its readers: the unlisted measures and signals, the settings behind the listed ones, the industry group
+    and the loader's record (the founder, 25 Dec 2026: "these hidden parameter should be visible in admin view"). Administrators only, and not while they
+    preview a plan; everyone else gets the 404 of an address that does not exist. Never stored by a browser or a cache, and never part of the report."""
+    if not sees_all(await current(request)):
+        return _reply({"detail": "Not Found"}, 404)
+    if not REPORT_ID.match(report):
+        return _bad("That is not a report id.")
+    row = await request.app.state.store.pool.fetchrow("SELECT id, report FROM prism_reports WHERE id = $1", report)
+    if row is None or hidden_model(row["report"]):
+        return _reply({"status": "none", "detail": "This report has been replaced by a newer one. Open the report again."}, 404)
+    stored = json.loads(row["report"])
+    if isinstance(stored.get("technicalAssessment"), dict):
+        stored["technicalAssessment"] = relabel_technical(stored["technicalAssessment"])
+    return _reply({"id": row["id"], **private_view(page_view(public_report(stored)), (stored.get("rating") or {}).get("group"))})
+
+
 HISTORY_MAX = 800     # points sent: the newest 800 days (a score is worked out at most once a day, so about three years)
 
 
@@ -778,9 +797,10 @@ async def history(request: Request, symbol: str = Query("", max_length=40), stat
     rows = await request.app.state.store.pool.fetch(
         """SELECT day, model_version, final, label, status, p_fundamental, p_valuation, p_quality, p_risk, st_score, lt_score FROM prism_history
            WHERE symbol = $1 AND statement = $2 ORDER BY day DESC LIMIT $3""", wanted[0], wanted[1], HISTORY_MAX)
-    pts = [{"day": r["day"].isoformat(), "modelVersion": r["model_version"], "final": r["final"], "label": r["label"], "status": r["status"],
-            "parts": {"fundamental": r["p_fundamental"], "valuation": r["p_valuation"], "quality": r["p_quality"], "risk": r["p_risk"]},
-            "shortTerm": r["st_score"], "longTerm": r["lt_score"]} for r in reversed(rows)]
+    # rounded as the page shows them (25 Dec 2026): full precision over many days would say more about the calculation than about the company
+    pts = [{"day": r["day"].isoformat(), "modelVersion": r["model_version"], "final": rnd(r["final"], 1), "label": r["label"], "status": r["status"],
+            "parts": {"fundamental": rnd(r["p_fundamental"], 1), "valuation": rnd(r["p_valuation"], 1), "quality": rnd(r["p_quality"], 1), "risk": rnd(r["p_risk"], 1)},
+            "shortTerm": rnd(r["st_score"], 0), "longTerm": rnd(r["lt_score"], 0)} for r in reversed(rows)]
     return _reply({"symbol": wanted[0], "statement": wanted[1], "points": pts, "firstDay": pts[0]["day"] if pts else None,
                    "note": "One point for each day a figure was worked out. The history starts on the day recording began; earlier days are not estimated."})
 
@@ -808,7 +828,7 @@ _SCORES_SQL = ("SELECT DISTINCT ON (symbol) symbol, statement, final, label, sta
 
 def _tech_score(row, horizon: str) -> Dict[str, Any]:
     score = row[f"{horizon.lower()}_score"]
-    return {"score": score, "word": rating_word(row[f"{horizon.lower()}_rating"], score)}
+    return {"score": rnd(score, 0), "word": rating_word(row[f"{horizon.lower()}_rating"], score)}      # the word is decided on the full score
 
 
 @router.get("/scores")
@@ -828,8 +848,8 @@ async def scores(request: Request, symbols: str = Query("", max_length=1200)) ->
     for r in rows:
         rated = r["status"] != "NOT RATED" and r["final"] is not None
         out[r["symbol"]] = {
-            "rated": rated, "final": r["final"] if rated else None, "label": r["label"], "status": r["status"], "statement": r["statement"],
-            "parts": {k: r[f"p_{k}"] for k in _PARTS} if rated else None,       # a company the model did not rate shows no category scores
+            "rated": rated, "final": rnd(r["final"], 1) if rated else None, "label": r["label"], "status": r["status"], "statement": r["statement"],
+            "parts": {k: rnd(r[f"p_{k}"], 1) for k in _PARTS} if rated else None,       # a company the model did not rate shows no category scores
             "shortTerm": _tech_score(r, "shortTerm"), "longTerm": _tech_score(r, "longTerm"),
             "generatedAt": r["generated_at"].isoformat(), "technicalAsOf": r["tech_bar"], "technicalAt": r["tech_at"],
         }

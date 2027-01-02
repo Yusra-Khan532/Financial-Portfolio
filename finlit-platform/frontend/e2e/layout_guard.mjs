@@ -16,10 +16,11 @@ if (!base) {   // no address given: build the site (demo build, or the normal bu
   server = spawn("npx", ["vite", "preview", "--outDir", dir, "--port", "5198", "--host", "127.0.0.1", "--strictPort"], { stdio: "ignore" });
   for (let i = 0; i < 40; i++) { try { await fetch(base + "/"); break; } catch { await new Promise((r) => setTimeout(r, 250)); } }
 }
-const WIDTHS = [1440, 1055, 768, 390, 360];
+const PICK = (process.env.GUARD_WIDTHS || "").split(",").map(Number).filter(Boolean);   // GUARD_WIDTHS=344,320 checks only those
+const WIDTHS = PICK.length ? PICK : [1440, 1055, 768, 390, 360, 344, 320];   // 344 and 320 (task #660, X6): a small phone, or a normal one with a larger "display size"
 // Windows display scaling shrinks the CSS width (1366 at 125% = 1093, at 150% = 911; 1920 at 150% = 1280; browser zoom does the same); the browser's own bars cost more.
 // Extra widths run in one theme each, with the device pixel ratio cycling 1 / 1.25 / 1.5.
-const EXTRA = [900, 945, 1000, 1093, 1229, 1366, 865];
+const EXTRA = PICK.length ? [] : [900, 945, 1000, 1093, 1229, 1366, 865];
 const THEMES = ["dark", "light"];
 const MIN_MAIN = 320;           // a results / main-content container is never narrower than this at >= 768 px
 fs.mkdirSync(out, { recursive: true });
@@ -42,6 +43,13 @@ const PAGES = [
   ["fundamentals", "/premium/fundamentals", {}],
   ["plans", "/plans", {}],
   ["faq", "/faq", {}],
+  // task #660 (X6): the pages that slid sideways at 320 px
+  ["dashboard", "/dashboard", {}],
+  ["world-markets", "/world/markets", {}],
+  ["superinvestors", "/superinvestors", {}],
+  ["sharpe", "/sharpe-ratio-calculator", {}],
+  ["sortino", "/sortino-ratio-calculator", {}],
+  ["documents", "/documents", {}],
 ];
 // ---- saved UI state. SPLIT = the screener's own filter-panel width key. Current format is {"v":2,"d":value} (src/lib/persist.ts). ----
 // GUARD_LEGACY=1 writes the bare pre-versioning format instead ("620", "1"), to run the guard against a build from before the persist.ts change.
@@ -144,7 +152,7 @@ const withStore = (store, split) => Object.fromEntries(Object.entries(store).map
 for (const [name, path, opt] of pages) {
   for (const w of WIDTHS) for (const theme of THEMES) cases.push({ name, path, opt, w, theme, dpr: 1, state: "plain", store: {} });
   EXTRA.forEach((w, i) => cases.push({ name, path, opt, w, theme: THEMES[i % 2], dpr: [1, 1.25, 1.5][i % 3], state: "plain", store: {} }));
-  if (opt.split || opt.sel === ".scr-main") for (const [sn, store] of STATES.slice(1)) {
+  if (!PICK.length && (opt.split || opt.sel === ".scr-main")) for (const [sn, store] of STATES.slice(1)) {
     const ws = full ? [...WIDTHS, ...EXTRA] : sn.startsWith("shell") || sn.startsWith("panel") ? [1440, 1055, 768] : [1366, 1093, 1055, 900, 390];
     ws.forEach((w, i) => cases.push({ name, path, opt, w, theme: full ? THEMES[i % 2] : "dark", dpr: [1, 1.25, 1.5][i % 3], state: sn, store: withStore(store, splitKey(name, opt)) }));
   }

@@ -168,7 +168,7 @@ export function PortfolioTable({ lines, model, tab, period, limit, state, errorT
         </table></HScroll>
         <p className="faint pf-fine">
           {tab === "overview" && (model === "prism"
-            ? "Growth & Profitability, Valuation, Quality and Risk run 0 to 100 (green from 70, orange 50 to 69, red under 50; a high Risk score means lower risk). Short and long term are the price-trend readings from −100 to +100. They describe the trend only and are not part of the Prism score."
+            ? "Growth & Profitability, Valuation, Quality and Safety index run 0 to 100 (green from 70, orange 50 to 69, red under 50; a high Safety index means lower risk). Short and long term are the price-trend readings from −100 to +100. They describe the trend only and are not part of the Prism Fundamental score."
             : "FinLit Prism, FinLit's only company score, comes with Gold.")}
           {tab === "ratios" && "These are the figures on each company's own page (the data provider's, with the period on hover). A dash says why on hover. Industry P/E is not stored, so it is not shown."}
           {tab === "financials" && `The latest ${period === "year" ? "full year" : "quarter"} in each company's stored statements, in ₹ crore except EPS. Tax ratio is tax divided by profit before tax from the same statement.`}
@@ -186,7 +186,7 @@ export function SummaryTiles({ lines, model, limit }: { lines: Line[]; model: Mo
   return (
     <div className="pf-k" aria-label="Portfolio summary">
       <div className="card ipo-t" style={tile("var(--k1)")}><span>Shares</span><b>{sum.shares}</b><small>{sum.preparing ? `${sum.preparing} being prepared` : `of ${limit} on your plan`}</small></div>
-      <div className="card ipo-t" style={tile("var(--k7)")}><span>{model === "prism" ? "Average Prism score" : "FinLit Prism"}</span><b className={"ssp-t " + scoreBand(avg)}>{avg == null ? MINUS : avg}</b>
+      <div className="card ipo-t" style={tile("var(--k7)")}><span>{model === "prism" ? "Average Prism Fundamental score" : "FinLit Prism"}</span><b className={"ssp-t " + scoreBand(avg)}>{avg == null ? MINUS : avg}</b>
         <small>{sum.scored ? `average of ${sum.scored} scored ${sum.scored === 1 ? "share" : "shares"}` : "no share is scored yet"}</small></div>
       <div className="card ipo-t" style={tile("var(--band-hi)")}><span>Score colours</span>
         <b className="pf-mix" aria-label={`${sum.bands.hi} green, ${sum.bands.mid} orange, ${sum.bands.lo} red`}><i className="hi">{sum.bands.hi}</i><i className="mid">{sum.bands.mid}</i><i className="lo">{sum.bands.lo}</i></b>

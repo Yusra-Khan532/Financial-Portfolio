@@ -165,17 +165,17 @@ describe("sections 01 to 10", () => {
     expect(src("lib/earningsIntel.ts")).not.toContain('"Profit vs Cash Flow"');
   });
   it("27: the last row of the trends grid has no empty slot", () => {
-    expect(trSpans(7, 4)).toEqual([1, 1, 1, 1, 1, 1, 2]);
-    expect(trSpans(5, 4)).toEqual([1, 1, 1, 1, 4]);
-    expect(trSpans(6, 4)).toEqual([1, 1, 1, 1, 2, 2]);
-    expect(trSpans(8, 4)).toEqual([1, 1, 1, 1, 1, 1, 1, 1]);
-    expect(trSpans(5, 2)).toEqual([1, 1, 1, 1, 2]);
-    expect(trSpans(5, 1)).toEqual([1, 1, 1, 1, 1]);
+    expect(trSpans(7, 4)).toEqual([3,3,3,3,4,4,4]);
+    expect(trSpans(5, 4)).toEqual([4,4,4,6,6]);
+    expect(trSpans(6, 4)).toEqual([3,3,3,3,6,6]);
+    expect(trSpans(8, 4)).toEqual([3,3,3,3,3,3,3,3]);
+    expect(trSpans(5, 2)).toEqual([6,6,6,6,12]);
+    expect(trSpans(5, 1)).toEqual([12,12,12,12,12]);
   });
   it("32: the quarter table shows both changes under each latest figure", () => {
     const s = src("stock/Sections4.tsx");
-    expect(s).toContain('className="qtt qtt-sub"');
-    expect(s).toContain('<small className="qtt-subh">change vs last quarter · vs year ago</small>');
+    expect(s).toContain('className={"qtt qtt-sub qtt-x"');
+    expect(s).toContain('<small className="qtt-subh"><span>vs last quarter</span>');
     expect(s).toContain('className="qtt-chgs"');
   });
   it("43: each segment insight is a tile", () => {
@@ -211,7 +211,7 @@ describe("sections 01 to 10", () => {
     fireEvent.click(b);
     expect([...document.querySelectorAll("tr")].map((r) => r.hidden)).toEqual([false, false, false, false, false]);
     expect(document.querySelector(".pr-rt-n")!.textContent).toBe("2");
-    expect(src("stock/ProfitReality.tsx").match(/<table className="pr-t pr-box">/g)!.length).toBe(4);
+    expect(src("stock/ProfitReality.tsx").match(/<table className="pr-t pr-box">/g)!.length).toBe(2);
   });
 });
 
@@ -263,7 +263,7 @@ describe("29: long notes behind a grey dot", () => {
     // part B (change 50): the peers' source note moved into the table's top row, as the dot "About this table"; the disclaimer stays in view
     expect(src("stock/pack/PeerBoxes.tsx")).toContain('<p className="sp-note pc54-foot">Describes; not a recommendation.</p>');
     expect(src("stock/pack/PeerBoxes.tsx")).toContain('<NoteDot title="About this table" label="About this table">');
-    expect(src("stock/pack/IndustryNumbers.tsx")).toContain('<p className="sp-note in-foot">Describes; not a recommendation.<NoteDot title="Source">');
+    expect(src("stock/pack/IndustryNumbers.tsx")).toMatch(/<p className="sp-note in-foot">[\s\S]{0,900}Describes; not a recommendation\./);
     expect(src("stock/MacroOutlook.tsx")).toContain('note={estimate} noteTitle="Estimate"');
     expect(src("stock/MacroOutlook.tsx")).not.toContain('<p className="mo-meta mo-est">');
   });

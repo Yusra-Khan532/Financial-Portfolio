@@ -120,7 +120,7 @@
 .sx-colset{margin:8px 0}
 & .sx-t tbody td{background:transparent!important;border-right:0!important}
 & .sx-t tbody tr:nth-child(even)>td{background:var(--s2)!important}
-& .sx-t tbody tr:hover>td{background:color-mix(in srgb,var(--gold) 10%,var(--s1))!important}
+& .sx-t tbody tr:hover>td{background:color-mix(in srgb,var(--row-tint) 10%,var(--s1))!important}
 & .sx-t tbody tr.sx-mine>td{background:color-mix(in srgb,var(--gold) 9%,transparent)!important}
 & .sx-t thead th{background:var(--s2)!important}
 .sx-stk b{display:inline-flex;align-items:center;gap:6px}

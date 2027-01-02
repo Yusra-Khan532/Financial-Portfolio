@@ -6,6 +6,7 @@ import { buildLines, nearestIndex } from "../lib/mf";
 import { dateIN } from "../lib/format";
 import { smoothPath, type RollStats, type Side } from "../lib/mfCompare";
 import { ChartZoom, useZoomHeight } from "../components/ChartZoom";
+import { touchWords } from "../lib/touchWords";
 
 export const SIDE_COLOR: Record<Side, string> = { a: "var(--k1)", b: "var(--k2)", cat: "var(--k3)" };
 export const SIDE_DASH: Record<Side, string> = { a: "", b: "", cat: "2 5" };
@@ -95,7 +96,7 @@ export function H2HChart({ series, format, label, base, tipFormat }: { series: S
         </div>)}
       <div className="mf-tip" aria-live="polite">
         {read ? read.map((r) => <span key={r.s.side}><i style={{ background: SIDE_COLOR[r.s.side] }} aria-hidden="true" /><b>{r.s.label}</b> {fmtTip(r.v)}<small> {dateIN(r.t)}</small></span>)
-          : <span className="faint">{series[0].t.length} points from {dateIN(series[0].t[0])} to {dateIN(series[0].t[series[0].t.length - 1])}. Point at the chart, or focus it and use the arrow keys, to read values.</span>}
+          : <span className="faint">{series[0].t.length} points from {dateIN(series[0].t[0])} to {dateIN(series[0].t[series[0].t.length - 1])}. {touchWords("Point at the chart, or focus it and use the arrow keys, to read values.")}</span>}
       </div>
     </div>
     </ChartZoom>

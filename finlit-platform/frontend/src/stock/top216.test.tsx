@@ -20,12 +20,12 @@ const S = { profile: { symbol: "RELIANCE" }, score: { overall: 71.4, band: { lab
 describe("2.1 header option D", () => {
   it("four rows in order: identity (logo, name, dots, price, buttons) · Strip (Rating, Against peers, Market cap, Listed as) · Classification · Trading details; no Download", () => {
     const h = src("Hero.tsx");
-    const order = ['className="hxd-top"', 'className="hxd-strip"', "<ClassPath", '<details className="hxd-more xdd">'].map((x) => h.indexOf(x));
+    const order = ['className="hxd-top"', 'className="hxd-strip"', "<ClassPathDoc", '<details className="hxd-more xdd hxd-phone">'].map((x) => h.indexOf(x, x === "<ClassPathDoc" ? h.indexOf('className="hxd-strip"') : 0));   // the Side by side view draws the same path line above this one
     expect(order.every((x, i) => x > 0 && (i === 0 || x > order[i - 1]))).toBe(true);
-    const strip = h.slice(h.indexOf('className="hxd-strip"'), h.indexOf("<ClassPath"));
-    expect([...strip.matchAll(/<span className="hx-k">([^<]+)(?:<OwnModelMark \/>|<Info g=\{TIP_CAP\} \/>)?<\/span>/g)].map((m) => m[1])).toEqual(["FinLit Prism", "Against peers", "Market cap", "Listed as"])   // task #542 item 55 (was task #280's "Fundamental rating"); the own-model mark follows the name (item 56)
+    const strip = h.slice(h.indexOf('className="hxd-strip"'), h.indexOf("<ClassPathDoc", h.indexOf('className="hxd-strip"')));
+    expect([...strip.matchAll(/<span className="hx-k">([^<]+)(?:<OwnModelMark \/>|<Info g=\{TIP_CAP\} \/>)?<\/span>/g)].map((m) => m[1])).toEqual(["Prism Fundamental", "Against peers, 12 months", "Market cap", "Listed as"]);   // task #542 item 55 (was task #280's "Fundamental rating"); the own-model mark follows the name (item 56)
     expect(code("Hero.tsx")).not.toMatch(/Download/);
-    expect(h).toMatch(/\{tradingLabel\(asOf\)\}/);   // task #542: the trading-details line reads "Trading details · NSE · 4 Dec, 3:59 pm IST" (tradingLabel)
+    expect(h).toMatch(/\{tradingLabel\(asOf, exchangeOf\(p\)\)\}/);   // task #542: the trading-details line reads "Trading details · NSE · 4 Dec, 3:59 pm IST" (tradingLabel)
     expect(h).toMatch(/const tradingLabel = [^\n]*Trading details · /);
     for (const b of ["Set alert", '<ReportWatch symbol={p.symbol} watch={watch}', "Value (DCF)", "Share"]) expect(h.slice(h.indexOf('className="hx-acts icons"'), h.indexOf('className="hxd-strip"'))).toContain(b);
   });
@@ -41,7 +41,7 @@ describe("2.1 header option D", () => {
   it("the four classification levels come from the API, Sector included; the basic industry is filled", () => {
     cls.data = { symbol: "RELIANCE", isin: null, macro_sector: "Energy", sector: "Oil, Gas & Consumable Fuels", industry: "Petroleum Products", basic_industry: "Refineries & Marketing", source: "basic_industry", note: null };
     const { container } = render(<ClassPath symbol="RELIANCE" />);
-    expect([...container.querySelectorAll(".hc-s")].map((x) => x.textContent)).toEqual(["Macro sectorEnergy", "SectorOil, Gas & Consumable Fuels", "IndustryPetroleum Products", "Basic industryRefineries & Marketing"]);
+    expect([...container.querySelectorAll(".hc-s")].map((x) => x.textContent)).toEqual(["Macro sectoriEnergy", "SectorOil, Gas & Consumable Fuels", "IndustryPetroleum Products", "Basic industryRefineries & Marketing"]);
     expect(container.querySelector(".hc-s.s4")!.textContent).toContain("Refineries & Marketing");
     expect(container.querySelectorAll(".hc-a")).toHaveLength(3);
   });
@@ -91,7 +91,7 @@ describe("2.2 Prism card", () => {
 describe("2.4 key figures", () => {
   it("a label with a \"/\" may wrap after it (DEBT/ EQUITY); the i button inside each tile, after its name; notes wrap", () => {
     expect(src("Hero.tsx")).toContain('<span className="kl-t">{parts.map((x, n) => <Fragment key={n}>{n > 0 && <>/<wbr /></>}{n < parts.length - 1 ? <span>{x}</span> : <span className="kl-end">{x}{i}</span>}</Fragment>)}</span>');
-    expect(src("Hero.tsx")).toContain('<KpiLabel label={label} i={<Info g={ratios?.glossary[key]} />} />');
+    expect(src("Hero.tsx")).toContain('<KpiLabel label={label} i={<Info g={tileInfo(ratios?.glossary[key], key, period, ratios?.history)} />} />');
     // task #542 R4: the i rides on the name's last word, 6 px after it, on its line at every width; no longer pinned top right
     expect(css("report216.css")).toMatch(/\.kpis \.kpi \.kl-end \{ white-space: nowrap; \}/);
     expect(css("report216.css")).not.toMatch(/\.kl > button\.info \{[^}]*position: absolute/);

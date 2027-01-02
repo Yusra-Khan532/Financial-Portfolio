@@ -35,7 +35,7 @@ export function RiskLine({ t, v, fmt, color, floor, ceil, marks = [], usual, fac
   useEffect(() => {
     const el = box.current;
     if (!el || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => { const x = Math.round(el.getBoundingClientRect().width); if (x > 0) setW(x); });
+    const ro = new ResizeObserver(() => { const x = Math.round(el.clientWidth); if (x > 0) setW(x); });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);

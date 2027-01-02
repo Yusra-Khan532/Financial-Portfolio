@@ -12,6 +12,7 @@ export type PrismFields = {
 };
 export type PrismCoverage = { rated: number; provisional: number; not_rated: number; stored: number; total: number; as_of?: string | null; per_night?: number };
 export type Row = PrismFields & {
+  /** the day a listing stopped trading; it stays in the list so its code can be looked up (backend screener/trading.py mark) */ not_trading?: string | null;
   symbol: string; name: string | null; sector: string | null; sample?: boolean; scored?: boolean;
   /** NSE's sector (12) and industry (59), as the Stock screener files a company; null when it is in neither list. */ nse_sector?: string | null; nse_industry?: string | null;
   /** Task #258 (SHARED §1): NSE's macro sector (12), sector (22) and industry (59) from the stored classification; null when not classified. */ cls_macro?: string | null; cls_sector?: string | null; cls_industry?: string | null;
@@ -23,7 +24,7 @@ export type Row = PrismFields & {
 };
 /** Fields of the retired overall score that the universe still carries until the data change (task #283): never a filter, a column or a quick screen. */
 export type RetiredKey = "overall" | "pillar_quality" | "pillar_growth" | "pillar_profitability" | "pillar_balance" | "pillar_technical";
-export type NumKey = Exclude<keyof Row, "symbol" | "name" | "sector" | "nse_sector" | "nse_industry" | "cls_macro" | "cls_sector" | "cls_industry" | "sample" | "band" | "scored" | RetiredKey | keyof PrismFields>;
+export type NumKey = Exclude<keyof Row, "symbol" | "not_trading" | "name" | "sector" | "nse_sector" | "nse_industry" | "cls_macro" | "cls_sector" | "cls_industry" | "sample" | "band" | "scored" | RetiredKey | keyof PrismFields>;
 
 export function useUniverse(enabled = true) {
   return useQuery({

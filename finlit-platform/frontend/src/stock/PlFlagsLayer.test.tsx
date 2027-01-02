@@ -63,7 +63,7 @@ describe("compact popup", () => {
   const case1 = () => plInsights({ annual: KOTAK.annual, quarterly: { ...KOTAK.quarterly, rows: { revenue: [100, 100, 100, 100, 100, 106.7], net_profit: [100, 100, 100, 100, 100, 122] } } as Table, lender: true }).find((x) => x.case === 1);
   it("draws the revenue and profit bars and the multiple from the growth figures shown", () => {
     const html = renderToStaticMarkup(<GapBars g={{ revenue: 6.7, profit: 22, operating: null }} />);
-    expect(html).toContain("Net profit 3.3x faster");
+    expect(html).toContain("Net profit 3.3× faster");
     expect(renderToStaticMarkup(<GapBars g={{ revenue: 6.7, profit: 7.5, operating: null }} />)).not.toContain("faster");
     expect(renderToStaticMarkup(<GapBars g={{ revenue: null, profit: 7.5, operating: null }} />)).toBe("");
   });

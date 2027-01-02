@@ -404,7 +404,7 @@ export function ReverseValuationPage() {
                     <Field fid="rv-depPct" label="Depreciation, % of revenue" unit="%" value={v.depPct} onChange={set("depPct")} error={errOf("depPct")} />
                     <Field fid="rv-capexPct" label="Capital spending, % of revenue" unit="%" value={v.capexPct} onChange={set("capexPct")} error={errOf("capexPct")} />
                     <Field fid="rv-nwcPct" label="Working capital per ₹ of extra revenue" unit="%" value={v.nwcPct} onChange={set("nwcPct")} error={errOf("nwcPct")} />
-                    <p className="rv-note">Net debt {rs(inputs.netDebt)} Cr{c?.netDebt.period ? ` (${c.netDebt.period})` : ""}; shares {f1(inputs.shares, 2)} crore. Revenue and operating profit are the company's reported yearly figures (EBITDA is taken as operating profit before depreciation). Free cash flow = EBITDA − tax − capital spending − working capital, as a share of revenue. The margin moves in a straight line from today's level to the final-year level.</p>
+                    <p className="rv-note">Net debt {rs(inputs.netDebt)} Cr{c?.netDebt.period ? ` (${c.netDebt.period})` : ""}; shares {f1(inputs.shares, 2)} Cr. Revenue and operating profit are the company's reported yearly figures (EBITDA is taken as operating profit before depreciation). Free cash flow = EBITDA − tax − capital spending − working capital, as a share of revenue. The margin moves in a straight line from today's level to the final-year level.</p>
                   </details>
                 </section>
                 </div>
@@ -516,7 +516,7 @@ export function ReverseValuationPage() {
                     <tr><th scope="row">Price</th><td className="r">{rs(price, 2)}</td><td>Latest price{c?.priceAsOf ? `, ${fmtDate(c.priceAsOf.slice(0, 10))}` : ""}</td></tr>
                     <tr><th scope="row">Market value</th><td className="r">{rs(c?.marketCap ?? null)} Cr</td><td>Price times shares</td></tr>
                     <tr><th scope="row">Net debt</th><td className="r">{rs(inputs.netDebt)} Cr</td><td>Borrowings less cash{c?.netDebt.period ? `, ${c.netDebt.period}` : ""}; leases are not added</td></tr>
-                    <tr><th scope="row">Shares</th><td className="r">{f1(inputs.shares, 2)} crore</td><td>Diluted where reported</td></tr>
+                    <tr><th scope="row">Shares</th><td className="r">{f1(inputs.shares, 2)} Cr</td><td>Diluted where reported</td></tr>
                     <tr><th scope="row">Revenue today</th><td className="r">{rs(inputs.rev0)} Cr</td><td>Reported, {hist.period}</td></tr>
                     <tr><th scope="row">EBITDA margin today</th><td className="r">{f1(inputs.margin0)}%</td><td>Operating profit over revenue, {hist.period}; before stock-based pay</td></tr>
                     <tr><th scope="row">Tax, depreciation, capex, working capital</th><td className="r">{f1(inputs.taxPct, 0)}% · {capFirst(f1(inputs.depPct, 0))}% · {capFirst(f1(inputs.capexPct, 0))}% · {capFirst(f1(inputs.nwcPct, 0))}%</td><td>Defaults, editable above</td></tr>

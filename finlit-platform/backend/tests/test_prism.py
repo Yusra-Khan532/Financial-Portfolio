@@ -31,6 +31,7 @@ import httpx
 import pytest
 
 from finlit import prism, prism_technical as pt, prism_view, security
+from finlit.prism_listed import FACTORS, SIGNALS, listed, listed_view
 from finlit.prism_public import direction_of, leaks, public_report, reading_of
 from finlit.api import create_app
 from finlit.auth.service import cookie_name, create_session
@@ -305,7 +306,8 @@ async def test_internal_fields_are_stripped_and_the_full_snapshot_is_kept_for_th
     assert [p["key"] for p in body["review"]["parts"]] == [p["key"] for p in SNAPSHOT["review"]["parts"]]
     assert leaks(body) == []                                           # no weight, point, cut-off or version reaches the browser
     assert {m["reading"] for m in body["rating"]["metrics"]} <= {"very_strong", "strong", "middle", "weak", "very_weak", None}
-    for shown, source in zip(body["rating"]["metrics"], SNAPSHOT["rating"]["metrics"]):
+    assert all(listed(m["part"], m["metric"]) for m in body["rating"]["metrics"])          # 25 Dec 2026: only the measures the report lists (prism_listed.py)
+    for shown, source in zip(body["rating"]["metrics"], [m for m in SNAPSHOT["rating"]["metrics"] if listed(m["part"], m["metric"])]):
         assert shown["reading"] == reading_of(source.get("points"))
         assert shown.get("value") == (None if source.get("value") is None else round(source["value"], 0 if source.get("unit") == "quarters" else 2))
     assert body["rating"]["metrics"] and body["trends"]
@@ -439,13 +441,14 @@ async def test_technical_assessment_is_served_stored_and_kept_whole_for_the_pdf(
     app, fake = env
     gold = await member(app, "gold")
     body = (await generate(gold)).json()
-    assert body["technicalAssessment"] == prism_view._technical(public_report({"technicalAssessment": prism.technical_view(TECH)})["technicalAssessment"])
+    page = prism_view._technical(public_report({"technicalAssessment": prism.technical_view(TECH)})["technicalAssessment"])
+    assert body["technicalAssessment"] == listed_view({"technicalAssessment": page})["technicalAssessment"]          # 25 Dec 2026: the listed signals only (prism_listed.py)
     assert not SECRET_KEYS & keys_anywhere(body["technicalAssessment"]) and leaks(body["technicalAssessment"]) == []
     for key in ("shortTerm", "longTerm"):                              # each signal shows its direction only
-        live = [f for f in TECH[key]["factors"] if f.get("status") != "disabled"]       # task #220: a switched-off signal is not sent
+        live = [f for f in TECH[key]["factors"] if f.get("status") != "disabled" and f["key"] in SIGNALS[key]]       # task #220: a switched-off signal is not sent
         assert len(body["technicalAssessment"][key]["factors"]) == len(live)
-        for shown, source in zip(body["technicalAssessment"][key]["factors"], live):
-            assert "signal" not in shown and shown["direction"] == (direction_of(source["signal"]) if source["status"] == "available" else None)
+        for shown, source in zip(body["technicalAssessment"][key]["factors"], sorted(live, key=lambda f: SIGNALS[key].index(f["key"]))):          # in the list's order
+            assert shown["key"] == source["key"] and "signal" not in shown and shown["direction"] == (direction_of(source["signal"]) if source["status"] == "available" else None)
     stored = json.loads((await app.state.store.pool.fetchrow("SELECT report FROM prism_reports WHERE symbol = 'TCS'"))["report"])
     assert stored["technicalAssessment"] == prism.technical_view(TECH)  # stored whole: the server keeps the points for its own use
     assert (await gold.get("/api/prism/reports/latest?symbol=TCS")).json()["technicalAssessment"] == body["technicalAssessment"]
@@ -1070,10 +1073,10 @@ async def test_scores_carry_only_the_needed_fields(env):
     body = r.json()["scores"]
     assert list(body) == ["TCS"]                                           # a company with no stored report is absent
     t = body["TCS"]
-    assert t["rated"] and t["final"] == pytest.approx(SNAPSHOT["rating"]["final"]) and t["status"] == "RATED"
-    assert t["parts"] == {k: pytest.approx(SNAPSHOT["rating"]["parts"][k]) for k in ("fundamental", "valuation", "quality", "risk")}
+    assert t["rated"] and t["final"] == round(SNAPSHOT["rating"]["final"], 1) and t["status"] == "RATED"          # 25 Dec 2026: as shown, one decimal at most
+    assert t["parts"] == {k: round(SNAPSHOT["rating"]["parts"][k], 1) for k in ("fundamental", "valuation", "quality", "risk")}
     ta = SNAPSHOT["technicalAssessment"]
-    assert t["shortTerm"]["score"] == pytest.approx(ta["shortTerm"]["score"]) and t["longTerm"]["score"] == pytest.approx(ta["longTerm"]["score"])
+    assert t["shortTerm"]["score"] == round(ta["shortTerm"]["score"]) and t["longTerm"]["score"] == round(ta["longTerm"]["score"])
     assert t["shortTerm"]["word"] == "Sideways"                              # the model said Hold (-14.8): the site's word is shown, never the model's
     assert "report" not in t and "financialHistory" not in json.dumps(body)
 
@@ -1227,9 +1230,10 @@ async def test_220_the_feed_is_an_allow_list_with_no_internal_field(env):
                          "financialHistory", "technicalAssessment", "technical", "cached", "freshness"}
     for h in ("shortTerm", "longTerm"):                          # a switched-off signal never leaves the server
         assert all(f["status"] != "disabled" for f in body["technicalAssessment"][h]["factors"])
-    streaks = [m for m in body["rating"]["metrics"] if m["metric"].endswith("_STREAK")]
-    assert streaks and all(set(m["details"]) <= {"streakText"} for m in streaks)
-    assert all(m["details"]["streakText"].endswith("comparable quarters.") or m["details"]["streakText"] == "No comparable quarters yet." for m in streaks if m["details"])
+    names = {(m["part"], m["metric"]) for m in body["rating"]["metrics"]}
+    assert names and all(k in FACTORS[p] for p, k in names)      # 25 Dec 2026: a measure the report does not list never leaves the server (prism_listed.py)
+    every = {(m["part"], m["metric"]) for m in SNAPSHOT["rating"]["metrics"]}
+    assert every - names and not [k for _, k in every - names if k not in {x for _, x in names} and f'"{k}"' in json.dumps(body)]
 
 
 async def test_220_every_number_is_rounded_as_the_page_shows_it(env):

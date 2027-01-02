@@ -8,14 +8,16 @@ export type NavItem = [id: string, label: string, icon: string, hint: string];
 export const NAV: NavItem[] = [
   // task #532 (developer file 44c, 4 Dec 2026, P3): "the order of the report page we prepared, with Company description first"; dev-44's R3 order and
   // its "01 Summary" are undone, and Scores stays unnumbered above the bar (it links up to the Prism card and the score history).
-  ["prism", "Scores", "gauge", "The FinLit Prism score: financial health and the technical view, side by side"],
+  ["prism", "Scores", "gauge", "FinLit Prism: the fundamental score and the two technical scores, side by side"],
   // the company
   ["business", "Company", "building", "What the company does and how it earns"],
   ["notes", "Strengths & weaknesses", "notes", "Every red flag, watch item and strength in one list, each linking to its section"],
   ["price", "Price", "line", "Price chart, returns, technical levels and price statistics"],
   ["quarter", "Quarter", "notes", "The latest quarter against a year ago"],
-  ["financials", "Financials", "bars", "Profit and loss, balance sheet and cash flow, quarterly and yearly, in tables and charts"],
+  ["financials", "Financials", "bars", "Profit and loss, balance sheet and cash flow, one below the other, then all their charts"],
   ["trends", "Trends", "line", "How sales, profit and cash have moved"],
+  // 25 Dec 2026: the forecast left section 05 (filed results and estimates were one under the other in one section) and stands on its own, right after the past
+  ["forecast", "Forecast", "growth", "Estimates of sales, profit and EPS for the next 1, 3 and 5 years, with the range they were tested on"],
   ["segments", "Segments", "pie", "Where the revenue comes from"],
   ["ratios", "Ratios", "gauge", "Valuation, returns, margins and debt"],
   ["dupont", "DuPont analysis", "layers", "What drives return on equity"],
@@ -27,7 +29,7 @@ export const NAV: NavItem[] = [
   ["sector", "Industry", "activity", "Its industry against the others, and where the company ranks inside it"],   // developer file 47: the peers are 13's; no Risk tab
   ["macro", "Macro", "globe", "Is the economy helping its sector? The reading, its drivers and indicators"],
   // what it has filed, and what members say
-  ["news", "News & filings", "notes", "Filings, news and their sentiment, on the News & filings page"],   // task #470: the section is a button to the filings page (task #752: /news?co=)
+  ["news", "News & filings", "notes", "Announcements, annual reports, credit ratings and concalls"],   // task #470: the section is a button to the filings page (task #752: /news?co=)
   ["community", "Discussions", "users", "What members are discussing about this company: read, reply or start one"],
 ];
 
@@ -41,6 +43,7 @@ export const HEADING: Record<string, string> = {
   quarter: "Latest quarterly results",
   financials: "Profit & loss, balance sheet and cash flow",
   trends: "Sales, profit and cash over the years",
+  forecast: "Forecast of sales, profit and EPS",
   segments: "Revenue by business segment",
   ratios: "Financial ratios and history",
   dupont: "DuPont analysis",
@@ -50,7 +53,7 @@ export const HEADING: Record<string, string> = {
   peers: "Comparison with peers",
   sector: "Industry analysis",
   macro: "Macro impact on the sector",   // the founder asked "economy vs sector, or macro?": it shows how rates, prices and growth bear on the sector, not a contest
-  news: "Exchange filings and news",
+  news: "News and filings",
   community: "Community discussions",
 };
 

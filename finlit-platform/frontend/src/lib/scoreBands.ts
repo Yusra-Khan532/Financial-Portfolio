@@ -79,7 +79,7 @@ export function badgeView(plan: Plan, admin: boolean, prism: PrismInput): BadgeV
 
 /** The reading direction of a Prism financial-health part: every one of the four is "higher is better". Risk is the one people misread: a HIGH Risk score means LOW risk. */
 export function partHint(key: string): { short: string; long: string } | null {
-  if (key === "risk") return { short: "Higher is better", long: "Higher is better: a higher Risk score means lower risk." };
+  if (key === "risk") return { short: "Higher is better", long: "Higher is better: a higher Safety index means lower risk." };
   return ["fundamental", "valuation", "quality"].includes(key) ? { short: "Higher is better", long: "Higher is better: a higher score is a stronger result." } : null;
 }
 
@@ -88,12 +88,12 @@ export const BAND_RULE = "Strong 80 and above, Healthy 65 to 79, Average 50 to 6
 
 /* ---- Gold header dots: the six FinLit Prism parameters (4 financial-health, 2 technical) ---- */
 export type GoldDot = { key: string; name: string; letter: string; group: "fund" | "tech"; value: number | null; band: ScoreBand; label: string };
-/** Financial-health parts in the Prism order, then the two technical horizons. Marks G&P V Q R S L (Growth & Profitability is the only one with more than one letter). */
+/** Financial-health parts in the Prism order, then the two technical horizons. Marks G&P V Q SI S L (Growth & Profitability is the only one with more than one letter). */
 export const GOLD_DOTS: { key: string; name: string; letter: string; group: "fund" | "tech"; what: string }[] = [
   { key: "fundamental", name: FUND_PART_NAME, letter: "G&P", group: "fund", what: "how steadily sales and profit grow" },
   { key: "valuation", name: "Valuation", letter: "V", group: "fund", what: "the share price against earnings, book value and its own history" },
-  { key: "quality", name: "Quality", letter: "Q", group: "fund", what: "financial strength: borrowing, interest cover, returns, cash backing" },
-  { key: "risk", name: "Risk", letter: "R", group: "fund", what: "price swings, largest fall, trading activity, pledged shares" },
+  { key: "quality", name: "Quality", letter: "Q", group: "fund", what: "financial strength: borrowing, interest cover and returns" },
+  { key: "risk", name: "Safety index", letter: "SI", group: "fund", what: "largest fall, trading activity, pledged shares" },
   { key: "shortTerm", name: "Short-term technical", letter: "S", group: "tech", what: "recent price trend over weeks" },
   { key: "longTerm", name: "Long-term technical", letter: "L", group: "tech", what: "price trend over months" },
 ];

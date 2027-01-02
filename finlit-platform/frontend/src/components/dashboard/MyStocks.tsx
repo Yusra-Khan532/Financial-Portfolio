@@ -173,7 +173,7 @@ export function MyStocks({ followed, loading, watch = new Set(), held = new Set(
         <div className="dsh-st" role="table" id={LIST_ID} aria-label={tab === "portfolio" ? "Stocks in your portfolio" : tab === "watchlist" ? "Stocks on your watchlist" : "Stocks you follow and hold"}>
           <div className="dsh-st-h" role="row"><span role="columnheader">Stock</span><span role="columnheader">Size<Tip text={`FinLit's size scale: ${SIZE_RULE_TEXT}.`} /></span><span role="columnheader" className="r">Price</span>
             <span role="columnheader" className="r">{day}<Tip text={day === "Today" ? "The share price move today." : `The share price move on ${day}, the latest trading day.`} /></span>
-            <span role="columnheader">FinLit Prism<Tip text="FinLit Prism rates each company's financial health from 0 to 100." /></span>
+            <span role="columnheader">Prism Fundamental<Tip text="Prism Fundamental rates each company's financial health from 0 to 100." /></span>
             <span role="columnheader">Vs its peers<Tip text="Leader, In line or Laggard: the share price over the last year against similar companies and the sector index, with its place among them. It describes the past, not the future." /></span>
             <span role="columnheader" className="r">Revenue YoY<Tip text="The latest quarter's revenue against the same quarter a year earlier." /></span><span role="columnheader" className="r">Profit YoY<Tip text="The latest quarter's net profit against the same quarter a year earlier." /></span><span role="columnheader" className="r">Alert</span></div>
           {shown.map((f, i) => {
@@ -210,7 +210,7 @@ export function MyStocks({ followed, loading, watch = new Set(), held = new Set(
           <div className="dsh-st-h" role="row"><span role="columnheader">Name</span><span role="columnheader">Type</span><span role="columnheader" className="r">Price or NAV</span>
             <span role="columnheader" className="r">{day}<Tip text={`The change on ${day === "Today" ? "today's" : `${day}'s`} session: the share price, or the fund's NAV against its previous NAV.`} /></span>
             <span role="columnheader" className="r">1 year<Tip text="The price or NAV change over the last year. Dividends are not included for shares and ETFs." /></span>
-            <span role="columnheader">FinLit reading<Tip text={`Shares: FinLit Prism. Mutual funds: Mutual Fund Score (Gold). ETFs: the last price against the NAV.`} /></span><span role="columnheader" className="r">Alert</span></div>
+            <span role="columnheader">FinLit reading<Tip text={`Shares: Prism Fundamental. Mutual funds: Mutual Fund Score (Gold). ETFs: the last price against the NAV.`} /></span><span role="columnheader" className="r">Alert</span></div>
           {invShown.map((r) => {
             const mine = r.symbol ? alerts.filter((a) => a.symbol === r.symbol && a.status !== "done") : [];
             return (

@@ -127,7 +127,7 @@ describe("04 News, results and IPOs (task #748 P3: the Dashboard developer pack 
     await within(p).findByText("TCS · Board meets on results");
     expect(names(p)).toEqual(["Tata Consultancy Services", "Tata Consultancy Services", "Reliance Industries"]);
     expect(lis(p)[0].textContent).toBe("Tata Consultancy ServicesTCS · Board meets on results11 Dec");
-    expect(lis(p)[0].querySelector("b")!.getAttribute("title")).toBe("Tata Consultancy Services Ltd");
+    expect(lis(p)[0].querySelector("b")!.getAttribute("title")).toBe("Tata Consultancy Services");
     expect(within(p).getByText("−10.0%").className).toMatch(/fd-loss/);
     expect(within(p).getByText("+40.6%").className).toMatch(/fd-gain/);
     expect(p.querySelector(".fd-nn")!.textContent).toBe("3");
@@ -165,7 +165,7 @@ describe("04 News, results and IPOs (task #748 P3: the Dashboard developer pack 
     draw("mine");
     const p = panel("IPO open now");
     await within(p).findByText("Atomberg Technologies");
-    expect(within(p).getByText("Atomberg Technologies").getAttribute("title")).toBe("Atomberg Technologies Ltd");   // no Ltd; the full name on hover
+    expect(within(p).getByText("Atomberg Technologies").getAttribute("title")).toBe("Atomberg Technologies");   // no Ltd; the full name on hover
     expect(within(p).getByText("Mainboard · ₹120 to ₹127 · ₹733 Cr")).toBeTruthy();
     expect(within(p).getByText("Closes today").className).toMatch(/fd-hot/);
     expect(within(p).getByText("3.42× subscribed")).toBeTruthy();

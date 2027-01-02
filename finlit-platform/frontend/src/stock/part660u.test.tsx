@@ -40,7 +40,7 @@ describe("13-i1, 13-i2, 13-i3, 13-i5: the shared i where there was only a hover 
   it("each figure has its i, with a short plain explanation that describes and never advises", () => {
     expect(src("stock/Sections.tsx")).toContain('{k}{k.startsWith("52W") && <Info g={TIP_52W} />}');
     expect(src("stock/Hero.tsx")).toContain('<span className="hx-k">Market cap<Info g={TIP_CAP} /></span>');
-    expect(src("stock/Hero.tsx").match(/<Info g=\{TIP_CLASS\} \/>/g)).toHaveLength(2);   // the classification row and the path line
+    expect(src("stock/Hero.tsx").match(/<Info g=\{TIP_CLASS\} \/>/g)).toHaveLength(1);   // the classification row (25 Dec 2026: the path line that repeated it is gone)
     expect(src("stock/PlFlagsLayer.tsx")).toContain('<span className="plf-chip">Flags · {items.length}</span><Info g={TIP_FLAGS} />');
     expect(src("stock/PlFlagsLayer.tsx")).not.toMatch(/plf-chip"[^>]*title=/);       // the hover-only title is gone
     expect(TIP_CAP.what).toContain(SIZE_RULE_TEXT);
@@ -128,7 +128,7 @@ describe("13-ph3: on a phone the year-by-year tables show the latest periods, wi
     expect(container.querySelector(".pcut.pcut-all")).toBeTruthy();
   });
   it("every report table of periods is wrapped, and only a phone hides the earlier columns, with a scroll hint where a table is still wider", () => {
-    for (const f of ["Sections.tsx", "Sections3.tsx", "ProfitabilityRatios.tsx", "DecodeRoe.tsx", "DuPont.tsx"]) expect(src("stock/" + f), f).toContain("<PeriodCut periods=");
+    for (const f of ["Statements.tsx", "Sections3.tsx", "ProfitabilityRatios.tsx", "DecodeRoe.tsx", "DuPont.tsx"]) expect(src("stock/" + f), f).toContain("<PeriodCut periods=");
     expect(src("stock/ProfitReality.tsx").match(/<PeriodCut periods=\{ys\.length\}/g)!.length).toBe(4);
     const phone = CSS.slice(CSS.indexOf("@media (max-width: 480px)"));
     for (const [t, n] of [[0, 5], [1, 6], [2, 7], [3, 8]]) expect(phone).toContain(`.co-report .pcut.pcut-t${t}:not(.pcut-all) table tr > :nth-child(n+2):nth-last-child(n+${n})`);

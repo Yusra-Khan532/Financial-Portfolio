@@ -1,20 +1,18 @@
 import { createContext, useContext, type ReactNode } from "react";
-import { Link } from "react-router";
 import { Icon } from "../lib/icons";
 import { planName } from "../lib/planNames";
+import { PlanLock, shownTier } from "./PlanLock";
 import { TIER, useUI, type Gate as PlanGate } from "../lib/ui";
 
 /** True on the page of a free example company: the server already sent everything, so nothing on it is locked. */
 export const OpenAccess = createContext(false);
 
-/** Task #411 (the team's 27 Nov list, bug 1): the Silver plan is gone; a Silver gate reads as Gold (lib/planNames), so it is drawn as Gold too, with
- *  Gold's colour and crown, never the retired Silver medal and grey. The gate itself is unchanged (who it opens for is lib/ui's has()). */
-export const shownTier = (tier: PlanGate): PlanGate => (tier === "silver" ? "gold" : tier);
+export { shownTier };
 
 /** Locks content the current plan doesn't include. In production the API never sends locked
  *  data; this overlay is what users see in its place. */
 export function Gate({ tier, title, points, children }: { tier: PlanGate; title: string; points: string[]; children: ReactNode }) {
-  const { has, upgrade } = useUI();
+  const { has } = useUI();
   const open = useContext(OpenAccess);
   const locked = !open && !has(tier);
   const look = shownTier(tier), t = TIER[look] ?? { n: planName(tier), ic: "crown", tc: "--t-gold" };   // task #410: a gate a mocked or older table does not name reads its plan name
@@ -22,19 +20,7 @@ export function Gate({ tier, title, points, children }: { tier: PlanGate; title:
     <div className={"gate" + (locked ? " is-locked" : "")}>
       <div inert={locked || undefined}>{children}</div>
       <div className="lock" style={{ "--tc": `var(${t.tc})` } as React.CSSProperties}>
-        <div className="lock-card">
-          <div className="lk-ic"><Icon name="lock" /></div>
-          {/* task #542 R3 and item 16: a plan tag carries a lock, never a crown */}
-          <span className={"tier " + look}><Icon name="lock" />{t.n} plan</span>
-          <h4 aria-level={2}>{title}</h4>
-          <ul>{points.map((p) => <li key={p}><Icon name="check" /><span>{p}</span></li>)}</ul>
-          {/* task #542 follow-up: the card's one action is the main (primary) button, so dark mode keeps its green fill; as a plain .btn the dark theme's
-              .btn:not(.primary) rule painted it the card's own colour */}
-          <button type="button" className="btn primary" onClick={() => upgrade(tier, `${title} is part of ${t.n}.`)}>
-            Unlock with {t.n} <Icon name="arrow" />
-          </button>
-          <span className="sub">Pricing at launch · <Link to="/plans">Compare plans</Link></span>
-        </div>
+        <PlanLock tier={tier} title={title} points={points} />
       </div>
     </div>
   );

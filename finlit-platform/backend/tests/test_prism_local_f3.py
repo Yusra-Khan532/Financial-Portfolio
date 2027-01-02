@@ -42,7 +42,7 @@ def test_every_card_gets_a_stance_that_passes_the_models_rule_or_none():
 
 def test_it_reads_the_card_and_says_where_the_parts_pull_apart():
     t = P.summary(CARD)
-    assert t.startswith("On the business side, sales and profit have grown steadily, with sound margins, and borrowing is under control")
+    assert t.startswith("On the business side, sales and profit have grown well, with sound margins, and borrowing is under control")
     assert "On price, the share price looks high against its earnings and its own history." in t
     assert "the recent and the longer price trends point different ways" in t
     assert t.endswith("Taken together, it is a sound business on a share price that already asks a lot of it.")

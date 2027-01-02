@@ -5,63 +5,33 @@
 // newsSentiments/NewsSentimentsPage.tsx, /timeline/<SYMBOL>), which draws CompanyFilings below. The report keeps its section heading (#news) and the card
 // #announcements, so old links still land, with a button that opens the timeline for the same company. Every word describes; nothing advises.
 import { useMemo, useRef, useState } from "react";
-import { Link } from "react-router";
 import type { Events } from "../lib/api";
 import { Icon, ExtMark } from "../lib/icons";
 import { Plain } from "../components/Plain";
 import { BseLine, useBseHeld, type BseFilings } from "./BseHeld";
 import { ChartHelp } from "../components/ChartHelp";
 import { SectionHead } from "./Sections";
-import { buttonClass } from "../components/ui/Button";
+import { CompanyDocuments } from "./CompanyDocuments";
 import { FilingScores } from "./FilingScores";
 import "../styles/news-filings.css";
 import { SentimentChip } from "../components/SentimentChip";
 import { meanSentiment, useSymbolSentiment, type Sentiment } from "../lib/sentiment";
-import { GROUP, GROUPS, dayMon, dayNum, filingsPlain, highlights, monShort, monthHead, sortFilings, type Filing, type GroupKey } from "../lib/filings";
+import { GROUP, GROUPS, dayNum, filingsPlain, highlights, monShort, monthHead, sortFilings, type Filing, type GroupKey } from "../lib/filings";
 
 const FIRST = 6;   // task #328 (developer file 27, change 7): six shown first (was eight)
 const safe = (link: string | null) => (link && /^https?:\/\//.test(link) ? link : null);
 const shortName = (n: string) => n.replace(/\s+(Ltd\.?|Limited)$/i, "").trim();
 
-/** The company's filings on News & filings (task #470's Company timeline; task #752: News sentiments merged into /news, the last 90 days of the
- *  company's filings with its own filings section below). */
-export const timelineHref = (symbol: string) => `/news?co=${encodeURIComponent(symbol.toUpperCase())}&range=90`;
+export { timelineHref } from "../lib/timeline";
 
-/** Task #470: the report's News and filings section is now a pointer: how many filings are held and the newest one's date, and a button that opens the
- *  Company timeline for the same company, where the filings, their filters, the presentations and the Sentiment analysis are. */
-export function NewsSection({ e, name, symbol, bse }: { e?: Events; name: string; symbol: string; /** task #946: set for a company listed only on BSE (the page reads it) */ bse?: BseFilings | null }) {
-  const fs = useMemo(() => sortFilings(e?.announcements ?? []), [e]);
-  const co = shortName(name);
-  const ex = bse ? "BSE" : "NSE";   // task #946: a company listed only on BSE files with BSE
-  const nRoutine = fs.filter((f) => f.routine).length;
-  const latest = fs.filter((f) => !f.routine).slice(0, 3);
+/** 25 Dec 2026: the report's News and filings section shows the documents themselves, in four columns (stock/CompanyDocuments.tsx); it was a pointer to
+ *  News & filings with the three latest rows. The full list with its filters and the sentiment stays on that page, one press away ("All"). */
+export function NewsSection({ e, symbol, bse }: { e?: Events; name: string; symbol: string; /** task #946: set for a company listed only on BSE (the page reads it) */ bse?: BseFilings | null }) {
   return (
-    <section className="block nf-block nf-moved">
-      {/* task #725 (change 57): the count line is a grey dot at the end of the section description, no longer a two-line note above the list */}
-      <SectionHead id="news" no="News & filings" icon="notes" tier="basic" sub="Now on the News & filings page, under Results, IPO & news." noteTitle="What is held"
-        note={<>{e ? (fs.length ? <>{fs.length} filing{fs.length === 1 ? "" : "s"} with {ex} in the feed{nRoutine > 0 ? ` (${nRoutine} routine)` : ""}, the newest on {dayMon(fs[0].date)}. </> : "No filings in the feed for this company yet. ") : null}
-          The list with its filters, the investor presentations and the Sentiment analysis are on one page.</>} />
-      <div className="card nf-go-card" id="announcements">
-        <div className="nf-go-t">
-          <span className="ci" aria-hidden="true"><Icon name="notes" /></span>
-          <div><h3>{co}: filings, news &amp; sentiment</h3></div>
-        </div>
-        <Link className={buttonClass("primary", "md", "nf-go-btn")} to={timelineHref(symbol)}>Open filings, news &amp; sentiment<span aria-hidden="true"> →</span></Link>
-        {/* task #502 (dev-44 R20, "two stubs that point elsewhere"): the three latest filings are shown here, from the feed this section already reads
-            (no extra request), each with its date, its group and a link to the filing on NSE; the full list stays on the Company timeline */}
-        {latest.length > 0 && (
-          <>{/* task #725 (change 38): date, category and title in fixed columns under a header row; the category a small label */}
-          <div className="fx-fil-h" aria-hidden="true"><span>Date</span><span>Category</span><span>Filing (opens the document on {ex})</span></div>
-          <ol className="nf-latest3 fx-fil" aria-label={`The ${latest.length} latest filings of ${co}`}>
-            {latest.map((f) => { const href = safe(f.link); return (
-              <li key={f.date + (f.time || "") + f.description.slice(0, 40)}>
-                <time dateTime={f.date}>{dayMon(f.date)}</time><span className="nf-l3-g">{GROUP[f.group]?.short ?? GROUP[f.group]?.label}</span>
-                <span className="nf-l3-t">{href ? <a href={href} target="_blank" rel="noopener noreferrer" title={`${f.title} (the filing on ${ex})`}>{f.title}<ExtMark /></a> : <span title={f.title}>{f.title}</span>}</span>
-              </li>); })}
-          </ol></>)}
-        {latest.length > 0 && <p className="faint nf-l3-src">Source: the company's filings with {ex}, newest first; routine filings are left out here.</p>}
-        <BseLine b={bse} />
-      </div>
+    <section className="block nf-block nf-docs">
+      <SectionHead id="news" no="News & filings" icon="notes" tier="basic" sub="The company's own filings with the exchange. Each one opens the original document." />
+      <CompanyDocuments e={e} symbol={symbol} />
+      <BseLine b={bse} />
     </section>
   );
 }

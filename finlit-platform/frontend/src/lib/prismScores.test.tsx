@@ -10,7 +10,7 @@ const S: PrismScore = {
 };
 
 describe("score bands", () => {
-  it("a Prism score is coloured by its word (task #502 D2): Strong / Healthy green from 65, Average orange 50-64.9, Weak / Poor red below 50", () => {
+  it("a Prism Fundamental score is coloured by its word (task #502 D2): Strong / Healthy green from 65, Average orange 50-64.9, Weak / Poor red below 50", () => {
     expect([100, 70, 66.7, 65, 64.9, 50, 49.9].map((v) => finalColor(v))).toEqual(["var(--band-hi)", "var(--band-hi)", "var(--band-hi)", "var(--band-hi)", "var(--band-mid)", "var(--band-mid)", "var(--band-lo)"]);
     expect(finalColor(66.7, "HEALTHY")).toBe("var(--band-hi)"); expect(finalColor(71.6, "HEALTHY")).toBe("var(--band-hi)");   // BPCL and MRPL: one word, one colour
     expect(finalColor(57.3, "AVERAGE")).toBe("var(--band-mid)"); expect(finalColor(37.5, "WEAK")).toBe("var(--band-lo)");
@@ -33,7 +33,7 @@ describe("batching", () => {
   });
 });
 
-describe("palette Prism scores", () => {
+describe("palette Prism Fundamental scores", () => {
   const html = (el: React.ReactElement) => renderToStaticMarkup(el);
   it("a row shows three scores", () => {
     const h = html(<PrismChips state={stateOf({ TCS: S }, "TCS")} />);
@@ -46,7 +46,7 @@ describe("palette Prism scores", () => {
   });
   it("the preview shows six labelled scores", () => {
     const h = html(<PrismPreviewScores state={stateOf({ TCS: S }, "TCS")} />);
-    for (const l of ["Growth &amp; Profitability", "Valuation", "Quality", "Risk", "Short-term technical", "Long-term technical"]) expect(h).toContain(l);
+    for (const l of ["Growth &amp; Profitability", "Valuation", "Quality", "Safety index", "Short-term technical", "Long-term technical"]) expect(h).toContain(l);
     expect(h).toContain("Positive"); expect(h).toContain("Negative");
     for (const bad of [/\bbuy\b/i, /\bsell\b/i, /\bhold\b/i, /\breduce\b/i, /target/i]) expect(h).not.toMatch(bad);
   });

@@ -73,9 +73,9 @@ const MORE: Record<number, { why?: Chip[]; causes: Chip[]; check: Chip[]; full?:
   1: {
     why: [c("split", "Sales vs profit gap", "Profit and sales moved very differently."), c("wave", "Quarter = momentum", "One quarter can be seasonal, so read it as momentum, not a trend.", "QoQ"),
       c("cal", "Year view = no seasonality", "Same-quarter view removes seasonality.", "YoY"), c("q", "Core gain or one-off?", "Strong profit growth may be real efficiency or a one-time boost.", "YoY")],
-    causes: [c("cal", "Seasonal demand", "Seasonal demand.", "QoQ"), c("cost", "Cost change", "Sudden cost changes.", "QoQ"), c("spark", "One-time items", "One-time gains or expenses, discounting, higher interest or tax.", "QoQ"),
-      c("down", "Lower input costs", "Costs growing slower than sales, lower input costs.", "YoY"), c("bars", "Weak base last year", "A weak base last year.", "YoY"), c("pct", "Lower interest/tax", "One-time gains, lower interest.", "YoY")],
-    check: [c("cal", "Same quarter last year", "Same quarter last year.", "QoQ"), c("spark", "One-time items", "One-time items in the results.", "QoQ"), c("gap", "Operating vs net gap", "Gap between operating and net profit.", "QoQ"),
+    causes: [c("cal", "Seasonal demand", "Sales in some quarters are always higher, such as a festival quarter.", "QoQ"), c("cost", "Cost change", "Sudden cost changes.", "QoQ"), c("spark", "One-time items", "One-time gains or expenses, discounting, higher interest or tax.", "QoQ"),
+      c("down", "Lower input costs", "Costs growing slower than sales, lower input costs.", "YoY"), c("bars", "Weak base last year", "A poor quarter a year ago makes this one look stronger.", "YoY"), c("pct", "Lower interest/tax", "One-time gains, lower interest.", "YoY")],
+    check: [c("cal", "Same quarter last year", "Compare with the same quarter last year, not the last one.", "QoQ"), c("spark", "One-time items", "One-time items in the results.", "QoQ"), c("gap", "Operating vs net gap", "Gap between operating and net profit.", "QoQ"),
       c("search", "Core business profit?", "Is profit from the core business?", "YoY"), c("up", "Margin trend", "Is margin improving over several quarters?", "YoY"), c("cash", "Cash flow", "Is cash flow strong?", "YoY")],
     full: {
       why: "Quarter on quarter: Profit and sales moved very differently. One quarter can be seasonal, so read it as momentum, not a trend. Year on year: Same-quarter view removes seasonality. Strong profit growth may be real efficiency or a one-time boost.",
@@ -83,12 +83,12 @@ const MORE: Record<number, { why?: Chip[]; causes: Chip[]; check: Chip[]; full?:
       check: "Quarter on quarter: Same quarter last year. One-time items in the results. Gap between operating and net profit. Year on year: Is profit from the core business? Is margin improving over several quarters? Is cash flow strong?",
     },
   },
-  2: { causes: [c("spark", "One-off gains", "One-off gains"), c("down", "Cost cuts or mix", "Cost cuts or a better product mix"), c("pct", "Lower interest/tax", "Lower tax or interest")], check: [c("up", "Margin trend", "Operating margin trend"), c("cash", "Other income", "Other income and exceptional items"), c("search", "Why sales fell", "Why sales fell")] },
-  3: { causes: [c("cost", "Costs outpace sales", "Costs rising faster than sales"), c("down", "Weaker margins", "Weaker pricing or margins"), c("pct", "Higher interest/tax", "Higher interest, depreciation or tax"), c("spark", "One-off charges", "One-off charges")], check: [c("up", "Margin vs last year", "Operating margin against last year"), c("spark", "One-off items", "Exceptional items and one-off charges"), c("pct", "Interest and tax", "Interest and tax lines")] },
+  2: { causes: [c("spark", "One-off gains", "A gain that will not repeat, such as the sale of an asset"), c("down", "Cost cuts or mix", "Cost cuts or a better product mix"), c("pct", "Lower interest/tax", "Lower tax or interest")], check: [c("up", "Margin trend", "Operating margin trend"), c("cash", "Other income", "Other income and exceptional items"), c("search", "Why sales fell", "What management says about the fall in sales")] },
+  3: { causes: [c("cost", "Costs outpace sales", "Costs rising faster than sales"), c("down", "Weaker margins", "Weaker pricing or margins"), c("pct", "Higher interest/tax", "Higher interest, depreciation or tax"), c("spark", "One-off charges", "A cost that will not repeat, such as a write-off")], check: [c("up", "Margin vs last year", "Operating margin against last year"), c("spark", "One-off items", "Exceptional items and one-off charges"), c("pct", "Interest and tax", "Interest and tax lines")] },
   4: { causes: [c("cost", "Costs match sales", "Costs rising as fast as sales"), c("pct", "Discounting", "Discounting to win volume"), c("spark", "One-off charges", "One-off charges in the period")], check: [c("up", "Margin trend", "Operating margin trend"), c("cost", "Input and staff costs", "Raw material and staff costs"), c("repeat", "Repeats next quarter?", "Whether the next quarter repeats it")] },
   5: { causes: [c("cash", "Other income", "Non-operating or other income"), c("spark", "One-off savings", "Exceptional savings or write-backs"), c("pct", "Lower interest/tax", "Lower tax or interest")], check: [c("cash", "Other income line", "Other income in the P&L"), c("gap", "Operating vs net gap", "Operating profit against net profit"), c("repeat", "Can it repeat?", "Whether the gain can repeat")] },
   6: { causes: [c("down", "Weaker demand", "Weaker demand or a slowdown"), c("people", "Price cuts, lost clients", "Price cuts or lost customers"), c("cost", "Fixed costs, less sales", "Fixed costs spread over lower sales")], check: [c("search", "Demand commentary", "Management commentary on demand"), c("bars", "Order book, volumes", "Order book or volumes"), c("people", "Peers the same?", "Whether peers saw the same")] },
-  7: { causes: [c("cash", "Other income", "Other income or non-operating gains"), c("pct", "Lower tax", "Lower tax or a tax credit"), c("pct", "Lower interest", "Lower interest cost")], check: [c("cash", "Other income line", "Other income in the P&L"), c("pct", "Tax rate vs last year", "Tax rate against last year"), c("up", "Operating profit trend", "Operating profit trend")] },
+  7: { causes: [c("cash", "Other income", "Other income or non-operating gains"), c("pct", "Lower tax", "Lower tax or a tax credit"), c("pct", "Lower interest", "Lower interest cost")], check: [c("cash", "Other income line", "Other income in the P&L"), c("pct", "Tax rate vs last year", "Tax rate against last year"), c("up", "Operating profit trend", "Whether operating profit is rising too")] },
   8: { causes: [c("cost", "Business or cost change", "A change in the business or its costs"), c("repeat", "Repeating one-offs", "Repeating one-off items"), c("pct", "Pricing or mix shift", "A shift in pricing or mix")], check: [c("cal", "Quarter vs year-ago", "Each quarter against the same one a year earlier"), c("up", "Margin over the run", "Operating margin over the run"), c("search", "Commentary", "Management commentary")] },
 };
 const WHY_SHORT: Record<number, [IconName, string]> = { 2: ["spark", "One-offs or cost cuts?"], 3: ["cost", "Cost or margin pressure?"], 4: ["warn", "Growth not reaching profit"], 5: ["cash", "Gains beyond operations?"], 6: ["down", "Possible slowdown"], 7: ["cash", "Non-operating gains?"], 8: ["repeat", "Structural change?"] };
@@ -97,7 +97,7 @@ const chipsOf = (x: Insight, tab: Tab): Chip[] => {
   if (tab === "why") return m.why ?? [c(WHY_SHORT[x.case]?.[0] ?? "info", WHY_SHORT[x.case]?.[1] ?? "Why it matters", x.why)];
   return m[tab];
 };
-const fullOf = (x: Insight, tab: Tab) => MORE[x.case].full?.[tab] ?? chipsOf(x, tab).map((k) => k.tip.replace(/\.?$/, ".")).join(" ");
+const fullOf = (x: Insight, tab: Tab) => MORE[x.case].full?.[tab] ?? chipsOf(x, tab).map((k) => k.tip.replace(/([.?])?$/, (m) => m || ".")).join(" ");
 
 const SEV = { watch: "Watch", caution: "Investigate" } as const;
 const sgn = (v: number) => (v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v).toFixed(1) + "%";
@@ -122,7 +122,7 @@ const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct
 export const dmy = (d: string | null) => (d && /^\d{4}-\d{2}-\d{2}/.test(d) ? `${+d.slice(8, 10)} ${MON[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}` : "");
 const line = (g: Growth, lender: boolean) => [["revenue", g.revenue], ["net profit", g.profit], ...(lender ? [] : [["operating profit", g.operating]])].filter((x) => x[1] != null).map((x) => `${x[0]} ${sgn(x[1] as number)}`).join(", ");
 
-/** Two bars, revenue growth against net profit growth, with the multiple ("3.3x faster") when one is at least 1.5 times the other and both are positive.
+/** Two bars, revenue growth against net profit growth, with the multiple ("3.3× faster") when one is at least 1.5 times the other and both are positive.
  *  It only draws the figures already shown in the tiles (the multiple is their ratio); nothing new is computed from raw data. */
 export function GapBars({ g, sentence }: { g: Growth; sentence?: string | null }) {
   const r = g.revenue, p = g.profit;
@@ -130,7 +130,7 @@ export function GapBars({ g, sentence }: { g: Growth; sentence?: string | null }
   const max = Math.max(Math.abs(r), Math.abs(p), 0.1);
   const w = (v: number) => `${Math.max(3, Math.round((Math.abs(v) / max) * 100))}%`;
   const both = r > 0 && p > 0, hi = Math.max(r, p), lo = Math.min(r, p);
-  const mult = both && hi / lo >= 1.5 ? `${(hi / lo).toFixed(1)}x faster` : null;
+  const mult = both && hi / lo >= 1.5 ? `${(hi / lo).toFixed(1)}× faster` : null;
   const who = p >= r ? "Net profit" : "Revenue";
   return (
     <div className="plf-gap" title={sentence || undefined} role="img" aria-label={`Revenue ${sgn(r)} against net profit ${sgn(p)}${mult ? `: ${who.toLowerCase()} ${mult}` : ""}`}>
@@ -229,7 +229,7 @@ export function CompareTable({ v, lender, recent }: { v: PeriodView; lender: boo
   if (v.against != null) cols.push({ k: "y", h: "Year on year", sub: `${v.period} vs ${v.against}`, g: v.growth });
   const rows: [string, keyof Growth][] = [["Revenue", "revenue"], ["Net profit", "profit"], ...(!lender ? [["Operating profit", "operating"] as [string, keyof Growth]] : [])];
   const shown = rows.filter(([, k]) => cols.some((c) => c.g[k] != null));
-  const faster = (g: Growth) => { const r = g.revenue, p = g.profit; if (r == null || p == null) return "—"; if (r > 0 && p > 0) { const m = p / r; return m >= 1 ? `${m.toFixed(1)}x faster` : `${(r / p).toFixed(1)}x slower`; } return p > r ? "Net profit ahead" : p < r ? "Net profit behind" : "Same pace"; };
+  const faster = (g: Growth) => { const r = g.revenue, p = g.profit; if (r == null || p == null) return "—"; if (r > 0 && p > 0) { const m = p / r; return m >= 1 ? `${m.toFixed(1)}× faster` : `${(r / p).toFixed(1)}× slower`; } return p > r ? "Net profit ahead" : p < r ? "Net profit behind" : "Same pace"; };
   return (
     <div className="plf-blk plf-cmp" role="tabpanel">
       <div className="plft" role="table" aria-label="Growth compared" style={{ "--n": cols.length } as React.CSSProperties}>
@@ -261,7 +261,7 @@ export function InsightList({ x }: { x: Insight }) {
       </div>
       <ul className="plf-pis" role="tabpanel">
         {chipsOf(x, tab).map((k) => (
-          <li key={k.t} className="plf-pi"><span className="plf-pi-l"><Ico n={k.ic} /><b>{k.t}</b>{k.tag && <small className={`plf-tag plf-tag-${k.tag.toLowerCase()}`}>{k.tag}</small>}</span><span className="plf-pi-d">{k.tip.replace(/\.?$/, ".")}</span></li>))}
+          <li key={k.t} className="plf-pi"><span className="plf-pi-l"><Ico n={k.ic} /><b>{k.t}</b>{k.tag && <small className={`plf-tag plf-tag-${k.tag.toLowerCase()}`}>{k.tag}</small>}</span><span className="plf-pi-d">{k.tip.replace(/([.?])?$/, (m) => m || ".")}</span></li>))}
       </ul>
     </section>
   );

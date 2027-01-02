@@ -25,6 +25,7 @@ import { capFirst } from "../lib/dots";
 import { RUPEE_CEILING, labelPx, rupeeTicks } from "../lib/calcFormat";
 import { CalcTour, TOURS } from "../components/CalcTour";
 import { Info } from "../components/Info";
+import { touchWords } from "../lib/touchWords";
 
 /** Task #660 T (19-4, 19-i1): one line on each input and result, as the other calculators have, through the site's shared (i). */
 export const SIP_HELP = {
@@ -466,7 +467,7 @@ export function SipCalculator() {
 
         <section className={"sip-card" + (stale ? " sip-stale" : "")} aria-labelledby="sipGrowth">
           <div className="sip-ch">
-            <div><h2 id="sipGrowth">How it grows</h2><p>Hover or use the arrow keys to read any year. Dots mark round amounts.</p></div>
+            <div><h2 id="sipGrowth">How it grows</h2><p>{touchWords("Hover or use the arrow keys to read any year.")} Dots mark round amounts.</p></div>
             <label className="sip-tog"><input type="checkbox" checked={showBand} onChange={(e) => setShowBand(e.target.checked)} /><span />Range if returns are 3 points lower or higher</label>
           </div>
           <GrowthChart s={s} band={band} />

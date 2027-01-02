@@ -15,7 +15,7 @@ import { DashCards } from "./DashCards";
 import { ScoreRing, bandWord } from "../ScoreRing";
 import { afterDot, capFirst } from "../../lib/dots";
 
-const PARTS: [keyof Row, string, string][] = [["prism_fundamental", "Growth & Profitability", "growth"], ["prism_valuation", "Valuation", "valuation"], ["prism_quality", "Quality", "quality"], ["prism_risk", "Risk (higher is safer)", "risk"]];
+const PARTS: [keyof Row, string, string][] = [["prism_fundamental", "Growth & Profitability", "growth"], ["prism_valuation", "Valuation", "valuation"], ["prism_quality", "Quality", "quality"], ["prism_risk", "Safety index", "risk"]];
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const avg = (xs: (number | null)[]) => { const v = xs.filter((x): x is number => x != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
 /** Task #195: the site's bands, as the ring draws them (Strong 80+ and Healthy 65–79 green, Average 50–64 orange, Weak and Poor below 50 red), so a part of 69 is green on the ring and its bar alike. */
@@ -66,14 +66,14 @@ export function PortfolioGlance({ held, rows, loading }: { held: string[]; rows:
   const w = (n: number) => `${(n / total) * 100}%`;
   const sizeLine = g.sizes.map((s) => `${s.count} ${s.label.toLowerCase()}`).join(", ");
   return (
-    <Card id="portfolio" title={<>Your equity at a glance<Tip text="Average Prism score. FinLit Prism rates each company's financial health from 0 to 100. This is the average across your shares." label="About “Your equity at a glance”" /></>} className="dsh-pg"
+    <Card id="portfolio" title={<>Your equity at a glance<Tip text="Average Prism Fundamental score. Prism Fundamental rates each company's financial health from 0 to 100. This is the average across your shares." label="About “Your equity at a glance”" /></>} className="dsh-pg"
       sub={`${g.count} ${g.count === 1 ? "share" : "shares"} · Read with FinLit Prism, like the Equity portfolio page`}>
       {loading ? <Rows n={3} h={40} /> : <>
         {g.scored === 0 ? (has("gold")
-          ? <p className="dsh-note">No Prism score is stored yet for these shares. A share's score appears here once its Prism score has been calculated; <Link to="/prism">open FinLit Prism</Link>.</p>
+          ? <p className="dsh-note">No Prism Fundamental score is stored yet for these shares. A share's score appears here once its Prism Fundamental score has been calculated; <Link to="/prism">open FinLit Prism</Link>.</p>
           : <p className="dsh-note">The average score, score colours and Prism parts use FinLit Prism, part of Gold. <Link to="/plans">See plans</Link>.</p>) : <>
           <div className="dx-gl-a"><div className="dsh-pg-top">
-            <div className="dsh-pg-ringw" role="img" aria-label={`Average Prism score ${g.avgPrism ?? "not available"} out of 100${g.avgPrism != null ? `, ${bandWord(g.avgPrism).word}` : ""}; ${g.parts.map((p) => `${p.label} ${p.value ?? "no score"}`).join(", ")}`}>
+            <div className="dsh-pg-ringw" role="img" aria-label={`Average Prism Fundamental score ${g.avgPrism ?? "not available"} out of 100${g.avgPrism != null ? `, ${bandWord(g.avgPrism).word}` : ""}; ${g.parts.map((p) => `${p.label} ${p.value ?? "no score"}`).join(", ")}`}>
               <ScoreRing parts={g.parts.map((p) => ({ key: p.key, value: p.value }))} score={g.avgPrism} /></div>
             <div>
               <p className="dsh-lh first">Score bands</p>
@@ -90,7 +90,7 @@ export function PortfolioGlance({ held, rows, loading }: { held: string[]; rows:
         </>}
         <div className="dx-gl-c"><p className="dsh-note dsh-pg-spread">{g.industries} {g.industries === 1 ? "industry" : "industries"}{g.largest && g.industries > 1 ? `, the largest holds ${g.largest.count} of ${g.count}` : ""}{sizeLine ? ` · ${capFirst(sizeLine)} ${g.sizes.reduce((a, b) => a + b.count, 0) === 1 ? "company" : "companies"}` : ""}</p>
         <Link className="dsh-link foot" to="/holdings">Open Equity portfolio →</Link></div>
-        {g.scored > 0 && (() => { const v = (l: string) => g.parts.find((p) => p.label.startsWith(l))?.value ?? null; const c = portfolioCard({ growth: v("Growth"), valuation: v("Valuation"), quality: v("Quality"), risk: v("Risk") }); return c ? <div className="dx-gl-d"><div className="sp dsh-cards dsh-cards-after"><DashCards items={[c]} scope="portfolio" /></div></div> : null; })()}
+        {g.scored > 0 && (() => { const v = (l: string) => g.parts.find((p) => p.label.startsWith(l))?.value ?? null; const c = portfolioCard({ growth: v("Growth"), valuation: v("Valuation"), quality: v("Quality"), risk: v("Safety") }); return c ? <div className="dx-gl-d"><div className="sp dsh-cards dsh-cards-after"><DashCards items={[c]} scope="portfolio" /></div></div> : null; })()}
       </>}
     </Card>
   );

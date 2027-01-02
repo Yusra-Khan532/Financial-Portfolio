@@ -163,7 +163,7 @@ def test_a_company_without_a_sector_reading_cannot_pass_and_quarters_need_eight_
 def test_the_screen_columns_words_and_card():
     p = BY_ID[SH]
     assert p.group == "sectors" and p.added == "2026-12-07" and p.fresh_sectors and not p.floor and [c.id for c in p.chips] == ["top-10"] and not p.chips[0].default
-    assert p.name == "Strong stocks in healthy sectors" and p.card_text.startswith('"Strong" here means price strength, not the Prism score.') and len(p.how_it_works) >= 4
+    assert p.name == "Strong stocks in healthy sectors" and p.card_text.startswith('"Strong" here means price strength, not the Prism Fundamental score.') and len(p.how_it_works) >= 4
     assert p.about[0].startswith("Stocks in an uptrend on both views") and len(p.about[1]) == 3
     text = " ".join([p.name, p.card_text, p.about[0], *p.about[1], *p.how_it_works]).lower()
     for w in BANNED_WORDS + ("target", "recommended", "buy", "sell"):

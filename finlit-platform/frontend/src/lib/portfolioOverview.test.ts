@@ -14,7 +14,7 @@ describe("plan and model", () => {
     expect(modelFor("silver")).toBe("finlit"); expect(modelFor("gold")).toBe("prism"); expect(modelFor("basic")).toBeNull(); expect(modelFor("basic", true)).toBe("prism");
   });
   it("the banners are the founder's words", () => {
-    expect(MODEL_BANNER.prism).toBe("Scores on this page use FinLit Prism, our advanced model: four financial-health parts (Growth & Profitability, Valuation, Quality, Risk) and two technical views (short and long term). Higher is better for the four parts; a high Risk score means lower risk.");
+    expect(MODEL_BANNER.prism).toBe("Scores on this page use FinLit Prism, our advanced model: four financial-health parts (Growth & Profitability, Valuation, Quality, Safety index) and two technical views (short and long term). Higher is better for the four parts; a high Safety index means lower risk.");
     expect(MODEL_BANNER.finlit).toBe("FinLit Prism, FinLit's only company score, comes with Gold: on this plan your shares are listed without a score. See plans.");
   });
 });
@@ -36,14 +36,14 @@ describe("tab state in the address", () => {
 });
 
 describe("columns per tab and plan", () => {
-  it("Overview Silver: no score column and no parts (task #283); Gold: Prism score, four parts and two technical views, no pillars", () => {
+  it("Overview Silver: no score column and no parts (task #283); Gold: Prism Fundamental score, four parts and two technical views, no pillars", () => {
     expect(columnsFor("overview", "finlit").map((c) => c.label)).toEqual(["Share", "Latest price", "Today (%)", "Market cap"]);
-    expect(columnsFor("overview", "prism").map((c) => c.label)).toEqual(["Share", "Latest price", "Today (%)", "Market cap", "Prism score", "Growth & Profitability", "Valuation", "Quality", "Risk", "Short term", "Long term"]);
+    expect(columnsFor("overview", "prism").map((c) => c.label)).toEqual(["Share", "Latest price", "Today (%)", "Market cap", "Prism Fundamental", "Growth & Profitability", "Valuation", "Quality", "Safety index", "Short term", "Long term"]);
     expect(columnsFor("overview", "prism").map((c) => c.label)).not.toContain("Growth");
   });
   it("Ratios and Financials columns follow the reference", () => {
     expect(columnsFor("ratios", "finlit").map((c) => c.label)).toEqual(["Share", "Latest price", "Today (%)", "Market cap", "Dividend yield (%)", "P/E", "ROE (%)", "Debt to equity (x)", "P/BV (x)"]);
-    expect(columnsFor("financials", "prism").map((c) => c.label)).toEqual(["Share", "Prism score", "Latest price", "Today (%)", "Year end", "Statement", "Net sales / revenue (₹ Cr)", "Other income (₹ Cr)", "Operating profit (₹ Cr)", "Interest paid (₹ Cr)", "Tax ratio (%)", "Net profit (₹ Cr)", "EPS (₹)"]);
+    expect(columnsFor("financials", "prism").map((c) => c.label)).toEqual(["Share", "Prism Fundamental", "Latest price", "Today (%)", "Year end", "Statement", "Net sales / revenue (₹ Cr)", "Other income (₹ Cr)", "Operating profit (₹ Cr)", "Interest paid (₹ Cr)", "Tax ratio (%)", "Net profit (₹ Cr)", "EPS (₹)"]);
     expect(columnsFor("financials", "prism", "quarter")[4].label).toBe("Quarter end");
   });
 });
@@ -118,7 +118,7 @@ describe("filter, sort, summary", () => {
     expect(s.bands).toEqual({ hi: 0, mid: 0, lo: 0, na: 7 }); expect(bandCounts(S, "finlit")).toEqual(s.bands);
     expect(s.sectors.length).toBe(5); expect(s.parts).toEqual([]);
     const g = summarize(G, "prism");
-    expect(g.scored).toBe(3); expect(g.average).toBeCloseTo((71.4 + 64.2 + 83.9) / 3, 5); expect(g.parts.map((p) => p.label)).toEqual(["Growth & Profitability", "Valuation", "Quality", "Risk"]);
+    expect(g.scored).toBe(3); expect(g.average).toBeCloseTo((71.4 + 64.2 + 83.9) / 3, 5); expect(g.parts.map((p) => p.label)).toEqual(["Growth & Profitability", "Valuation", "Quality", "Safety index"]);
   });
 });
 
@@ -130,7 +130,7 @@ describe("CSV per tab", () => {
   it("Overview CSV for Silver has no score (task #283), for Gold the Prism parts and technical scores and no pillars", () => {
     const a = rows(toCsv(S, "overview", "finlit", "year")), b = rows(toCsv(G, "overview", "prism", "year"));
     expect(a[0]).toBe('"Symbol","Company","Sector","Latest price","Today (%)","Market cap","Note"');
-    expect(b[0]).toContain('"Prism score","Growth & Profitability","Valuation","Quality","Risk","Short term","Long term"'); expect(b[0]).not.toMatch(/Growth(?! & Profitability)/);
+    expect(b[0]).toContain('"Prism Fundamental","Growth & Profitability","Valuation","Quality","Safety index","Short term","Long term"'); expect(b[0]).not.toMatch(/Growth(?! & Profitability)/);
     expect(a).toHaveLength(8); expect(a[1]).toBe('"RELIANCE","Reliance Industries Ltd","Refineries & Marketing",1184,-1.21,1602252.58,""');
     expect(b[1]).toContain(',71.4,"Fair","Weak","Strong","Strong",34.2,-22.4,');
   });

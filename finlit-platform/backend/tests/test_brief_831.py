@@ -41,9 +41,9 @@ def test_holdings_and_follows_and_the_figures():
     held, followed = build.member_symbols(json.dumps({"lists": [{"id": "w", "symbols": ["tcs", "INFY"]}]}),
                                           {"holdings": [{"symbol": "INFY"}, {"symbol": "RELIANCE"}, {"x": 1}]})
     assert held == ["INFY", "RELIANCE"] and followed == ["TCS"]
-    assert build.money(1234.4) == "Rs 1,234 cr" and build.money(56.78) == "Rs 56.8 cr" and build.money(3.456) == "Rs 3.46 cr"
+    assert build.money(1234.4) == "Rs 1,234 Cr" and build.money(56.78) == "Rs 56.8 Cr" and build.money(3.456) == "Rs 3.46 Cr"
     fig = build.result_figure({"quarter": "2026-09", "revenue": 1234.4, "sales_yoy": 12.34, "net_profit": 120.0, "profit_yoy": -4.0})
-    assert fig == "Revenue Rs 1,234 cr (+12.3% YoY) · net profit Rs 120 cr (-4.0% YoY), quarter to Sep 2026"
+    assert fig == "Revenue Rs 1,234 Cr (+12.3% YoY) · net profit Rs 120 Cr (-4.0% YoY), quarter to Sep 2026"
     assert build.bell_title(date(2026, 12, 18), [{"symbol": "A"}, {"symbol": "A"}, {"symbol": None}]) == \
         "Your morning brief, 18 Dec: 3 updates on 1 of your companies"
 
@@ -104,7 +104,7 @@ async def test_each_member_gets_their_own_brief_once(app, anon):  # noqa: F811
     assert not any(s == "BRC" for _, s in syms)                                          # not this member's company
     assert not any("Trading Window" in x["title"] for x in lines)                          # routine: left out
     res = next(x for x in lines if x["kind"] == "result")
-    assert res["group"] == "held" and res["figure"].startswith("Revenue Rs 1,234 cr (+12.3% YoY)") and res["link"].endswith("BRA_0.pdf")
+    assert res["group"] == "held" and res["figure"].startswith("Revenue Rs 1,234 Cr (+12.3% YoY)") and res["link"].endswith("BRA_0.pdf")
     assert next(x for x in lines if x["kind"] == "filing")["group"] == "followed"
     assert theirs == 0                                                                     # switched off
     kinds = [x["kind"] for x in bells]

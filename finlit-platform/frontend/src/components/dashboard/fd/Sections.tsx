@@ -3,16 +3,18 @@
 //                remembered with the account) and the header's own tools on the right. A folded section shows its one-line summary in the header.
 //   FdCustomise  the side panel's content: each section on or off and "Starts open" / "Starts folded", Reset to default, Done.
 // Every change is saved with the account (prefs.dashLayout). Classes fd-.
-import { type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
+import { useHeldHeight } from "../../../lib/heldHeight";
 import { useDx } from "../dx";
 import { FD_BLOCKS, FD_BY, FD_DEFAULT, fdNo, type FdId, type FdLayout } from "../../../lib/fdLayout";
 
 export function FdSection({ id, w, children, right, sub, sum, folded, onFold }: { id: FdId; w: "full" | "half"; children: ReactNode; right?: ReactNode;
   /** the line under the title when the section words it itself (else the pack's line) */ sub?: string;
   /** what the section says right now, shown in the header while it is folded */ sum?: string; folded: boolean; onFold: () => void }) {
-  const b = FD_BY[id];
+  const b = FD_BY[id], box = useRef<HTMLElement>(null);
+  useHeldHeight(box, id, !folded);   // task #660 (M9)
   return (
-    <section className={"fd-card " + w + (folded ? " fd-folded" : "")} id={"fd-" + id} aria-labelledby={"fd-h-" + id} data-fd={id}>
+    <section ref={box} className={"fd-card " + w + (folded ? " fd-folded" : "")} id={"fd-" + id} aria-labelledby={"fd-h-" + id} data-fd={id}>
       <div className="fd-hd">
         <div className="fd-hdt" role="button" tabIndex={0} aria-expanded={!folded} aria-controls={"fd-b-" + id} onClick={onFold}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onFold(); } }}>

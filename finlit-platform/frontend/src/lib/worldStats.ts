@@ -21,7 +21,10 @@ const SHORT_E = /^N too small: (no episode[^;]*?|\d+ episodes?.*?) when (.+?) wi
 
 /** "1% move in Brent crude" → "Brent crude: each 1% daily move", "1-point change in the shortfall" → "The shortfall: each 1-point daily change";
  *  anything else → "Each <unit>, same day". */
-function betaLabel(unit: string): string {
+const YIELD: Record<string, string> = { us10y: "US 10-year yield", us2y: "US 2-year yield", us5y: "US 5-year yield", us30y: "US 30-year yield", in10y: "India 10-year yield" };
+function betaLabel(unit: string, factor?: string): string {
+  // 25 Dec 2026: "in the yield" did not say which one, so two rows read the same
+  if (factor && YIELD[factor] && / in the yield$/i.test(unit)) return `${YIELD[factor]}: each 1 percentage point daily change`;
   const m = /^(1(?:%|[- ]point|[- ]rupee|[- ]unit)?)\s*(?:move|change|rise) in (.+)$/i.exec(unit);
   return m ? `${m[2].charAt(0).toUpperCase()}${m[2].slice(1)}: each ${m[1]} daily ${/%/.test(m[1]) ? "move" : "change"}` : `Each ${unit}, same day`;
 }
@@ -47,7 +50,7 @@ export function statsTable(stats: LinkStats | null | undefined, companyName: str
       if ((m = BETA.exec(t))) {
         if (c.sector) sectorName = m[4];
         const f = ("factor" in r && r.factor) || m[6]; const k = (seen.get("b:" + f) ?? 0); seen.set("b:" + f, k + 1);
-        const label = betaLabel(m[6]) + (k ? " (longer window)" : ""); factorLabel.set(f, betaLabel(m[6]));
+        const label = betaLabel(m[6], f) + (k ? " (longer window)" : ""); factorLabel.set(f, betaLabel(m[6], f));
         const tv = m[8] ? num(m[8]) : null, held = m[10] ? +m[10] : null, of = m[11] ? +m[11] : null;
         const verdict: [string, StatTone] | null = tv == null ? null : Math.abs(tv) >= 2 && held != null && of != null && held >= Math.ceil(of * 0.8) ? ["Clear link", "ok"] : Math.abs(tv) >= 2 ? ["Some link", "mid"] : ["No clear link", "none"];
         row(`b:${f}:${k}`, label, 1 + k * 0.1).cells[ci] = { big: fmt(num(m[5])), sub: ["on the same day", held != null ? `sign held in ${held} of ${of} periods` : "", `${m[1]} sessions`].filter(Boolean).join(" · "), verdict, line: minus(t) };

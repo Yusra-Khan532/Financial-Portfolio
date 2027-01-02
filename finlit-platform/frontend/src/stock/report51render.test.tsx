@@ -21,9 +21,9 @@ describe("The industry in numbers, drawn", () => {
     st.groups = Object.fromEntries(["ME", "A", "B", "C", "D"].map((s) => [s, { slug: "petroleum-products", name: "Petroleum Products" }]));
     const { container } = draw();
     await waitFor(() => expect(container.querySelectorAll(".in-row:not(.in-hd)")).toHaveLength(9));
-    expect(container.querySelector(".in-part .in-txt")!.textContent).toMatch(/^Reliance is the largest of the 5 Petroleum Products companies, with 80% of the industry's market value; the next largest, A and B, have 9\.0% and 6\.0%\.$/);
+    expect(container.querySelector(".in-part .in-txt")!.textContent).toMatch(/^Reliance is the largest of the 5 companies in Petroleum Products, with 80% of the industry's market value; the next largest, A and B, have 9\.0% and 6\.0%\.$/);
     expect(container.querySelectorAll(".in-bar i")).toHaveLength(5);   // the four largest and "the other 1"
-    expect([...container.querySelectorAll(".in-grp > .in-gt")].map((x) => x.textContent)).toEqual(["Valuation", "Returns and margin", "Growth over five years", "Debt"]);
+    expect([...container.querySelectorAll(".in-grp > .in-gt")].map((x) => x.textContent)).toEqual(["Valuation", "Returns and margin", "Growth over up to five years", "Debt"]);
     expect(container.querySelector(".in-stand li")!.textContent).toBe("Reliance is priced at more times its profit: 22.6×, against 7.0× for the typical company.");
     const pe = container.querySelectorAll(".in-row:not(.in-hd)")[0];
     expect(pe.querySelector(".in-what")!.textContent).toMatch(/^Price for each ₹1 of yearly profitP\/E/);
@@ -36,7 +36,7 @@ describe("The industry in numbers, drawn", () => {
   it("too few companies, and a failed load, each say why", async () => {
     st.fail = false; st.rows = [row("ME", 8, 20), row("A", 9, 9)]; st.groups = { ME: { slug: "petroleum-products", name: "x" }, A: { slug: "petroleum-products", name: "x" } };
     draw();
-    await waitFor(() => expect(screen.getByText(/Too few Petroleum Products companies have screener figures for a comparison \(2\)/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/Too few companies in Petroleum Products have screener figures for a comparison \(2\)/)).toBeTruthy());
     cleanup(); st.fail = true;
     draw();
     await waitFor(() => expect(screen.getByText(/The industry's figures could not be loaded/)).toBeTruthy(), { timeout: 5000 });   // the block retries once

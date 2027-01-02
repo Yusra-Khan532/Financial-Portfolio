@@ -48,9 +48,8 @@ const clean = (s: string) => { const t = s.trim().replace(/,/g, ""); return t ==
 const str = (v: number | null | undefined) => (v == null ? "" : String(v));
 const num = (v: string): number | null => (v === "" ? null : Number(v));
 
-export function EtfBar({ state, data, update, onReset }: {
-  state: ListState; data?: EtfList; /** changes some of the list's state (the page goes back to the first page) */ update: (p: Partial<ListState>) => void; onReset: () => void;
-}) {
+export function EtfBar({ state, data, update, onReset, list }: {
+  state: ListState; data?: EtfList; /** changes some of the list's state (the page goes back to the first page) */ update: (p: Partial<ListState>) => void; onReset: () => void; list?: Parameters<typeof FilterBar>[0]["list"] }) {
   const [catQ, setCatQ] = useState("");
   const groups = data?.groups ?? [];
   const cats = data?.categories ?? [];
@@ -111,5 +110,5 @@ export function EtfBar({ state, data, update, onReset }: {
 
   const total = data?.total;
   const countLine = total == null ? null : <><b>{total.toLocaleString("en-IN")}</b> ETF{total === 1 ? "" : "s"} match</>;
-  return <FilterBar id="etfs" quick={quick} search={search} row={row} more={more} moreOn={moreOn} pills={pills} count={countLine} onReset={onReset} canReset={pills.length > 0} />;
+  return <FilterBar id="etfs" quick={quick} search={search} row={row} more={more} moreOn={moreOn} pills={pills} count={countLine} onReset={onReset} canReset={pills.length > 0} list={list} />;
 }

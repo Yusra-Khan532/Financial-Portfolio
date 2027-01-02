@@ -3,6 +3,8 @@
 // Two tabs: Tracked investors (the editors' list, each investor under every name they file with) and All named holders (the filings as written; open to
 // everyone). Tracked investors and every portfolio page are part of Gold, and the server sends them only to Gold (finlit/superinvestors.py).
 // Pages: /superinvestors, /superinvestors/<tracked-key>, /superinvestors/name/<name-key>. Describes, never advises. Styles: styles/superinvestors.css.
+import { count } from "../lib/headFigures";
+import { grp } from "../lib/flowsMath";
 import { useEffect, useMemo, useState } from "react";
 import { RetryButton, Waiting } from "../components/LoadState";   // task #660 (SW-28): a wait says when it is slow, with Retry; (SW-2) a failure offers Retry
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
@@ -62,7 +64,7 @@ function Source({ m, covered, tracked }: { m: Meta; covered?: number; companies?
   return (
     <div className="si-src">
       {/* task #311: what it is, how many companies and the dates; no fetch window or method */}
-      <p><b>Source.</b> {m.source}{covered != null && <> <b>{covered.toLocaleString("en-IN")}</b> companies covered.</>}
+      <p><b>Source.</b> {m.source}{covered != null && <> <b>{covered.toLocaleString("en-IN")}</b> companies with named holders on file.</>}
         {(m.asOf || m.pricesAt) && <> {[m.asOf ? `Latest quarter ${m.asOf}` : null, m.pricesAt ? `${m.asOf ? "prices" : "Prices"} of ${day(m.pricesAt)}` : null].filter(Boolean).map(afterDot).join(" · ")}.</>}</p>
       {tracked ? <p><b>{tracked.split(". ")[0]}.</b> {tracked.split(". ").slice(1).join(". ")}</p> : <p><b>Who is listed.</b> {m.rule} {m.noteNames}</p>}
       <p className="si-disc">{m.disclaimer}</p>
@@ -87,7 +89,8 @@ export function SuperinvestorsPage() {
   const allCount = q.data?.count ?? t.data?.allCount.names;
   return (
     <>
-      <PageHeader wrap eyebrow="Research" plan="gold" title="Superinvestor portfolios" links={["/research", "/screener", "/plans"]} description={DESCRIPTION} />
+      <PageHeader wrap eyebrow="Research" plan="gold" title="Superinvestor portfolios" links={["/research", "/screener", "/plans"]} description={DESCRIPTION}
+        figures={gold ? [{ label: "Investors tracked", value: count(t, (d) => d.tiles.tracked) }, { label: "Named holders", value: allCount == null ? (t.isError || t.data ? null : undefined) : grp(allCount, 0) }] : undefined} />
       <div className="wrap si">
         <div className="sx-tabrow">{/* task #660 (12-i1): an i says what each list is */}
         <div className="si-tabs sx-tabs" role="tablist" aria-label="Which list">

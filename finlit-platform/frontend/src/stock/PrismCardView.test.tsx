@@ -21,7 +21,7 @@ describe("Fundamental section", () => {
     for (const w of ["AVERAGE", "Weak", "Healthy", "Strong", "59.1", "/ 100"]) expect(t.toLowerCase()).toContain(w.toLowerCase());
     expect(h).toContain('aria-label="Valuation 42 of 100: Weak. Higher is better: a higher score is a stronger result."');
     expect(t).not.toMatch(/weighted|Counts for|% of the/);
-    expect(h).toContain("a higher Risk score means lower risk");
+    expect(h).toContain("a higher Safety index means lower risk");
     expect(t).toContain("Fundamental analysis");
   });
   it("is calm when not rated: grey ring, No data cards, no score", () => {
@@ -45,12 +45,12 @@ describe("Technical section", () => {
   const draw = (t: unknown, r = rating()) => renderToStaticMarkup(<TechnicalSection a={parseTechnical(t)} report={rep(r, t)} />);
   it("shows both horizons with our captions, scores, words, scale labels, signals and the alignment", () => {
     const h = draw((tech as Record<string, unknown>).mixed), t = text(h);
-    for (const w of ["Technical short term", "5–20 sessions", "6–18 months", "−35", "+23", "Downtrend", "Uptrend", "Strong downtrend", "Sideways", "Strong uptrend", "All 14 signals available", "All 13 signals available", "Trend alignment", "Dip in an uptrend", "The short-term trend is down, while the long-term trend is up."]) expect(t).toContain(w);
+    for (const w of ["Technical short term", "5–20 sessions", "6–18 months", "−35", "+23", "Downtrend", "Uptrend", "Strong downtrend", "Sideways", "Strong uptrend", "All signals available", "Trend alignment", "Dip in an uptrend", "The short-term trend is down, while the long-term trend is up."]) expect(t).toContain(w);
     expect(h).toContain("pcx-sc");
   });
   it("says Not available for a horizon without a score, and hides the alignment", () => {
     const t = text(draw((tech as Record<string, unknown>).incomplete));
-    expect(t).toContain("Not available"); expect(t).not.toContain("Trend alignment"); expect(t).toContain("12 of 13 signals available");
+    expect(t).toContain("Not available"); expect(t).not.toContain("Trend alignment"); expect(t).toContain("Some signals missing");
   });
   it("keeps the quiet line for a report stored before the technical view", () => {
     expect(text(draw(undefined))).toContain("Technical view: recalculate to add");
@@ -58,9 +58,9 @@ describe("Technical section", () => {
 });
 
 describe("band rule and reading direction", () => {
-  it("explains the cut-offs and shows the Risk direction", () => {
+  it("explains the cut-offs and shows the Safety index direction", () => {
     const h = renderToStaticMarkup(fund(rating())), t = text(h);
-    expect(h).toContain("Strong 80 and above, Healthy 65 to 79"); expect(t).toContain("Higher = lower risk"); expect(t).toContain("Higher is better");
+    expect(h).toContain("Strong 80 and above, Healthy 65 to 79"); expect(t).toContain("Higher is safer"); expect(t).toContain("Higher is better");
   });
 });
 

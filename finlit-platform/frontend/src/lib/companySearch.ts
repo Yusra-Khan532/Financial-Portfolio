@@ -1,6 +1,7 @@
 // Typo-tolerant company search over the search index (/api/stocks/search-index rows: [symbol, name, bse, ready, nse?]).
 // Order: exact symbol > symbol prefix > name words > fuzzy (a near-miss symbol beats a near-miss name, so "relaince" puts RELIANCE first).
 // Pure, so it is tested without the page. Reuses the edit distance and word matching of metricSearch.
+import { withoutLtd } from "./companyNames";
 import { distance, score, tokens } from "./metricSearch";
 
 export type CompanyRow = readonly [symbol: string, name: string, ...rest: unknown[]];
@@ -40,6 +41,7 @@ export function aliasRank(query: string, row: CompanyRow, isin?: string): number
 /** Best matches first; clear matches (name or symbol, rank 400+) keep shorter names first (the parent company before its subsidiaries), close matches go by the
  *  index order, which is company size (task #274); when 3 or more clear matches exist, close matches are left out ("aarti" gives the four Aartis only). */
 export function rankCompanies(rows: readonly CompanyRow[] | undefined, query: string, limit = 8, exclude: readonly string[] = [], isin?: ReadonlyMap<string, string>): CompanyHit[] {
+  query = withoutLtd(query);   // task #660 (M14): the names have no Ltd, so one typed is left out
   if (!rows?.length || !query.trim()) return [];
   const skip = new Set(exclude.map((s) => s.toUpperCase()));
   const out: (CompanyHit & { i: number })[] = [];

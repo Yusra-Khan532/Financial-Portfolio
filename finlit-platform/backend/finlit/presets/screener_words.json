@@ -8,7 +8,7 @@
   "intro": "Each All-rounders screen needs three things to agree: the company’s fundamentals, how the stock has done against the market, and its chart."
  },
  "commonHowItWorks": [
-  "Every All-rounders screen starts from companies with a full Prism score that is not Weak, a full year of prices, a price of ₹30 or more and at least ₹1.5 Cr traded a day, with the price above its 200-day average and the 50-day average above the 200-day. Include provisional adds companies rated on a shorter history, with their badge.",
+  "Every All-rounders screen starts from companies with a full Prism Fundamental score that is not Weak, a full year of prices, a price of ₹30 or more and at least ₹1.5 Cr traded a day, with the price above its 200-day average and the 50-day average above the 200-day. Include provisional adds companies rated on a shorter history, with their badge.",
   "The NIFTY 500’s 6-month return is the yardstick for “ahead of the market”."
  ],
  "presets": [
@@ -49,7 +49,7 @@
      "id": "include-provisional",
      "label": "Include provisional",
      "default": false,
-     "description": "Also lists companies with a Provisional Prism score (a score built on limited history), each with its badge."
+     "description": "Also lists companies with a Provisional Prism Fundamental score (a score built on limited history), each with its badge."
     }
    ],
    "kind": "rules",
@@ -100,7 +100,7 @@
      "id": "include-provisional",
      "label": "Include provisional",
      "default": false,
-     "description": "Also lists companies with a Provisional Prism score (a score built on limited history), each with its badge."
+     "description": "Also lists companies with a Provisional Prism Fundamental score (a score built on limited history), each with its badge."
     }
    ],
    "kind": "rules",
@@ -124,7 +124,7 @@
     {
      "n": 1,
      "title": "Fundamentals",
-     "text": "Sound Risk and Quality scores, and debt no larger than equity (not used for financial companies)."
+     "text": "Sound Safety index and Quality scores, and debt no larger than equity (not used for financial companies)."
     },
     {
      "n": 2,
@@ -143,7 +143,7 @@
     "COMMON_2"
    ],
    "fundamentalsColumn": {
-    "line1": "Risk {prism_risk} · Quality {prism_quality}",
+    "line1": "Safety index {prism_risk} · Quality {prism_quality}",
     "line2": "Debt to equity {debt_to_equity:0.00} | Debt to equity not used (financial)"
    },
    "chips": [
@@ -151,7 +151,7 @@
      "id": "include-provisional",
      "label": "Include provisional",
      "default": false,
-     "description": "Also lists companies with a Provisional Prism score (a score built on limited history), each with its badge."
+     "description": "Also lists companies with a Provisional Prism Fundamental score (a score built on limited history), each with its badge."
     }
    ],
    "kind": "rules",
@@ -161,7 +161,7 @@
    "figure": "FinLit Prism",
    "disclaimer": "A screen narrows a list. It is not a recommendation.",
    "listKey": {
-    "header": "Risk score",
+    "header": "Safety index",
     "line2": "6M {ret_6m} · Quality {prism_quality}"
    }
   },
@@ -202,7 +202,7 @@
      "id": "include-provisional",
      "label": "Include provisional",
      "default": false,
-     "description": "Also lists companies with a Provisional Prism score (a score built on limited history), each with its badge."
+     "description": "Also lists companies with a Provisional Prism Fundamental score (a score built on limited history), each with its badge."
     }
    ],
    "kind": "rules",
@@ -235,7 +235,7 @@
    "id": "strong-results",
    "name": "Strong results, sound rating",
    "group": "Growth",
-   "cardText": "Latest quarter: sales up 15% or more and profit up 20% or more on a year ago, with a Strong or Good result against its industry; Prism 55 or more.",
+   "cardText": "Latest quarter: sales up 15% or more and profit up 20% or more on a year ago, with a Strong or Good result against its industry; Prism Fundamental 55 or more.",
    "ownColumns": [
     "Result",
     "Sales growth",
@@ -251,7 +251,7 @@
    "id": "fresh-results",
    "name": "Fresh results: strong quarter, sound rating",
    "group": "Growth",
-   "cardText": "Results out in the last 2 sessions: sales up 15% or more, profit up 20% or more and a Strong or Good result against its industry; Prism 55 or more.",
+   "cardText": "Results out in the last 2 sessions: sales up 15% or more, profit up 20% or more and a Strong or Good result against its industry; Prism Fundamental 55 or more.",
    "ownColumns": [
     "Result",
     "Sales growth",
@@ -299,7 +299,7 @@
    "id": "consistent-growers",
    "name": "Consistent growers",
    "group": "Growth",
-   "cardText": "Sales grew in at least 4 of the last 5 years and by 12% or more a year over 3 years, with profit up 10% or more a year over 3 years; Prism 50 or more.",
+   "cardText": "Sales grew in at least 4 of the last 5 years and by 12% or more a year over 3 years, with profit up 10% or more a year over 3 years; Prism Fundamental 50 or more.",
    "ownColumns": [
     "Years grown",
     "Sales 3-yr",
@@ -315,7 +315,7 @@
    "id": "sector-strong-healthy",
    "name": "Strong stocks in healthy sectors",
    "group": "Sectors",
-   "cardText": "\"Strong\" here means price strength, not the Prism score. Companies in an uptrend on both views, ahead of the NIFTY 500 over 6 months and within 15% of their 52-week high, in industries rising together, pulling ahead or bouncing back.",
+   "cardText": "\"Strong\" here means price strength, not the Prism Fundamental score. Companies in an uptrend on both views, ahead of the NIFTY 500 over 6 months and within 15% of their 52-week high, in industries rising together, pulling ahead or bouncing back.",
    "ownColumns": [
     "6 months",
     "Industry rank",
@@ -395,7 +395,7 @@
    "id": "turnarounds",
    "name": "Turnarounds",
    "group": "Value and income",
-   "cardText": "Profit up 50% or more on a year ago, with a Prism score that was under 55 a month ago and has risen by 1 point or more since (40 or more now).",
+   "cardText": "Profit up 50% or more on a year ago, with a Prism Fundamental score that was under 55 a month ago and has risen by 1 point or more since (40 or more now).",
    "ownColumns": [
     "Profit growth",
     "Prism change",
@@ -411,7 +411,7 @@
    "id": "low-volatility",
    "name": "Low-volatility names",
    "group": "Safety",
-   "cardText": "Yearly price swings of 18% or less (about the calmest 15%); Prism 50 or more.",
+   "cardText": "Yearly price swings of 18% or less (about the calmest 15%); Prism Fundamental 50 or more.",
    "ownColumns": [
     "52-week range",
     "Volatility"
@@ -426,7 +426,7 @@
    "id": "institutions-buying",
    "name": "Institutions buying, sound rating",
    "group": "Ownership",
-   "cardText": "Foreign and domestic institutions together added 1 point or more of stake last quarter; Prism 55 or more.",
+   "cardText": "Foreign and domestic institutions together added 1 point or more of stake last quarter; Prism Fundamental 55 or more.",
    "ownColumns": [
     "Institutions",
     "Foreign inst.",

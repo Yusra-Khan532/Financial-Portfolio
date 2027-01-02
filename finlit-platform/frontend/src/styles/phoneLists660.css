@@ -1,0 +1,99 @@
+/* Task #660 (X4 deals, P11 concalls, F1; approved on 29 Dec 2026): the lists of a phone. One line of name and figure, small lines under it, 44 px to tap.
+   Only shown at the phone's width; the tables of a computer are not touched. Colours are the site's own tokens. */
+.pl660 { list-style: none; margin: 0; padding: 0; color: var(--text); }
+.pl660-it + .pl660-it { border-top: 1px solid var(--border); }
+.pl660-row { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 10px 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pl660-row:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.pl660-l { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: var(--fs-16); line-height: 1.4; }
+.pl660-l > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.pl660-n { flex: none; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.pl660-s { font-size: var(--fs-14); color: var(--muted); margin-top: 2px; }
+.pl660-buy { color: var(--gain); }
+.pl660-sell { color: var(--loss); }
+.pl660-tag { display: inline-block; font-size: var(--fs-13); font-weight: 600; line-height: 1.5; padding: 0 6px; margin-right: 2px; color: var(--text); background: var(--s2); border: 1px solid var(--border); border-radius: var(--r-ctl); }
+.pl660-det { padding: 0 14px 12px; font-size: var(--fs-14); }
+.pl660-det dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 0; padding-top: 8px; border-top: 1px dashed var(--border); }
+.pl660-det dt { color: var(--muted); }
+.pl660-det dd { margin: 0; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.pl660-bt { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pl660-b { box-sizing: border-box; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; font: 600 var(--fs-14)/1.2 var(--sans); color: var(--text); background: transparent; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); text-decoration: none; cursor: pointer; }
+.pl660-call { padding: 10px 14px; }
+.pl660-call .pl660-name { all: unset; box-sizing: border-box; display: block; width: 100%; min-height: 40px; cursor: pointer; }
+.pl660-call .pl660-name:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pl660-call .pl660-name b { display: block; font-size: var(--fs-16); line-height: 1.35; overflow-wrap: anywhere; }
+.pl660-call .pl660-name small { display: block; font-size: var(--fs-14); color: var(--muted); }
+.pl660-call .pl660-bt { margin-top: 6px; }
+.pl660-none { font-size: var(--fs-13); color: var(--faint); }
+/* the calls' list has no card around it: it gets the page's */
+.cdw .pl660 { background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-card); }
+/* the deals' list stands in the table's own scroll box, which is as tall as a table there */
+.fn-root .fn-tw:has(> .pl660) { max-height: none; overflow: visible; }
+
+/* F1: the head, the bar that stays, the sheet's tabs */
+.lp660-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; margin: 0 0 8px; }
+.lp660-head h1.ui-title { margin: 0; }
+.lp660-head > .info { justify-self: end; }
+.lp660-head p { grid-column: 1 / -1; margin: 2px 0 0; font-size: var(--fs-14); line-height: 1.4; color: var(--muted); }
+.lp660-bar { position: sticky; top: var(--header-h, 56px); z-index: 5; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 6px; padding: 6px 0; }
+.lp660-bar::before { content: ""; position: absolute; inset: 0 -14px; z-index: -1; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(8px); }
+.lp660-bar button { min-height: 44px; font: 600 var(--fs-14)/1.2 var(--sans); color: var(--text); background: var(--s1); border: 1px solid var(--border-strong); border-radius: var(--r-ctl); cursor: pointer; }
+.lp660-bar button b { display: inline-block; min-width: 20px; margin-left: 6px; padding: 1px 5px; font-size: var(--fs-12); color: var(--on-gain); background: var(--gain); border-radius: var(--r-ctl); }
+.lp660-list { background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-card); }
+.pl660-row.lp660-row { min-height: 64px; color: var(--text); text-decoration: none; }
+.lp660-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 6px; align-items: center; }
+.lp660-tabs button { min-height: 44px; font: 600 var(--fs-14)/1.2 var(--sans); color: var(--text); background: transparent; border: 1px solid transparent; border-radius: var(--r-ctl); cursor: pointer; }
+.lp660-tabs button[aria-pressed="true"] { background: var(--s3); border-color: var(--border-strong); }
+.lp660-tabs .lp660-x { font-size: var(--fs-20); }
+.lp660-opts { list-style: none; margin: 0; padding: 0; }
+.lp660-opts button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 12px; font: 500 var(--fs-16)/1.3 var(--sans); text-align: left; color: var(--text); background: transparent; border: 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+.lp660-opts button[aria-pressed="true"] { background: var(--s3); font-weight: 700; }
+.lp660-opts small { font-size: var(--fs-13); color: var(--muted); }
+.lp660-after { display: grid; gap: 12px; margin-top: 12px; }
+
+/* the Stock screener on a phone: its filters' panel is the bottom sheet, its results are the list */
+.wrap.ssw.lp660-page .ssw-rules.lp660-sheet.open { inset: auto 0 0; height: 88dvh; z-index: calc(var(--z-backdrop) + 1); border-radius: var(--r-card) var(--r-card) 0 0; display: flex; flex-direction: column; }
+.wrap.ssw.lp660-page .lp660-tabs { position: sticky; top: 0; z-index: 4; margin: 0 -16px 12px; padding: 8px 16px; background: var(--s1); border-bottom: 1px solid var(--border); }
+.wrap.ssw.lp660-page .ssw-rh { display: none; }
+.wrap.ssw.lp660-page .lp660-filters[hidden] { display: none; }
+.wrap.ssw.lp660-page .ssw-rules.lp660-sheet.open .ssw-rdone { margin-top: auto; flex: none; box-shadow: 0 0 0 10px var(--s1), 0 24px 0 10px var(--s1); }
+.wrap.ssw.lp660-page .lp660-cols { position: relative; inset: auto; z-index: 0; flex: none; margin: 0; width: auto; max-width: none; max-height: none; padding: 0; border: 0; box-shadow: none; background: none; overflow: visible; }
+.wrap.ssw.lp660-page .lp660-cols label:not(.scr-find) { min-height: 44px; font-size: var(--fs-16); }
+.wrap.ssw.lp660-page .ssw-res { padding: 0 !important; background: none; border: 0; box-shadow: none; scroll-margin-top: calc(var(--header-h, 56px) + 60px); }
+.wrap.ssw.lp660-page .ssw-work { margin-top: 0; }
+.wrap.ssw.lp660-page > .lp660-head { margin-bottom: 0; }
+.wrap.ssw.lp660-page { display: block; }
+.wrap.ssw.lp660-page .ssw-actv { flex-wrap: nowrap; overflow-x: auto; margin: 0 0 8px; }
+.wrap.ssw.lp660-page .ssw-actv > * { flex: none; }
+.lp660-which { padding: 14px; display: grid; gap: 10px; }
+.lp660-which h2 { margin: 0; --ui-fs-h3: var(--fs-16); font-size: var(--ui-fs-h3); }
+
+/* a list whose rows carry a tick box to compare */
+.lp660-ticked { display: grid; grid-template-columns: 44px minmax(0, 1fr); }
+.lp660-ticked > .pl660-row { padding-left: 0; }
+.lp660-cb { display: grid; place-items: center; min-height: 44px; }
+.fb-sheet .lp660-tabs { padding: 8px 16px; border-bottom: 1px solid var(--border); }
+.lp660-tabs button { padding: 0 4px; }
+.etf-list > .lp660-head, .scr-wrap > .lp660-head { padding-top: 10px; }
+.etf-list .etf-body656 { margin-top: 0; }
+.fb-sheet:has(.lp660-tabs) .fb-done { flex: 1; justify-content: center; }
+.fbar.fb-only { margin: 0 0 8px; }
+
+/* the page's own controls inside the sheet: they wrap there */
+.lp660-in { padding: 0; margin: 0; min-height: 0; background: none; display: grid; gap: 12px; }
+.cdw.lp660-in .cdw-filters { margin: 0; flex-wrap: wrap; overflow: visible; padding: 0; border: 0; background: none; box-shadow: none; }
+.cdw.lp660-in .cdw-search { max-width: none; order: 0; }
+.cdw.lp660-in .cdw-sechead { margin: 0; }
+.lp660-in .fn-seg { flex-wrap: wrap; }
+.lp660-in :is(.fn-seg button, .cdw-pill){ min-height: 40px; }
+.lp660-find { width: 100%; min-height: 44px; }
+.cdw .cdw-main.lp660-calls { padding-top: 12px; gap: 8px; }
+.cdw .lp660-calls > section { margin-top: 16px; }
+.lp660-sech h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lp660-in .cdw-sechead { display: grid; min-width: 0; }
+.lp660-in .cdw-h2, .cdw.lp660-in .cdw-sechead > .cdw-seg, .lp660-in .cdw-divider { display: none; }   /* the page's title is above, and Sort has its own tab */
+.lp660-in > * { min-width: 0; }
+/* Fund Score screener: the funds first, the download and compare buttons under them (a flex order, so nothing is drawn twice) */
+@media (max-width: 720px) {
+  .scr-wrap .mfu-main.scr-main:has(> .lp660-list) { display: flex; flex-direction: column; padding: 0; background: none; border: 0; box-shadow: none; }
+  .scr-main > .lp660-list { order: -1; margin-bottom: 12px; }
+}

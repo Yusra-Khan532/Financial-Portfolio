@@ -30,10 +30,10 @@ SECURITY = {"key": "security_scores-export-link-locked", "name": "Scores export 
 def test_summarize_and_public_view_hide_internals():
     rows = M.summarize(RAW)
     home = rows[0]
-    assert home["up"] is False and home["latencyMs"] == 9000 and home["goodPct"] == 50.0 and home["checks"] == 2
+    assert home["up"] is False and home["latencyMs"] == 9000 and home["goodPct"] == 50.0 and home["checks"] == 2 and home["spanMin"] == 1
     assert "connection refused" in home["errors"][0]                     # the admin sees why
     pub = M.public_view(rows)
-    assert set(pub[0]) == {"name", "up", "goodPct", "checks", "checkedAt"}
+    assert set(pub[0]) == {"name", "up", "goodPct", "checks", "spanMin", "checkedAt"}
     text = json.dumps(pub)
     for leak in ("10.0.0.5", "connection refused", "app", "STATUS", "latency", "site_home"):
         assert leak not in text.replace("checkedAt", "")

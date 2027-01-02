@@ -1,3 +1,4 @@
+import { calmCaps } from "./changeWords";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "./api";
 import type { ListLeadFeed } from "./watchlistPack";
@@ -37,9 +38,11 @@ export type Leadership = LeadershipOn | LeadershipOff;
 export type LeadRun = { date: string; rank: number; ranked: number; label: LeadLabel; rawLabel?: LeadLabel | null; direction: Direction; rel13?: number | null; rel52: number | null; rel52Market: number | null };
 export type LeadHistory = { available: boolean; rows: LeadRun[]; series: { dates: string[]; stock: (number | null)[]; sector: (number | null)[] | null; market: (number | null)[] | null } | null };
 
+/** "ETERNAL Ltd" reads "Eternal Ltd" in the peer list, as at the top of the page. */
+const calmNames = (l: Leadership): Leadership => ("peers" in l && l.peers ? { ...l, peers: l.peers.map((p) => (p.name ? { ...p, name: calmCaps(p.name) } : p)) } : l);
 const retry = (n: number, e: unknown) => !(e instanceof ApiError && e.status < 500) && n < 1;
 export const useLeadership = (symbol: string, enabled = true) =>
-  useQuery<Leadership, ApiError>({ queryKey: ["leadership", symbol], queryFn: () => apiGet<Leadership>(`/api/stocks/${encodeURIComponent(symbol)}/leadership`), staleTime: 15 * 60_000, retry, enabled: enabled && !!symbol });
+  useQuery<Leadership, ApiError>({ queryKey: ["leadership", symbol], queryFn: () => apiGet<Leadership>(`/api/stocks/${encodeURIComponent(symbol)}/leadership`).then(calmNames), staleTime: 15 * 60_000, retry, enabled: enabled && !!symbol });
 export const useLeadershipHistory = (symbol: string, enabled = true) =>
   useQuery<LeadHistory, ApiError>({ queryKey: ["leadership-history", symbol], queryFn: () => apiGet<LeadHistory>(`/api/stocks/${encodeURIComponent(symbol)}/leadership-history`), staleTime: 15 * 60_000, retry, enabled: enabled && !!symbol });
 

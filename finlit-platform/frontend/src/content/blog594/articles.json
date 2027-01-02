@@ -2,7 +2,7 @@
  "cats": [
   {
    "name": "Hot Topics",
-   "blurb": "What is moving markets this week, explained."
+   "blurb": "What moves markets, explained."
   },
   {
    "name": "Explainers",
@@ -373,8 +373,8 @@
    "topic": "AMFI and WGC data",
    "hero": {
     "label": "Gold ETF net inflows, AMFI data",
-    "from": "₹42,961 cr",
-    "to": "₹49,399 cr",
+    "from": "₹42,961 Cr",
+    "to": "₹49,399 Cr",
     "sub": "All of 2025 vs January to October 2026"
    },
    "faq": [

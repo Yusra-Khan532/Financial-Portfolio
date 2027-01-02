@@ -99,3 +99,6 @@
 :root:root .gs { animation: ov-rise .2s cubic-bezier(.2, .9, .3, 1) backwards; }
 @keyframes ov-rise { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { :root:root :is(.palette, .gs) { animation: none; } }
+/* Task #660 (F5): the note a tap opens on a touch screen (lib/tapTitle.ts) */
+.tap-note { position: fixed; z-index: var(--z-tip); box-sizing: border-box; width: max-content; max-width: min(320px, calc(100vw - 16px)); padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl);
+  background: var(--s1); color: var(--text); font: 400 var(--fs-14)/1.45 var(--sans); box-shadow: var(--lift); pointer-events: none; overflow-wrap: anywhere; }

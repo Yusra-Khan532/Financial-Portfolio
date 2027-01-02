@@ -15,7 +15,7 @@
 /* Task #553: the one header is 65 px (64 px and its border, HEADER-SPEC "Where you are"), so the menu sits 3 px lower than under the 62 px bar. */
 .shell { --shell-top-h: 65px; --shell-gap: 22px; --shell-first: 18px; }
 @media (min-width: 861px) {
-  .nv-panel { top: calc(var(--shell-top-h) + var(--shell-gap)); max-height: calc(100dvh - 100px); margin-top: var(--shell-gap); }
+  .nv-panel:not(.is-float) { top: var(--shell-top-h); height: calc(100dvh - var(--shell-top-h) - var(--nv-dock, 0px)); }   /* docked under the header, to the foot of the window, under the market strip too (nav/useBarDown) */
   .shell-main > :first-child:has(> :first-child:is(.card, .gate)) { padding-top: var(--shell-first) !important; }
   .shell-main > :first-child:has(> :first-child:has(> :first-child:is(.card, .gate))) { padding-top: 0 !important; }
   .shell-main > :first-child > :first-child:has(> :first-child:is(.card, .gate)) { padding-top: var(--shell-first) !important; }

@@ -3,7 +3,8 @@
 import { Icon } from "../lib/icons";
 import { CALL_TYPES } from "./content";
 import { dayLabel, filedLabel, filedOn, groupByDay, initials, type DeckCall } from "./calls";
-import { Tip } from "./parts";
+import { Tip, useNarrow } from "./parts";
+import { PhoneCall } from "./PhoneCalls";
 import { useRef } from "react";
 import { useInfoPop } from "../components/Info";
 import { InfoButton } from "../components/InfoButton";
@@ -81,6 +82,9 @@ export function DeckWall({ calls, selectedId, onOpen, onOnlyDay, dayFiltered, da
   days?: Record<string, number>; flat?: boolean;
 }) {
   let i = 0;
+  // task #660 (P11): on a phone one plain list, five calls to a screen; each says its own day, so the days need no headings
+  const phone = useNarrow(720);
+  if (phone) return <ul className="pl660" aria-label="Calls">{calls.map((c) => <li key={c.id} className="pl660-it"><PhoneCall call={c} selected={selectedId === c.id} onOpen={onOpen} /></li>)}</ul>;
   if (flat) {
     return (
       <div className="cdw-grid" role="list" aria-label="Calls by company">

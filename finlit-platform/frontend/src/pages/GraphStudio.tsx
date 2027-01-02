@@ -120,7 +120,7 @@ function Cell({ i, cell, view, bundles, active, onActive, onChange, onDrop, onRe
   const units = (k: number): UnitId => (tf === "change" && ok[k]?.mt.kind === "amount" ? "pct" : ok[k]?.mt.unit);
 
   let body: React.ReactNode = null;
-  if (rs.length === 0) body = <div className="gx-empty"><Icon name="line" /><b>Drop a metric here</b><span>Tick a measure in the list on the left; it is added to the chart you have selected.</span></div>;
+  if (rs.length === 0) body = <div className="gx-empty"><Icon name="line" /><b>Drop a metric here</b><span>Tick a measure in the list; it is added to the chart you have selected.</span></div>;
   else if (bad && ok.length === 0) body = <div className="gx-note"><b>{bad.ex.status === "loading" ? "Loading…" : bad.ex.status === "locked" ? `${bad.mt.label} is part of ${partOf(bad.mt.tier)}.` : bad.ex.status === "unsupported" ? `${bad.mt.label} is not available for ${isIndexSym(bad.sym) ? "an index" : "a company"}. ${bad.ex.note ?? ""}` : bad.ex.status === "noperiod" ? `${bad.mt.label} is reported once a year. Switch to Annual to see it.` : bad.ex.status === "error" ? bad.err ?? "Could not load the data." : `No ${bad.mt.label} figures for ${isIndexSym(bad.sym) ? indexCode(bad.sym) : bad.sym}.`}</b>{bad.ex.status === "locked" && <button className="btn" onClick={() => upgrade(bad.mt.tier, `${bad.mt.label} history`)}>Unlock</button>}</div>;
   else if (!chk.ok) body = <div className="gx-note"><b>{CHART_LABEL[cell.chart]} does not fit this data</b><span>{chk.why}.</span><button className="btn ghost" onClick={() => asSet({ chart: comp ? "pie" : "line" })}>Show as {comp ? "pie" : "line"}</button></div>;
   else if (w > 0) {
@@ -180,6 +180,9 @@ function Cell({ i, cell, view, bundles, active, onActive, onChange, onDrop, onRe
         {drawable && <DrawToggle open={drawing} count={marks} onToggle={() => { onActive(); onDraw(!drawing); }} className="gx-x gx-draw" />}{/* task #124: the pencil in the chart's top-right controls */}
         <button className="gx-x gx-zoom" aria-label={zoomed ? `Restore chart ${i + 1}` : `Enlarge chart ${i + 1}`} aria-pressed={zoomed} title={zoomed ? "Back to the grid (Esc)" : "Enlarge this chart"} onClick={(e) => { e.stopPropagation(); onZoom(); }}><ZoomGlyph zoomed={zoomed} /></button>
         <button className="gx-x" aria-label={`Remove chart ${i + 1}`} title="Remove this chart" onClick={(e) => { e.stopPropagation(); clearShapes(drawId); onRemove(); }}>×</button></header>
+      <div ref={ref} className="gx-body"><DrawLayer id={drawId} enabled={drawable} open={drawing} onOpenChange={onDraw} onCount={setMarks}>{body}</DrawLayer></div>
+      {/* task #660 (27 Dec 2026, B10): the chart first, its settings under it */}
+      <div className="gx-set">
       <div className="gx-legend">{rs.map((r, n) => <span key={r.sp.s + r.sp.m} className="gx-chip"><i style={{ background: r.color }} />{r.label} <small>{UNITS[r.mt.unit].label}</small>
         {cell.chart === "combo" && r.mt.grain !== "price" && <button className="gx-mini" title="Switch between bars and line" onClick={() => onChange({ ...cell, series: cell.series.map((s, m) => (m === n ? { ...s, as: (s.as ?? (n === 0 ? "bar" : "line")) === "bar" ? "line" : "bar" } : s)) })}>{(r.sp.as ?? (n === 0 ? "bar" : "line")) === "bar" ? "bars" : "line"}</button>}
         {r.ex.status !== "ok" && <em title={r.ex.status}>{r.ex.status === "loading" ? "loading" : r.ex.status === "locked" ? "plan" : r.ex.status === "noperiod" ? "annual only" : r.ex.status === "unsupported" ? "n/a" : "no data"}</em>}
@@ -189,7 +192,7 @@ function Cell({ i, cell, view, bundles, active, onActive, onChange, onDrop, onRe
       {ok.length > 0 && !comp && !["candlestick", "bar"].includes(cell.chart) && <div className="gx-tfrow"><div className="gx-seg" role="group" aria-label="Values or changes">{([["values", "Values"], ["change", "Period change"], ["index", "Index to 100"]] as const).map(([v, l]) => <button key={v} aria-pressed={tf === v} disabled={v === "index" && !!idxWhy} aria-describedby={v === "index" && idxWhy ? `gx-tfw-${i}` : undefined} onClick={() => asSet({ tf: v })}>{l}</button>)}</div>
         {/* task #660 T (18-i2, 18-g1): one (i) for the three ways of drawing, and why Index to 100 waits, in view (it was disabled with no reason) */}
         <Info g={TF_HELP} />{idxWhy && <small className="gx-why" id={`gx-tfw-${i}`}>{idxWhy}</small>}</div>}
-      <div ref={ref} className="gx-body"><DrawLayer id={drawId} enabled={drawable} open={drawing} onOpenChange={onDraw} onCount={setMarks}>{body}</DrawLayer></div>
+      </div>
       {dualNote && <p className="gx-r">Two units, so two axes: {[...new Set(ps.map((p) => p.unit))].map((u, n) => `${n ? "right" : "left"} ${UNITS[u].label}`).join(", ")}. Compare shapes, not heights.</p>}
       {csvOnly && ps.some((p) => p.pts.filter((x) => x.v != null).length < 3) && !["scatter", "heatmap"].includes(cell.chart) && <p className="gx-r faint">Few points in this window; widen the range or switch to Quarterly.</p>}
       <ChartReading id={"gx-rd-" + i} reading={reading} topic={topicOfChart(cell.chart, { matrix: (cell.mode ?? (ok.length > 1 ? "corr" : "grid")) === "corr" })} />
@@ -210,6 +213,7 @@ export function GraphStudio() {
   const gsym = companies.find((c) => !isIndexSym(c)) ?? "";
   const gq = useSection<Ratios>(gsym, "ratios", !!gsym);
   const helpOf = (m: Metric): Glossary | null => { const g = gq.data?.glossary?.[m.key] ?? gq.data?.glossary?.[m.id]; return g?.what ? { ...g, key: "gx." + m.id, label: m.label } : m.hint ? { key: "gx." + m.id, label: m.label, what: m.hint } : null; };
+  const [more, setMore] = useState(false);                             // the second row: from year, save a view, copy link, PNG and CSV
   const [drawCells, setDrawCells] = useState<number[]>([]);          // task #164: every chart keeps its own markup toolbar open or shut (was one at a time, task #124)
   const [zoom, setZoom] = useState<number | null>(null), [active, setActive] = useState(0), [tab, setTab] = useState<"list" | "drag">("list"), [group, setGroup] = useState("popular"), [q, setQ] = useState(""), [cq, setCq] = useState("");
   const [panel, setPanelState] = useState(() => { if (typeof window === "undefined") return true; if (window.innerWidth < 900) return false; try { return localStorage.getItem(PANEL_KEY) !== "shut"; } catch { return true; } });
@@ -388,20 +392,25 @@ export function GraphStudio() {
         <div className="gx-main">
           <div className="gx-bar">
             <div className="gx-seg" role="group" aria-label="Time range">{RANGES.map((r) => <button key={r.id} aria-pressed={!view.from && view.range === r.id} onClick={() => set({ ...view, range: r.id, from: undefined })}>{r.label}</button>)}</div>
-            <label className="gx-yr">From year <select value={view.from ?? ""} onChange={(e) => set({ ...view, from: e.target.value ? Number(e.target.value) : undefined })}><option value="">Any</option>{Array.from({ length: new Date().getFullYear() - 2009 }, (_, i) => new Date().getFullYear() - i).map((y) => <option key={y} value={y}>{y}</option>)}</select></label>
             <div className="gx-seg" role="group" aria-label="Annual or quarterly">{(["annual", "quarterly"] as const).map((b) => <button key={b} aria-pressed={view.basis === b} onClick={() => set({ ...view, basis: b })}>{b === "annual" ? "Annual" : "Quarterly"}</button>)}</div>
             <div className="gx-seg" role="group" aria-label="Layout">{LAYOUT_BUTTONS.map((l) => <button key={l} aria-pressed={view.layout === l || (l === "2x3" && view.layout === "2x3-5")} aria-label={`Layout ${l.replace("x", " by ")}`} onClick={() => setLayout(l)}>{l.replace("x", "×")}{cellCount(l) > lim.cells && <Icon name="lock" />}</button>)}</div>
             <button className="btn ghost gx-addchart" aria-label="Add a chart" title={count >= MAX_CHARTS ? `${MAX_CHARTS} charts is the most a view can hold. Remove one to add another.` : "Add a chart"} onClick={addChart} disabled={count >= MAX_CHARTS}><span aria-hidden="true">+</span> Add chart</button>
             <span className="gx-count" aria-live="polite" title="Charts in this view">{count}/{MAX_CHARTS}</span>
             {count >= MAX_CHARTS && <span className="gx-max" role="status">You have reached the most charts a view can hold ({MAX_CHARTS}). Remove one to add another.</span>}
+            <button type="button" className="btn ghost" aria-expanded={more} aria-controls="gx-more" onClick={() => setMore(!more)}>Save and share <span aria-hidden="true">{more ? "▴" : "▾"}</span></button>
+          </div>
+          <div id="gx-more" className="gx-more" hidden={!more}>
+            <div className="gx-bar">
+            <label className="gx-yr">From year <select value={view.from ?? ""} onChange={(e) => set({ ...view, from: e.target.value ? Number(e.target.value) : undefined })}><option value="">Any</option>{Array.from({ length: new Date().getFullYear() - 2009 }, (_, i) => new Date().getFullYear() - i).map((y) => <option key={y} value={y}>{y}</option>)}</select></label>
             <button className="btn ghost" onClick={copy}><Icon name="spark" />Copy link</button>
             <button className="btn ghost" onClick={exportPng}>PNG</button><button className="btn ghost" onClick={exportCsv}>CSV</button>
-          </div>
+            </div>
           <div className="gx-bar gx-views">
             <label className="sr" htmlFor="gx-vn">View name</label><input id="gx-vn" value={vname} onChange={(e) => setVname(e.target.value)} maxLength={60} placeholder="Name this view" /><button className="btn ghost" onClick={save}>Save view</button>
             {Object.keys(views).length > 0 && <><label className="sr" htmlFor="gx-vl">Saved views</label><select id="gx-vl" value="" onChange={(e) => e.target.value && load(e.target.value)}><option value="">Load a saved view…</option>{Object.keys(views).map((n) => <option key={n} value={n}>{n}</option>)}</select>
               <select aria-label="Delete a saved view" value="" onChange={(e) => e.target.value && del(e.target.value)}><option value="">Delete…</option>{Object.keys(views).map((n) => <option key={n} value={n}>{n}</option>)}</select></>}
             <span className="faint">{DEMO || !user ? "Views are kept in this browser. Sign in to keep them in your account." : `${Object.keys(views).length}/${lim.views} saved in your account`}</span>
+          </div>
           </div>
           {needsLoad && <p className="faint" role="status">Loading company data…</p>}
           {zoom !== null && <div className="gx-backdrop" onClick={() => setZoom(null)} aria-hidden="true" />}

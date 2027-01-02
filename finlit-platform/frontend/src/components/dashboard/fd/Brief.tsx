@@ -3,6 +3,7 @@
 // means for you" panel (your money today beside the Nifty 50; Dragging, Lifting, Watch and Today rows whose chips open the company) and four
 // tiles (a swipe row on a phone). "Read the full brief →" and the header's expand open every moment in the side panel with four more tiles.
 // Built only from FinLit's stored figures (index feed, overseas closes, FII / DII, IPO, your holdings); every sentence describes, none advises.
+import { VIX_NOTE } from "../../../lib/fdMarket";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -92,7 +93,7 @@ function Extra({ d }: { d: B }) {
     <Tile k="Gold" v={au?.last != null ? `US$${Math.round(au.last).toLocaleString("en-IN")}/oz` : "–"} s={<><span className={cls(au?.d1)}>{pct(au?.d1)}</span>{au?.asOf ? ` on ${dm(au.asOf)}` : ""}</>} tip="International spot price." />
     <Tile k="Brent crude" off={brOff} v={br?.last != null ? `US$${br.last.toFixed(2)}` : "–"} s={brOff ? `Last update ${br?.asOf ? dm(br.asOf) : "not known"}, so today's move is not known` : <><span className={cls(br?.d1)}>{pct(br?.d1)}</span>{br?.asOf ? ` on ${dm(br.asOf)}` : ""}</>}
       tip={brOff ? "The crude feed has not updated for more than four days. Shown greyed until fresh data arrives." : "Brent crude, US$ a barrel."} />
-    <Tile k="India VIX" v={lvl(d.vix?.close)} s={d.vix?.changePct == null ? "Expected swings" : `${pct(d.vix.changePct)}: expected swings ${d.vix.changePct < 0 ? "a little calmer" : d.vix.changePct > 0 ? "a little wider" : "unchanged"}`} tip="NSE's volatility index: the market's expected swing over the next 30 days." />
+    <Tile k="India VIX" v={lvl(d.vix?.close)} s={d.vix?.changePct == null ? "Expected swings" : `${pct(d.vix.changePct)}: expected swings ${d.vix.changePct < 0 ? "a little calmer" : d.vix.changePct > 0 ? "a little wider" : "unchanged"}`} tip={VIX_NOTE} />
   </>;
 }
 

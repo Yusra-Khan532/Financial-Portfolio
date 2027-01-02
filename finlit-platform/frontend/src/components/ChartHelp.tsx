@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffe
 import { createPortal } from "react-dom";
 import { placeFloating } from "../lib/floating";
 import { CHART_HELP, chartBrief, type ChartHelpEntry } from "../lib/chartHelp";
+import { touchWords } from "../lib/touchWords";
 import { InfoButton } from "./InfoButton";
 
 
@@ -88,13 +89,13 @@ export function ChartHelp({ id, entry: given, label }: { id: string; entry?: Cha
         >
           <b className="chh-t">{entry.title}</b>
           {brief && !more ? <>
-          <p className="chh-brief">{chartBrief(entry)}</p>
+          <p className="chh-brief">{touchWords(chartBrief(entry))}</p>
           <button type="button" className="chh-more" aria-expanded={false} onClick={(e) => { e.stopPropagation(); setMore(true); setPinned(true); }}>More about this chart</button></> : <>
-          <p><span>What it shows</span>{entry.what}</p>
+          <p><span>What it shows</span>{touchWords(entry.what)}</p>
           {entry.x && <p><span>X axis (across)</span>{entry.x}</p>}
-          {entry.y && <p><span>Y axis (up)</span>{entry.y}</p>}
-          {entry.use ? <p><span>How to use it</span>{entry.use}</p> : <>
-          <p><span>How to read it</span>{entry.read}</p>
+          {entry.y && <p><span>Y axis (up)</span>{touchWords(entry.y)}</p>}
+          {entry.use ? <p><span>How to use it</span>{touchWords(entry.use)}</p> : <>
+          <p><span>How to read it</span>{touchWords(entry.read)}</p>
           {entry.why && <p><span>Why it matters</span>{entry.why}</p>}</>}</>}
         </div>,
         document.body,

@@ -39,7 +39,7 @@ const RelRow = ({ fill, left, sub, right, onFill }: { fill: string; left: string
 
 /* ---------------------------------------------------------------- company */
 
-const PART_NAME = ["Growth & profit", "Valuation", "Quality", "Risk"];
+const PART_NAME = ["Growth & profit", "Valuation", "Quality", "Safety index"];
 const barCls = (v: number | null) => (v == null ? "" : v >= 70 ? "b-h" : v >= 40 ? "b-a" : "b-p");
 function StockBody({ s, ctx }: { s: StockE; ctx: PreviewCtx }) {
   const sum = useSummary(s.sym, ctx.detail && s.ready);

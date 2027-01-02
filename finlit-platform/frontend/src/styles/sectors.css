@@ -530,7 +530,7 @@
 /* a row is separated from the next one: a clearer band on every other row, a hairline between all of them, a stronger tint under the pointer */
 .sx-pulse tbody td { border-bottom: 1px solid var(--border); }
 .sx-pulse tbody tr:nth-child(even) td { background-color: color-mix(in srgb, var(--s3) 66%, var(--s1)); }
-.sx-pulse tbody tr:hover td { background-color: color-mix(in srgb, var(--gold) 12%, var(--s3)); }
+.sx-pulse tbody tr:hover td { background-color: color-mix(in srgb, var(--row-tint) 12%, var(--s3)); }
 /* headings: sentence case, up to two lines, the same alignment as the figures under them */
 .sx-pulse thead th { padding-top: 10px; padding-bottom: 10px; vertical-align: middle; background-color: var(--sx-solid-head); color: var(--text); font: 600 var(--fs-12)/1.3 var(--sans); letter-spacing: 0; text-transform: none; white-space: normal; }   /* task #542 (R1): headers 12 px semibold */
 .sx-hd { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }

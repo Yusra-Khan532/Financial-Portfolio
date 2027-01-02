@@ -2,6 +2,7 @@
 // Phase 2, pack 03 (8 Dec 2026): Stocks with similar traits. The link on every investor card with NEW, one panel at a time under the card's row, the
 // traits table, the companies (top 8, sorted on all N, never their own holdings), the screener button, the guard line, the page questions, the words,
 // and flag off = the cards exactly as before.
+import { tagShows } from "../../components/NewTag";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -80,7 +81,7 @@ describe("flag on: the link, the panel and its words", () => {
     for (const li of document.querySelectorAll(".sx-card")) {
       const foot = li.lastElementChild!;
       expect(foot.className).toBe("p2-root p2t-foot");
-      expect(foot.textContent).toBe("Stocks with similar traits ▾New");
+      expect(foot.textContent).toBe("Stocks with similar traits ▾" + (tagShows("traits") ? "New" : ""));   // task #660 (27 Dec 2026, C10): the tag goes by itself after 14 days
     }
     fireEvent.click(links[0]);
     const panel = await screen.findByRole("listitem", { name: /Rekha Jhunjhunwala's named holdings/ });

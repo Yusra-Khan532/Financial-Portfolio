@@ -90,7 +90,7 @@ describe("Inside a sector (addition 2; task #448 02 §5 and 04 §3, §5)", () =>
     expect(body()[0].textContent).toContain("+60.0%"); expect(body()[0].textContent).toContain("80Strong");   // task #542 item 54: the one score badge
     // task #537 K8: each title is a sort button with ↕ (the hyphen of "6-month" does not break)
     const heads = [...document.querySelectorAll(".sx-t thead th")].map((h) => h.textContent!.replace("‑", "-").replace(/↕$/, ""));
-    expect(heads).toEqual(["Stock", "6-month return", "Against its peers", "FinLit Prism", "Short-term technical", "Long-term technical"]);
+    expect(heads).toEqual(["Stock", "6-month return", "Against its peers", "Prism Fundamental", "Short-term technical", "Long-term technical"]);
     const chips = body()[0].querySelectorAll(".sx-tech");
     expect(chips[0].className).toContain("sx-tech-pos"); expect(chips[0].textContent).toContain("▲ Uptrend +30");
     expect(chips[1].className).toContain("sx-tech-strongpos"); expect(chips[1].textContent).toContain("▲▲ Strong uptrend +60");

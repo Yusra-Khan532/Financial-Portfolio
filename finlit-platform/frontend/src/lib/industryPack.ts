@@ -38,13 +38,13 @@ export function happening(p: IndustryPage): { lead: string; rest: string; watch:
 }
 const of = (pct: number | null | undefined, n: number) => (pct == null ? null : Math.round((pct * n) / 100));
 export function tiles(p: IndustryPage): { k: string; help: string; v: string; sub: string }[] {
-  const n = p.stocks_counted, b = p.breadth, lc = lower(short(p.name));
+  const n = p.stocks_counted, b = p.breadth;
   const s = of(b.above_9, n), m = of(b.above_20, n), l = of(b.above_50, n);
   return [
     { k: "Stocks rising, short trend", help: tw("How many of the industry's counted stocks are above their short trend: their average price of about the last two weeks."), v: s == null ? "–" : `${s} of ${n}`, sub: "above their short trend" },
     { k: "Medium trend", help: tw("How many are above their medium trend, about the last month. This is the main reading: the industry's state is read from it."), v: m == null ? "–" : `${m} of ${n}`, sub: "the main reading" },
     { k: "Longer trend", help: "How many are above their longer trend, about the last two and a half months. A bounce turns into an uptrend when most stocks get here.", v: l == null ? "–" : `${l} of ${n}`, sub: l != null && l * 2 > n ? "most are there" : "not there yet" },
-    { k: "Below its 1-year high", help: tw("How far the industry's typical stock (the equal-weighted industry index) is below its highest close of the last year."), v: p.index_vs_52w_high == null ? "–" : `${Math.abs(p.index_vs_52w_high).toFixed(1)}%`, sub: `the typical ${lc} stock` },
+    { k: "Below its 1-year high", help: tw("How far the industry's typical stock (the equal-weighted industry index) is below its highest close of the last year."), v: p.index_vs_52w_high == null ? "–" : `${Math.abs(p.index_vs_52w_high).toFixed(1)}%`, sub: `the typical stock in ${short(p.name)}` },
   ];
 }
 /** What the page calls its group: an NSE industry, or a sector group (small industries of one NSE sector read together; task #192, P16). */

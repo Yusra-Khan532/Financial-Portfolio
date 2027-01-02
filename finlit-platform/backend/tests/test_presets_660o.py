@@ -42,8 +42,8 @@ class _Fr:
 
 
 def test_why_a_company_is_on_the_higher_risk_list():
-    assert engine.risk_why(_Fr({"prism_risk": 31, "prism_final": 50, "pct_from_high": 44.4, "prism_lt_score": -60}), 0) == "Low Risk score · 44% below its high, long-term downtrend"
-    assert engine.risk_why(_Fr({"prism_risk": 60, "prism_final": 30}), 0) == "Low Prism score"
+    assert engine.risk_why(_Fr({"prism_risk": 31, "prism_final": 50, "pct_from_high": 44.4, "prism_lt_score": -60}), 0) == "Low Safety index · 44% below its high, long-term downtrend"
+    assert engine.risk_why(_Fr({"prism_risk": 60, "prism_final": 30}), 0) == "Low Prism Fundamental score"
     assert engine.risk_why(_Fr({"prism_risk": 60, "prism_final": 50}), 0) is None
 
 

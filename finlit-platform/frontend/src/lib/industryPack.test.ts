@@ -16,7 +16,7 @@ describe("Finance, 6 Nov 2026", () => {
     const h = happening(P);
     expect(h.lead + h.rest).toBe("Finance bounced back after a deep fall on 5 Nov. In the fall almost every finance stock kept falling; then most of them turned up together within days.");
     expect(h.watch).toBe("Watch whether the bounce holds for a few weeks and more stocks climb above their longer trend.");
-    expect(tiles(P).map((t) => [t.v, t.sub])).toEqual([["58 of 67", "above their short trend"], ["45 of 67", "the main reading"], ["30 of 67", "not there yet"], ["10.1%", "the typical finance stock"]]);
+    expect(tiles(P).map((t) => [t.v, t.sub])).toEqual([["58 of 67", "above their short trend"], ["45 of 67", "the main reading"], ["30 of 67", "not there yet"], ["10.1%", "the typical stock in Finance"]]);
   });
   it("has the three cards at the top", () => {
     const c = topCards(P, Y, R);

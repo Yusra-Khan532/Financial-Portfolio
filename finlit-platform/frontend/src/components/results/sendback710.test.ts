@@ -91,7 +91,7 @@ describe("team note of 17 Dec: names on Results drop a trailing Ltd / Limited; t
     expect(dayName("INDIACEM")).toBe("INDIACEM");
     expect(dayName("Bharat Bijlee Limited")).toBe("Bharat Bijlee");
     const l = coLines({ symbol: "543210", name: "Small Co Limited", industry: "IT - Software", sector: null });
-    expect(l).toMatchObject({ title: "Small Co", full: "Small Co Ltd", sub: "BSE 543210 · IT - Software" });
+    expect(l).toMatchObject({ title: "Small Co", full: "Small Co", sub: "BSE 543210 · IT - Software" });
   });
   it("the calendar list and the industry panel show the short name and keep the full one for the hover", () => {
     expect(coTitle({ symbol: "TCS", name: "Tata Consultancy Services Limited" })).toBe("Tata Consultancy Services");
@@ -102,8 +102,8 @@ describe("team note of 17 Dec: names on Results drop a trailing Ltd / Limited; t
     expect(cal).toMatch(/title=\{coFull\(r\)\}/);
     expect(co).toMatch(/title=\{l\.full\}>\{l\.title\}/);
   });
-  it("displayName for the rest of the site still ends in Ltd", async () => {
+  it("displayName for the rest of the site drops it too (task #660, M14: the owner, 29 Dec)", async () => {
     const { displayName } = await import("../../lib/displayName");
-    expect(displayName("Tata Chemicals Limited")).toBe("Tata Chemicals Ltd");
+    expect(displayName("Tata Chemicals Limited")).toBe("Tata Chemicals");
   });
 });

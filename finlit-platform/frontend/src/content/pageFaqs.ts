@@ -37,11 +37,11 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "Why is a stock listed under “Worth a second look”?",
-    "a": "A company from your watchlist is listed when its FinLit Prism score is Strong or Healthy (65 or more) and its Prism Valuation part is 65 or more: the share price against earnings, book value and its own history. It is shown on a plan that has FinLit Prism. It describes the scores; it is not a recommendation."
+    "a": "A company from your watchlist is listed when its Prism Fundamental score is Strong or Healthy (65 or more) and its Prism Valuation part is 65 or more: the share price against earnings, book value and its own history. It is shown on a plan that has FinLit Prism. It describes the scores; it is not a recommendation."
    },
    {
     "q": "What is “Watchlist by band”?",
-    "a": "A bar showing how the stocks you follow split across the FinLit Prism bands: Strong (80 or more), Healthy (65 to 79), Average (50 to 64) and Weak (below 50)."
+    "a": "A bar showing how the stocks you follow split across the Prism Fundamental bands: Strong (80 or more), Healthy (65 to 79), Average (50 to 64) and Weak (below 50)."
    },
    {
     "q": "Where can I see every index and its valuation history?",
@@ -102,27 +102,27 @@ export const PAGE_FAQS: PageFaq[] = [
   "items": [
    {
     "q": "What is FinLit Prism?",
-    "a": "FinLit's only company score (Gold). It splits a company into four parts, Growth & Profitability, Valuation, Quality and Risk, and weighs them into one score from 0 to 100 with a label: Strong, Healthy, Average, Weak or Poor."
+    "a": "FinLit's own reading of a company (Gold), in three scores. Prism Fundamental, 0 to 100, brings together four pillars, Growth & Profitability, Valuation, Quality and Safety index, with a label: Strong, Healthy, Average, Weak or Poor. The two technical scores, short term and long term, read the price trend and are kept separate."
    },
    {
     "q": "What does each Prism part measure?",
-    "a": "Growth & Profitability: how steadily sales and profit grow. Valuation: the share price against earnings, book value and the company's own history (higher means a more modest price). Quality: borrowing, interest cover, returns and cash backing for profit. Risk: price swings, the largest fall, trading activity and pledged shares. All run 0 to 100 and higher is better; a high Risk score means lower risk."
+    "a": "Growth & Profitability: growth in sales and profit, and margins. Valuation: the share price against earnings, book value and the company's own history (higher means a more modest price). Quality: borrowing, interest cover and returns. Safety index: the largest fall, trading activity and pledged shares. These are the main measures, not all of them. All run 0 to 100 and higher is better; a high Safety index means lower risk."
    },
    {
     "q": "What are the short-term and long-term technical views?",
-    "a": "Prism's reading of the price trend, from −100 to +100, over a short and a long period. Each view reads as Uptrend, Sideways or Downtrend. They describe the trend only and are not part of the Prism score."
+    "a": "Prism's reading of the price trend, from −100 to +100, over a short and a long period. Each view reads as Uptrend, Sideways or Downtrend. They describe the trend only and are not part of Prism Fundamental."
    },
    {
     "q": "What do Rated, Provisional and Not rated mean?",
     "a": "They say how complete the data was. Rated means a full rating; Provisional is a rating with limited history; Not rated means Prism looked and the filed data was not enough. “Not rated yet” is different: the company simply has not been calculated."
    },
    {
-    "q": "Why don't all companies have a Prism score yet?",
+    "q": "Why don't all companies have a Prism Fundamental score yet?",
     "a": "Each rating takes about 30 seconds to calculate, so they are added in steps, largest companies first, with more every night. For a company that is not rated yet, select Rate now on its row: its Prism page starts the calculation."
    },
    {
     "q": "Which screener should I use?",
-    "a": "Use this Advanced stock screener (Gold) to sort and filter every company by the Prism score, its four parts and its two technical views, or to open a ready-made screen. The Stock screener combines many rules on figures such as P/E, debt and returns, and the Query builder lets you type rules such as P/E < 15 instead of clicking."
+    "a": "Use this Advanced stock screener (Gold) to sort and filter every company by the Prism Fundamental score, its four parts and its two technical views, or to open a ready-made screen. The Stock screener combines many rules on figures such as P/E, debt and returns, and the Query builder lets you type rules such as P/E < 15 instead of clicking."
    }
   ]
  },
@@ -199,15 +199,19 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "What is in a report?",
-    "a": "The FinLit Prism score and how it has moved, then sections that go from the company out to its industry, its sector and the economy: the company, what is going well and what to watch, price, latest quarter, financials, trends, segments, ratios, DuPont analysis, earnings and cash quality, dividends, ownership, peers, where the company stands, the economy and its sector, news and filings, and community discussions. Use All sections to jump between them. Labels such as Free and Gold show which plan opens each section."
+    "a": "The FinLit Prism scores and how they have moved, then sections that go from the company out to its industry, its sector and the economy: the company, what is going well and what to watch, price, latest quarter, financials (profit and loss, balance sheet and cash flow, one below the other), trends, forecast, segments, ratios, DuPont analysis, earnings and cash quality, dividends, shareholding, peers, its industry, the economy and its sector, news and filings, and community discussions. Use All sections to jump between them. Labels such as Free and Gold show which plan opens each section."
    },
    {
-    "q": "What does the FinLit Prism score at the top mean?",
-    "a": "A score out of 100 for the company’s business and financial strength, built from four parts: Growth & Profitability, Valuation, Quality and Risk. Beside it, two technical views, short term (5 to 20 sessions) and long term (6 to 18 months), read the price trend from −100 to +100; they are shown separately and are not part of the score. It is a research summary, not a recommendation."
+    "q": "What does Prism Fundamental at the top mean?",
+    "a": "The fundamental score of FinLit Prism: 0 to 100 for the company’s business and financial strength, built from four pillars: Growth & Profitability, Valuation, Quality and Safety index. Beside it, two technical views, short term (5 to 20 sessions) and long term (6 to 18 months), read the price trend from −100 to +100; they are shown separately and are not part of the score. It is a research summary, not a recommendation."
    },
    {
     "q": "What do the six dots next to the company's name mean?",
-    "a": "They come from FinLit Prism: four financial-health dots (Growth & Profitability, Valuation, Quality, Risk), then two technical ones (short-term and long-term trend). Financial-health dots are green at 70 or more, orange from 50 to 69, red under 50 and grey when there is not enough data. Technical dots are green for a positive trend, orange neutral, red negative."
+    "a": "They come from FinLit Prism: the four pillars of Prism Fundamental (Growth & Profitability, Valuation, Quality, Safety index), then two technical ones (short-term and long-term trend). The pillar dots are green at 70 or more, orange from 50 to 69, red under 50 and grey when there is not enough data. Technical dots are green for a positive trend, orange neutral, red negative."
+   },
+   {
+    "q": "What does the Forecast section show?",
+    "a": "Estimates of sales, net profit and EPS for the next year and for 3 and 5 years ahead, worked out by FinLit's statistical model from the company's own reported years. A range is shown where past forecasts could be tested against what the company went on to report. The estimates stand in their own section, apart from the filed results, and they are not advice or a promise of what will happen."
    },
    {
     "q": "What is the difference between Consolidated and Standalone?",
@@ -281,11 +285,11 @@ export const PAGE_FAQS: PageFaq[] = [
   "items": [
    {
     "q": "What do I get from Prism?",
-    "a": "A score out of 100 with a label from Strong to Poor (or Not rated when the evidence is thin), the four parts (Growth & Profitability, Valuation, Quality, Risk) each with what supports and weighs on it, every factor with its value and its reading, and the inputs that are missing."
+    "a": "Three scores: Prism Fundamental out of 100, with a label from Strong to Poor (or Not rated when the evidence is thin), and the short-term and long-term technical scores. For Prism Fundamental you also get the four pillars (Growth & Profitability, Valuation, Quality, Safety index) each with what supports and weighs on it, the main factors with their values and readings, and the inputs that are missing."
    },
    {
     "q": "Why does the report not show the weights or the points?",
-    "a": "The method behind Prism is FinLit’s own work. The report shows every input it used and every result it reached, so you can check each reading against the company’s filings. The weights, the industry ranges and the rules stay on our side."
+    "a": "The method behind Prism is FinLit’s own work. The report lists the main factors with their figures, so you can check them against the company’s filings. The score counts more parameters than the report shows; the full list, the weights, the industry ranges and the rules are not published."
    },
    {
     "q": "How long does a rating take?",
@@ -297,7 +301,7 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "What does “Some figures are missing” mean?",
-    "a": "Some of the figures behind the score were not reported; when every figure is there, the card says nothing. It is not a probability and does not predict returns. Any figure that was missing or estimated is marked on its factor."
+    "a": "Some of the figures behind the score were not reported; when every figure is there, the card says nothing. It is not a probability and does not predict returns. A listed figure that was missing or estimated is marked on its factor; for a measure that is not listed, the line under the list says so."
    },
    {
     "q": "Is the technical view part of the score?",
@@ -305,7 +309,7 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "What is “Valuation against the benchmark”?",
-    "a": "The company's P/E and P/B next to the sector benchmark used in the Valuation part, and next to its own 5-year median."
+    "a": "The company's P/E, P/B and, where the model uses it, EV/EBITDA next to the sector benchmark used in the Valuation part, and next to its own 5-year median."
    },
    {
     "q": "Can I choose consolidated or standalone figures?",
@@ -329,11 +333,11 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "Which estimation models can I choose?",
-    "a": "Our statistical model: the tested estimate, from standard time-series methods tested on the past results of listed companies, each estimate with a range where one was useful. All five methods, side by side: each method's own line, including the FinLit growth model with its weights. Your assumptions: type revenue growth, the net profit margin and the change in the share count yourself, or start from the Lower, Middle or Higher case. Typing one of these numbers, or picking a case, switches the page to Your assumptions."
+    "a": "Our statistical model: the tested estimate, from standard time-series methods tested on the past results of listed companies, each estimate with a range where one was useful. All five methods, side by side: each method's own line, including the FinLit growth model. Your assumptions: type revenue growth, the net profit margin and the change in the share count yourself, or start from the Lower, Middle or Higher case. Typing one of these numbers, or picking a case, switches the page to Your assumptions."
    },
    {
     "q": "How is the FinLit growth model built?",
-    "a": "It is one of the five methods. Each year's figure is the year before grown by one yearly rate. The rate adds up the company's growth over the last year and compounded over 3 and 5 years, its sector's median growth and, for profit, the change in its net profit margin, each counted by a weight set for the years ahead. Every input shows its weight and what it adds, and you can type your own growth rate for any input."
+    "a": "It is one of the five methods. Each year's figure is the year before grown by one yearly rate. The rate adds up the company's growth over the last year and compounded over 3 and 5 years, its sector's median growth and, for profit, the change in its net profit margin; FinLit's own model combines them for the years ahead. Every input shows its figure, and you can type your own growth rate for any input."
    },
    {
     "q": "What does “tested” mean?",
@@ -381,7 +385,7 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "What is in it?",
-    "a": "The FinLit Prism score and its word, a one-line summary, its four parts, strengths and watch-outs, key ratios, who owns the company and how that changed in a year, and how its peers score."
+    "a": "The Prism Fundamental score and its word, a one-line summary, its four parts, strengths and watch-outs, key ratios, who owns the company and how that changed in a year, and how its peers score."
    },
    {
     "q": "How do I save it as a PDF?",
@@ -1099,11 +1103,11 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "Which scores does this page use?",
-    "a": "FinLit Prism: the overall score, its four parts (Growth & Profitability, Valuation, Quality, Risk) and the short-term and long-term technical views."
+    "a": "FinLit Prism: the overall score, its four parts (Growth & Profitability, Valuation, Quality, Safety index) and the short-term and long-term technical views."
    },
    {
     "q": "What do the colours mean?",
-    "a": "Green is 70 or more, orange 50 to 69 and red under 50. A high Risk score means lower risk."
+    "a": "Green is 70 or more, orange 50 to 69 and red under 50. A high Safety index means lower risk."
    },
    {
     "q": "How many shares can I add?",
@@ -1192,7 +1196,7 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "Can I export the tables?",
-    "a": "Yes. Each tab has Export CSV. Data comes from FinEdge."
+    "a": "Yes. Each tab has Export CSV. The figures come from FinLit's data provider."
    }
   ]
  },

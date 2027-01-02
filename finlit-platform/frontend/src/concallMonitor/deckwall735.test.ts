@@ -31,7 +31,7 @@ describe("task #735: the header island is untouched", () => {
     expect(rule(css, "\n.cdw")).toMatch(/--r-card: 12px; --r-ctl: 8px;/);
     const mf = rule(css, ".cdw .cdw-main, .cdw .cdw-modal");
     for (const [k, v] of [["--cdw-panel", "var(--s1)"], ["--cdw-raise", "var(--s2)"], ["--cdw-line", "var(--border)"], ["--cdw-line2", "var(--border-strong)"], ["--cdw-tx", "var(--text)"],
-      ["--cdw-tx2", "var(--muted)"], ["--cdw-acc", "var(--btn-bg)"], ["--cdw-hov", "color-mix(in srgb, var(--gold) 6%, var(--s1))"], ["--cdw-lineH", "var(--gold)"]]) expect(mf, k).toContain(`${k}: ${v};`);
+      ["--cdw-tx2", "var(--muted)"], ["--cdw-acc", "var(--btn-bg)"], ["--cdw-hov", "color-mix(in srgb, var(--row-tint) 6%, var(--s1))"], ["--cdw-lineH", "var(--gold)"]]) expect(mf, k).toContain(`${k}: ${v};`);
     expect(mf).toMatch(/--r-card: 18px; --r-ctl: 12px;/);
     expect(mf).toContain("color: var(--cdw-tx);");   // the text colour is inherited as a computed value, so it is set again under the header
     // no rule outside those two blocks sets a /funds surface token on .cdw itself

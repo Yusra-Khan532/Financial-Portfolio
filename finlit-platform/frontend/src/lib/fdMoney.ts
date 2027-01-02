@@ -69,7 +69,7 @@ export type PeerWord = "Leader" | "In line" | "Laggard";
 export type Yoy = { pct: number | null; text: string | null; why?: string | null };
 export type EqRow = {
   sym: string; name: string | null; ind: string | null; size: Size | null; price: number | null; today: number | null;
-  prism: number | null; band: string | null; /** why there is no Prism score (not rated, not loaded) */ prismWhy?: string | null; st: string | null; lt: string | null; peer: { w: PeerWord; rank: number; of: number } | null;
+  prism: number | null; band: string | null; /** why there is no Prism Fundamental score (not rated, not loaded) */ prismWhy?: string | null; st: string | null; lt: string | null; peer: { w: PeerWord; rank: number; of: number } | null;
   rev: Yoy | null; prof: Yoy | null;
   /** task #748 (pack 01 §4): quantity held, its value, today's move in rupees, the sector, FinLit Prism's valuation part, held (Watchlist tab) */
   qty?: number | null; value?: number | null; todayRs?: number | null; sec?: string | null; val?: number | null; held?: boolean;

@@ -148,8 +148,8 @@ describe("Watchlists (task #408): the page as the pack draws it", () => {
     for (const t of ["₹1,136.65", "−0.13%", "+0.35%", "from 23 Nov", "+18.7%", "3 months +8.6%", "7.9% below high", "Flat, turning up", "Short ↗ · Long →", "4 screens"]) expect(r).toContain(t);
     expect($('tr.wl-r[data-s="RELIANCE"]').textContent).toContain("Falling but bouncing");
     click($('[data-view="prism"]'));
-    expect(heads().sort()).toEqual(["Actions", "Company", "G&P", "Long term", "Prism", "Qual.", "Risk", "Short term", "Val.", "Vs its peers"].sort());   // task #660 (06-d3): the legend left the headers (it reads in the group's i)
-    expect($$("#wl-t thead th.wl-gh").map((t) => t.textContent)).toEqual(["FinLit Prism · Fundamental scorei", "Technical viewi", "Against peers"]);
+    expect(heads().sort()).toEqual(["Actions", "Company", "G&P", "Long term", "Fundamental", "Qual.", "Safety", "Short term", "Val.", "Vs its peers"].sort());   // task #660 (06-d3): the legend left the headers (it reads in the group's i)
+    expect($$("#wl-t thead th.wl-gh").map((t) => t.textContent)).toEqual(["Prism Fundamentali", "Technical viewi", "Against peers"]);
     expect($('tr.wl-r[data-s="SBIN"]').textContent).toContain("61Average");
     expect($('tr.wl-r[data-s="RELIANCE"]').textContent).toContain("Laggard*4 of 6 peers");
     expect(($("#wl-foot") as HTMLElement).hidden).toBe(false);
@@ -299,7 +299,7 @@ describe("Watchlists (task #408): the page as the pack draws it", () => {
     click($('[data-view="price"]'));
     expect($('tr.wl-r[data-s="SBIN"]').textContent).not.toContain("Could not load");
   });
-  it("on the Equity Portfolio plan the Prism scores and the screens say which plans have them, and nothing else is hidden", async () => {
+  it("on the Equity Portfolio plan the Prism Fundamental scores and the screens say which plans have them, and nothing else is hidden", async () => {
     st.gold = false; st.key = "equity";
     await open();
     expect($('tr.wl-r[data-s="SBIN"] .wl-tr').textContent).toBe("—");
@@ -466,7 +466,7 @@ describe("task #660: Watchlists", () => {
     expect($$("#wl-t thead th").map((t) => t.textContent).join("|")).not.toMatch(/Strong = /);
     const g = $$("#wl-t thead th.wl-gh").find((t) => t.querySelector("button.info"))!;
     fireEvent.click(g.querySelector("button.info")!);
-    expect(document.body.textContent).toContain("Valuation: strong = cheaper. Risk: strong = safer.");
+    expect(document.body.textContent).toContain("Valuation: strong = cheaper. Safety index: strong = safer.");
   });
   it("06-ab4: the new-list box has a Create button that makes the list", async () => {
     await open();

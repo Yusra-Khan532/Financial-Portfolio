@@ -36,3 +36,28 @@
   :is(#content.sector-pages,#sp-layer) .rxkn { white-space: normal; overflow: visible; line-height: 17px !important; }
   :is(#content.sector-pages,#sp-layer) .rxk4 em { white-space: normal; overflow: visible; }
 }
+
+/* task #660 (P4): an iPhone zooms in on a box whose text is under 16 px, and the list then lay over what was typed */
+@media (max-width:760px),(pointer:coarse) {
+:is(#content.sector-pages,#sp-layer) .find input {
+  font-size: var(--fs-16) !important;
+}
+:is(#content.sector-pages,#sp-layer) .find .flist {
+  top: calc(100% + 6px);
+}
+}
+/* Task #660 (G4): how many sectors (or industries) are in each of the three states, on the right of Sector Pulse's title card, at 1280 px and wider only
+   (the same look as components/HeadFigures.tsx; the page undoes the site's styles, so it is written out here) */
+#content.sector-pages .sp-hf660 { display: none; }
+@media (min-width: 1280px) {
+  #content.sector-pages .phead:has(> .sp-hf660) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+  #content.sector-pages .phead:has(> .sp-hf660) > :is(.pht, .meta) { grid-column: 1; }
+  #content.sector-pages .phead:has(> .sp-hf660) > .pctl { grid-column: 1 / -1; }
+  #content.sector-pages .sp-hf660 { display: block; grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  #content.sector-pages .sp-hf660 dl { display: flex; margin: 0; }
+  #content.sector-pages .sp-hf660 dl > div { padding: 2px 20px !important; }
+  #content.sector-pages .sp-hf660 dl > div + div { border-left: 1px solid var(--border-strong); }
+  #content.sector-pages .sp-hf660 dl > div:last-child { padding-right: 4px !important; }
+  #content.sector-pages .sp-hf660 dt { font: 500 var(--fs-13)/1.4 var(--sans); font-size: var(--fs-13) !important; color: var(--muted); white-space: nowrap; }
+  #content.sector-pages .sp-hf660 dd { margin: 0; font: 600 var(--fs-24)/1.3 var(--sans); font-size: var(--ui-fs-sp-20) !important; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
+}

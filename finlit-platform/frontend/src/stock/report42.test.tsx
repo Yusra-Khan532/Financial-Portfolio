@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Developer file 42, the founder's points of 26 Nov 2026 on the company report:
-//  1 "What's going well and what to watch" is too long: each column shows 3 findings and a "Show N more" drop-down.
+//  1 "What's going well and what to watch" is too long: it shows the first findings and a "Show N more" drop-down.
 //  3 DuPont: too much blank space beside "From FY19 to FY26, ROE was broadly stable".
 //  5 "Revenue by business segment" revamped: ranked rows in place of the coloured strip and the tiles.
 //  27 Nov: "too much empty space" under Market cap and Listed as in the header strip.
@@ -8,32 +8,29 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { FindingsColumn, KF_FIRST } from "./KeyFindings";
+import { FindingsList, KF_FIRST } from "./KeyFindings";
 
 afterEach(cleanup);
 const read = (p: string) => readFileSync(resolve(__dirname, "..", p), "utf8");
 const items = (n: number) => Array.from({ length: n }, (_, i) => ({ key: "k" + i, title: "Finding " + (i + 1), text: "Text " + (i + 1), to: "ratios" }));
 
-describe("1 · Each findings column shows three, the rest behind a drop-down", () => {
-  it("three findings and a \"Show 4 more\" button; pressing it shows all seven, pressing again shows three", () => {
-    render(<FindingsColumn kind="w" tag="Watch" icon="info" items={items(7)} empty="Nothing to watch right now." />);
-    expect(KF_FIRST).toBe(3);
-    expect(screen.getAllByText(/^Finding \d$/)).toHaveLength(3);
-    const more = screen.getByRole("button", { name: /Show 4 more/ });
+describe("1 · The findings: one list, the first ones shown, the rest behind a drop-down (25 Dec 2026: red flags, then what to watch, then strengths)", () => {
+  it("the first ones and a \"Show N more\" button; pressing it shows all, pressing again folds them", () => {
+    render(<FindingsList flags={items(1)} watch={items(3)} good={items(5)} />);
+    const n = () => document.querySelectorAll(".kf-it").length;
+    expect(n()).toBe(KF_FIRST);
+    expect(document.querySelector(".kf-it")!.className).toContain(" f");       // a red flag comes first
+    const more = screen.getByRole("button", { name: `Show ${9 - KF_FIRST} more` });
     expect(more.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(more);
-    expect(screen.getAllByText(/^Finding \d$/)).toHaveLength(7);
-    expect(screen.getByRole("button", { name: /Show fewer/ }).getAttribute("aria-expanded")).toBe("true");
+    expect(n()).toBe(9);
     fireEvent.click(screen.getByRole("button", { name: /Show fewer/ }));
-    expect(screen.getAllByText(/^Finding \d$/)).toHaveLength(3);
+    expect(n()).toBe(KF_FIRST);
   });
-  it("a column of three or fewer has no button; the count beside the heading is still the full count", () => {
-    const { container } = render(<FindingsColumn kind="s" tag="Strength" icon="check" items={items(3)} empty="-" />);
+  it("a short list has no button", () => {
+    render(<FindingsList flags={[]} watch={items(1)} good={items(1)} />);
     expect(screen.queryByRole("button")).toBeNull();
-    expect(container.querySelector(".kf-n")?.textContent).toBe("3");
-    cleanup();
-    const c2 = render(<FindingsColumn kind="f" tag="Red flag" icon="alert" items={items(5)} empty="-" />).container;
-    expect(c2.querySelector(".kf-n")?.textContent).toBe("5");
+    expect(document.querySelectorAll(".kf-it")).toHaveLength(2);
   });
   it("the button looks like the report's other drop-downs and turns its arrow when open", () => {
     const css = read("styles/insights.css");
@@ -47,7 +44,7 @@ describe("3 · DuPont's summary and notes use the card's width", () => {
     const css = read("styles/dupont.css");
     expect(css).toContain(".card p.dp-sum1 { max-width: none; }");
     expect(css).toMatch(/\.dp-foot2 \{ display: grid; grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 320px\), 1fr\)\)/);
-    expect(read("stock/DuPont.tsx")).toContain('<div className="dp-foot2">');
+    expect(read("stock/DuPont.tsx")).toContain('<p className="faint dp-note">Information only, not investment advice.</p>');
     expect(css).toContain(".card .dp-title p { max-width: none; }");              // the intro line above the figures, the same cause
   });
 });
@@ -55,7 +52,7 @@ describe("3 · DuPont's summary and notes use the card's width", () => {
 describe("5 · Revenue by business segment: one ranked row a segment", () => {
   const card = read("stock/Sections2.tsx"), css = read("styles/stock2.css");
   it("each row has the segment's colour, its share as a bar out of 100%, its revenue, its growth and its margin; the strip and the tiles are gone", () => {
-    expect(card).toContain('<div className="sgr" role="table"');
+    expect(card).toContain('role="table" aria-label={`Revenue by business segment');
     expect(card).toContain("Share of all segments' revenue");
     expect(card).not.toContain('className="rib"');
     expect(card).not.toContain('className="seg-l2"');

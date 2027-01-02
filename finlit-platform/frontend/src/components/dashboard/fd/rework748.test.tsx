@@ -178,7 +178,7 @@ describe("small · the sectors panel and the score word", () => {
     expect(b.querySelector(".sbx-n")!.textContent).toBe("79.6");
     expect(b.querySelector(".sbx-w")!.textContent).toBe("Healthy");
     expect(b.getAttribute("data-band")).toBe("hi");
-    expect(b.getAttribute("aria-label")).toBe("FinLit Prism 79.6 out of 100: Healthy");
+    expect(b.getAttribute("aria-label")).toBe("Prism Fundamental 79.6 out of 100: Healthy");
     rerender(<PrismOne score={80} />);
     expect(container.querySelector(".sbx")!.textContent).toBe("80.0Strong");
     rerender(<PrismOne score={42.25} />);

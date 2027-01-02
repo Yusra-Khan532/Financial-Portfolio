@@ -54,7 +54,7 @@ describe("the two charts (rules kept from tasks #126 and #160)", () => {
     fireEvent.keyDown(svg, { key: "Home" }); fireEvent.keyDown(svg, { key: "ArrowRight" });
     const said = screen.getAllByRole("status")[0].textContent ?? "";
     expect(said).toContain("2 Nov 2026"); expect(said).toContain("Valuation 83"); expect(said).toContain("rated 1 Nov");
-    for (const n of ["Growth & Profitability", "Quality", "Risk"]) expect(said).toContain(n);
+    for (const n of ["Growth & Profitability", "Quality", "Safety index"]) expect(said).toContain(n);
     fireEvent.blur(svg);
     expect(screen.getAllByRole("status").every((s) => s.textContent === "")).toBe(true);
   });
@@ -132,7 +132,7 @@ describe("README 2.3: range, lead line, legend", () => {
     expect(btn("1 week").getAttribute("aria-pressed")).toBe("true");
     expect(container.querySelectorAll(".scm-panel")[1].querySelectorAll(".scm-rug")).toHaveLength(7);   // 14 to 20 Nov
     const lead1 = container.querySelector(".scm-lead")!.textContent, legend1 = container.querySelector(".scm-lgd")!.textContent;
-    expect(container.querySelector(".scm-dl")!.textContent).toBe("14 Nov to 20 Nov 2026 · As of 20 Nov 2026");
+    expect(container.querySelector(".scm-dl")!.textContent).toBe("14 Nov to 20 Nov 2026");
     fireEvent.click(btn("2 weeks"));
     expect(container.querySelectorAll(".scm-panel")[1].querySelectorAll(".scm-rug")).toHaveLength(14);
     fireEvent.click(btn("1 month"));
@@ -140,11 +140,11 @@ describe("README 2.3: range, lead line, legend", () => {
     expect(container.querySelectorAll(".scm-panel")[1].querySelectorAll(".scm-rug")).toHaveLength(20);
     expect(container.querySelector(".scm-lead")!.textContent).not.toBe(lead1);
     expect(container.querySelector(".scm-lgd")!.textContent).not.toBe(legend1);
-    expect(container.querySelector(".scm-dl")!.textContent).toBe("22 Oct to 20 Nov 2026 · As of 20 Nov 2026 · First day recorded 1 Nov 2026");
+    expect(container.querySelector(".scm-dl")!.textContent).toBe("1 Nov to 20 Nov 2026 · First day recorded 1 Nov 2026");
   });
   it("the lead line names the biggest move with its from and to, and lists what did not move", () => {
     const m = windowMoves(long, inRange(long, "1m").points);
-    expect(leadLine(m)).toEqual({ biggest: "the Long-term view rose 19 pts, from −60 to −41.", unchanged: "Growth & Profitability, Quality, Risk." });
+    expect(leadLine(m)).toEqual({"biggest":"the Long-term view rose 19 pts, from −60 to −41.", "unchanged":"Growth & Profitability, Quality, Safety index."});
     expect(leadLine([])).toEqual({ biggest: null, unchanged: null });
   });
   it("a legend row per line: name, latest value, change over the window (▲ green, ▼ red, 0 grey)", () => {
@@ -152,7 +152,7 @@ describe("README 2.3: range, lead line, legend", () => {
     const { container } = render(<ScoreMovesCard symbol="X" statement="consolidated" />);
     fireEvent.click(screen.getByRole("button", { name: "1 month" }));
     const rows = [...container.querySelectorAll(".scm-lgd li")].map((li) => li.textContent);
-    expect(rows).toEqual(["Prism score58.5▲ 3.5", "Growth & Profitability58.10", "Valuation36.2▼ 2.7", "Quality78.90", "Risk85.60", "Short-term view+29▼ 1", "Long-term view−41▲ 19"]);
+    expect(rows).toEqual(["Prism Fundamental58.5▲ 3.5", "Growth & Profitability58.10", "Valuation36.2▼ 2.7", "Quality78.90", "Safety index85.60", "Short-term view+29▼ 1", "Long-term view−41▲ 19"]);
     expect(container.querySelector(".scm-lgd em.up")).toBeTruthy(); expect(container.querySelector(".scm-lgd em.down")).toBeTruthy(); expect(container.querySelector(".scm-lgd em.zero")).toBeTruthy();
   });
   it("the header, the eyebrow and the footnote with the dot key and the recording start; no Daily/Weekly, no 1M/3M/6M/1Y, no summary sentence", () => {
@@ -160,7 +160,7 @@ describe("README 2.3: range, lead line, legend", () => {
     const { container } = render(<ScoreMovesCard symbol="X" statement="consolidated" />);
     expect(container.querySelector(".scm-eb")!.textContent).toBe("FinLit Prism · Score history");
     expect(container.querySelector("h3")!.textContent).toBe("How the scores have moved");
-    expect(container.querySelector(".scm-foot")!.textContent).toMatch(/new rating that day.*earlier rating still holds · Valuation: higher means cheaper · Risk: higher means lower risk$/);   // task #311: no recording date or forecast sentence in the foot
+    expect(container.querySelector(".scm-note2")!.textContent).toMatch(/a new rating that day.*the earlier rating still holds.*Valuation: higher means cheaper.*Safety index: higher means lower risk$/);   // task #311: no recording date or forecast sentence in the foot
     for (const gone of ["Daily", "Weekly", "1M", "3M", "6M", "1Y", "Business only"]) expect(screen.queryByRole("button", { name: gone })).toBeNull();
     expect(container.textContent).not.toMatch(/Over the last \d/);
   });

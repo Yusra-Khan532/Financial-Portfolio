@@ -16,7 +16,7 @@ const useOpenId = () => useSyncExternalStore((f) => { subs.add(f); return () => 
 
 export const PHONE_SHEET = 640;
 /** A3: the (i) of FinLit Prism, in every list's table and in the main table. */
-export const PRISM_TIP = "FinLit Prism reads a company two ways. Prism Fundamental rates its financial health from its filings, 0 to 100 (Strong, Healthy, Average, Weak, Poor). It is built from the 4 pillars beside it: Growth, Valuation, Quality and Risk; a higher Risk score means lower risk. Short term and Long term show which way the price has been moving.";
+export const PRISM_TIP = "FinLit Prism reads a company two ways. Prism Fundamental rates its financial health from its filings, 0 to 100 (Strong, Healthy, Average, Weak, Poor). It is built from the 4 pillars beside it: Growth, Valuation, Quality and Safety index; a higher Safety index means lower risk. Short term and Long term show which way the price has been moving.";
 /** Where the note goes: under the (i) the reader can see (the button itself, or its twin in the sticky header copy), kept on screen. */
 function anchor(btn: HTMLElement, label: string): DOMRect {
   const inView = (r: DOMRect) => r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
