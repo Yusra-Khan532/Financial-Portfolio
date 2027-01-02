@@ -1317,6 +1317,7 @@ DESC_MAX_COMPANY = 155
 def render_company(base: str, symbol: str, name: str, sector: Optional[str], facts: Optional[Dict[str, Any]] = None, group: Optional[Dict[str, str]] = None) -> Rendered:
     sym = symbol.upper()
     f = facts or {}
+    waiting = bool(f.get("waiting"))           # task #955: a share FinLit added itself, without statements yet: noindex until it has them
     missing = str(f.get("missing") or "")      # task #663: no figures at all, and why (seofacts.why_none)
     if missing:
         f = {}
@@ -1395,7 +1396,8 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     body = _body(f"{short} share price, financials and results" if lead else f"{name} ({sym}) share analysis", [intro] if lead else [intro, DISCLAIMER], NAV, f"stocks/{sym}",
                  lead=lead, lead_links=tuple(links))
     card = share_pictures.company(sym, short, codes.replace(", ", " · "), ind, f)
-    return Rendered(200, _head(base, f"stocks/{sym}", title, desc, True, ld, "article", share_pictures.address(card)), body, "index", title, card=card)
+    return Rendered(200, _head(base, f"stocks/{sym}", title, desc, not waiting, ld, "article", share_pictures.address(card), follow=waiting), body,
+                    "noindex" if waiting else "index", title, card=card, follow=waiting)
 
 
 NEAR_TERMS = 6

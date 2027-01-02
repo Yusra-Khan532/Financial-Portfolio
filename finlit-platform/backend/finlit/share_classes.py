@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, Mapping, Optional, Tuple
@@ -66,6 +67,9 @@ _OF: Dict[str, Classes] = {s: r for r in ROWS for s in r.shares}
 COMPANY_KEY = {"GATECHDVR": "GATECH"}
 # What the provider answers about the company, not the share. Everything else (price, candles, dividends, bonuses, notices) stays the share's own
 COMPANY_PARTS = ("pl_annual", "bs_annual", "cf_annual", "pl_quarterly", "segments", "ratios_pr", "ratios_le", "ratios_li", "ratios_ef", "growth", "basic", "shareholding")
+# Task #955: a share the provider does not have at all (it keeps the company under the other class), so nobody else gives its count: {symbol: the price when read}
+COUNTED = {"JISLJALEQS": 23.94, "FELDVR": 1.75}
+PRICE_LOW, PRICE_HIGH = 0.6, 1.7      # a price this far from it is a bonus or split since: the count is read again
 
 EPS_WHY = ("Earnings per share here are the company's profit over all shares of both share classes at the period's end (NSE's counts). Periods without such a count, "
            "or from before a bonus or split, are blank.")
@@ -86,9 +90,29 @@ def covers(symbol: Any) -> bool:
     return str(symbol or "").upper() in _OF
 
 
+# Task #955: the key a provider really answered with statements for, when it was not the expected one: {company: symbol}, learned in this process (`learn`).
+# The FinLit Data platform answers after 22 Jan 2027, and whether it files a company under the same class as today's provider is not known.
+_ANSWERS: Dict[str, str] = {}
+TRYING: ContextVar[Optional[str]] = ContextVar("share_class_key", default=None)      # the key one load is trying out ("": the expected one); no other load sees it
+
+
+def learned(symbol: Any) -> Optional[str]:
+    r, trying = _OF.get(str(symbol or "").strip().upper()), TRYING.get()
+    return None if r is None else _ANSWERS.get(r.name) if trying is None else trying or None
+
+
+def learn(symbol: Any, key: Optional[str]) -> None:
+    """Both shares of the company ask under `key` from now on (None: as expected again), so they never rest on two sets."""
+    r = _OF.get(str(symbol or "").strip().upper())
+    if r and key:
+        _ANSWERS[r.name] = key
+    elif r:
+        _ANSWERS.pop(r.name, None)
+
+
 def company_key(symbol: str) -> str:
-    """The symbol the company's own figures are asked for by. Pure."""
-    return COMPANY_KEY.get(str(symbol).strip().upper(), symbol)
+    """The symbol the company's own figures are asked for by."""
+    return learned(symbol) or COMPANY_KEY.get(str(symbol).strip().upper(), symbol)
 
 
 def same_company(symbol: str) -> Tuple[str, ...]:
@@ -127,6 +151,19 @@ def own_count(symbol: Any, held: Dict[str, Any]) -> Dict[str, Any]:
     """For the check of share counts (sharecheck): the count this class's market value is held against is its own row's. Pure."""
     r = _OF.get(str(symbol or "").upper())
     return {**held, "cr": r.shares[str(symbol).upper()] / 1e7} if r else held
+
+
+def counted(symbol: Any) -> bool:
+    return str(symbol or "").upper() in COUNTED
+
+
+def own_value(symbol: Any, price: Any, today: Optional[date] = None) -> Optional[float]:
+    """The market value (Rs crore) of a share in COUNTED: its price x its own shares by NSE. None when the row has run out, or the price speaks of new shares. Pure."""
+    s = str(symbol or "").upper()
+    if s not in COUNTED or not isinstance(price, (int, float)) or isinstance(price, bool) or (today or datetime.now(IST).date()) > _OF[s].until \
+            or not PRICE_LOW <= price / COUNTED[s] <= PRICE_HIGH:
+        return None
+    return round(price * _OF[s].shares[s] / 1e7, 2)
 
 
 def whole_value(symbol: Any, price: Any, own_value: Any, today: Optional[date] = None) -> Optional[float]:

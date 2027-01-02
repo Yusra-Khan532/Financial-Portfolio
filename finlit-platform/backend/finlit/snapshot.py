@@ -126,6 +126,8 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     settled = settled_shares.covers(symbol)
     if settled:
         live, prof["marketCapCr"] = settled_shares.on_quote(live, symbol), None
+    if share_classes.counted(symbol):      # task #955: no provider count for this share, only NSE's; the profile's value is its other share's
+        live, prof["marketCapCr"] = {**{k: v for k, v in live.items() if k != "capHold"}, "marketCapCr": share_classes.own_value(symbol, live.get("price"))}, None
     ahead = capmove.action_days(notices, date.today())
     if live.get("price"):               # task #935: the record dates of a bonus or split still to come (and of the last days)
         live = {**{k: v for k, v in live.items() if k != "actionDays"}, **({"actionDays": ahead} if ahead else {})}

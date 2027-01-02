@@ -234,7 +234,7 @@ async def page(app: Any, symbol: str) -> Optional[tuple]:
     if hit:
         return value
     async with app.state.store.pool.acquire() as conn:
-        row = await conn.fetchrow("SELECT name, sector, has_consolidated FROM companies WHERE symbol = $1", sym)
+        row = await conn.fetchrow("SELECT name, sector, has_consolidated, provider_codes ? 'added' AS added FROM companies WHERE symbol = $1", sym)
         facts, group = None, None
         if row:
             try:    # search growth, Phase 1: the company's own stored figures; any failure here leaves the page with its name and sector, never an error
@@ -250,6 +250,8 @@ async def page(app: Any, symbol: str) -> Optional[tuple]:
                 log.warning("seo reason not read for %s", sym.replace("\r", "").replace("\n", ""), exc_info=True)
     if facts and not facts.get("missing"):
         facts = await with_identity(app, sym, facts)
+    if row and row.get("added") and not (facts or {}).get("fundamentalsAsOf") and not (facts or {}).get("quarter"):
+        facts = {**(facts or {}), "waiting": True}       # task #955: not offered to search engines yet (exchange_shares.NO_STATEMENTS)
     value = (row["name"], row["sector"], facts, group) if row else None
     seo.remember(sym, value)    # type: ignore[arg-type]
     return value
