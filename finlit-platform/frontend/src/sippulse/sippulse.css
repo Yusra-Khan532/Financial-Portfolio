@@ -370,3 +370,12 @@ details[open] > summary .spl-chev { transform: rotate(225deg); }
 @media (max-width: 720px) { .spl-tl-h { flex-wrap: wrap; } .spl-tl-h .spl-tiny { margin-left: 0; text-align: left; } }
 .spl-kv.spl-kvs { font-size: var(--fs-18); }
 .spl-chart text.spl-w6 { font-weight: 600; }
+/* Task #660 (F3): the folded sections of a phone (engine.js foldParts); the whole head opens and closes */
+.spl-foh { position: relative; padding: 12px 14px; background: var(--spl-card, var(--s1)); border: 1px solid var(--spl-bd); border-radius: var(--r-card); }
+.spl-root > .spl-foh.spl-shd { margin-top: 12px; }
+.spl-fo { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 32px; padding: 0; text-align: left; font: inherit; color: var(--spl-t2); background: none; border: 0; cursor: pointer; }
+.spl-fo::before { content: ""; position: absolute; inset: 0; }
+.spl-fo small { font-size: var(--fs-14); line-height: 1.4; }
+.spl-fb[hidden] { display: none; }
+.spl-fb > * + * { margin-top: 16px; }
+.spl-fb > p { color: var(--spl-t2); }

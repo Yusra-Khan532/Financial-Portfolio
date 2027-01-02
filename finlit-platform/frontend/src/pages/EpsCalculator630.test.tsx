@@ -173,8 +173,11 @@ describe("task #630, MEDIUM", () => {
     expect(screen.getByText(/Information only, not investment advice\. Results are scenarios/).closest(".eps-calc")).toBeNull();
     expect(css).toMatch(/\.eps \.eps-tabs \{ position: sticky;/);
     expect(css).toMatch(/\.eps \.eps-calc \{ display: grid;/);
-    expect(css).toMatch(/main:has\(> \.shell\.is-side \.wrap\.eps\) > \.shell \.nv-panel:not\(\.is-float\) \{ grid-column: 2; grid-row: span 3; \}/);
-    expect(css).toMatch(/main:has\(> \.shell\.is-side \.wrap\.eps\) > :is\(\.pgd593, \.pfq\) \{ grid-column: 3;/);
+    // 26 Dec 2026: every page works this way now (styles/nav43.css), so this page has no rule of its own
+    expect(css).not.toMatch(/main:has\(> \.shell\.is-side/);
+    const nav = readFileSync(join(__dirname, "../styles/nav43.css"), "utf8");
+    expect(nav).toMatch(/main:has\(> \.shell\.is-side\) > \.shell \.nv-panel:not\(\.is-float\) \{ grid-column: 1; grid-row: 1 \/ span 12; \}/);
+    expect(nav).toMatch(/main:has\(> \.shell\.is-side\) > \* \{ grid-column: 2;/);
     expect(css).toMatch(/\.wrap\.dcf\.eps \{ padding-bottom: 8px; \}/);   // was the .dcf 40px
   });
 });

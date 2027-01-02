@@ -1,5 +1,6 @@
 // The hero of a Prism report: company, the signature prism ring (four equal arcs, fill = score), chips, coverage, actions
 // and a score scale with the label thresholds. Status is always written in words next to any colour.
+import { calmCaps } from "../../../lib/changeWords";
 import { Icon } from "../../../lib/icons";
 import { dateIN, dateFormat } from "../../../lib/format";
 import {
@@ -156,7 +157,7 @@ export function Hero({ report, actions }: { report: PrismReport; actions: Report
       <div className="pzr-hero-in">
         <div className="pzr-hero-l">
           <p className="pzr-kick"><Icon name="prism" />{PRISM_NAME} · Financial health</p>
-          <h2>{company.name}</h2>
+          <h2>{calmCaps(company.name)}</h2>
           <p className="pzr-meta">
             <span className="pzr-sym">{codeText(company.symbol)}</span>
             <span>{company.industry || company.sector || "Industry unavailable"}</span>

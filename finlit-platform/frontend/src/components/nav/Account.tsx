@@ -13,11 +13,12 @@ import { getAdminView, setAdminView, type AdminView } from "../../lib/adminView"
 import { SystemControl } from "../SystemControl";
 import { PositionCards } from "./parts";
 import { Icon } from "../../lib/icons";
+import { PageIcon, PlanIcon } from "./pageIcons";
 
 export const avatarLabel = (plan: PlanKey) => `Your account: ${planName(plan)} plan`;
 export const initialOf = (name: string | null | undefined, email: string) => ((name || "").trim() || email || "?")[0].toUpperCase();
 
-const VIEW_KEYS: AdminView[] = ["all", "free", "mfetf", "equity", "combined", "gold", "platinum"];
+const VIEW_KEYS: AdminView[] = ["all", "free", "mfetf", "gold", "platinum"];
 const viewLabel = (k: AdminView) => (k === "all" ? "Everything" : planName(k));
 
 /** The 30 px avatar: the member's initial in a gold ring. */
@@ -28,7 +29,7 @@ export function ViewAs({ rowClass }: { rowClass: string }) {
   const [open, setOpen] = useState(false);
   const view = getAdminView();
   return <div className="flh-va">
-    <button type="button" className={rowClass} aria-expanded={open} onClick={() => setOpen((v) => !v)}>View the site as… <span className="flh-va-now">({viewLabel(view)})</span></button>
+    <button type="button" className={rowClass} aria-expanded={open} onClick={() => setOpen((v) => !v)}><PageIcon to="#eye" />View the site as… <span className="flh-va-now">{viewLabel(view)}</span></button>
     {open && <div className="flh-va-l" role="group" aria-label="View the site as">
       {VIEW_KEYS.map((k) => <button key={k} type="button" className="flh-b" aria-pressed={view === k} onClick={() => { setAdminView(k); window.location.reload(); }}>{viewLabel(k)}</button>)}
     </div>}
@@ -67,18 +68,18 @@ export function AccountMenu() {
         <Avatar letter={initialOf(user.name, user.email)} /><Icon name="chevronDown" size={16} className="flh-chev" />
       </button>
       {open && <div ref={menu} className="flh-amenu" role="group" aria-label="Your account" onKeyDown={arrows}>
-        <p className="flh-ahead">Your account · <span>{planName(planKey)} plan</span></p>
-        <Link to="/account/plan" className="flh-ar" onClick={close}>Account and plan</Link>
-        <Link to="/account/appearance" className="flh-ar" onClick={close}>Settings</Link>
-        {hasLab(features) && <Link to="/lab" className="flh-ar" onClick={close}>Trading Lab</Link>}
+        <p className="flh-ahead"><b>{(user.name || "").trim() || "Your account"}</b><span><PlanIcon plan={planKey} size={20} />{planName(planKey)}</span></p>
+        <Link to="/account/plan" className="flh-ar" onClick={close}><PageIcon to="#account" />Account and plan</Link>
+        <Link to="/account/appearance" className="flh-ar" onClick={close}><PageIcon to="#settings" />Settings</Link>
+        {hasLab(features) && <Link to="/lab" className="flh-ar" onClick={close}><PageIcon to="/graphs" />Trading Lab</Link>}
         <div className="flh-asec"><PositionCards onPick={close} /></div>
         {isAdmin && <div className="flh-asec flh-admin" role="group" aria-labelledby="flh-admin-t">
           <p className="flh-ak" id="flh-admin-t">Admins only</p>
           <ViewAs rowClass="flh-ar" />
           <SystemControl inline rowClass="flh-ar" />
-          <Link to="/console" className="flh-ar" onClick={close}>Admin console</Link>
+          <Link to="/console" className="flh-ar" onClick={close}><PageIcon to="/query-builder" />Admin console</Link>
         </div>}
-        {!DEMO && <button type="button" className="flh-ar flh-out" onClick={async () => { close(); await signOut(); nav("/"); }}>Sign out</button>}
+        {!DEMO && <button type="button" className="flh-ar flh-out" onClick={async () => { close(); await signOut(); nav("/"); }}><PageIcon to="#sign-out" />Sign out</button>}
       </div>}
     </div>
   );

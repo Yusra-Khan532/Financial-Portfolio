@@ -28,12 +28,12 @@ export function PrismChips({ state }: { state: State }) {
   if (state.kind === "loading") return <span className="gs-pzs gs-pz-load" aria-hidden="true"><i /><i /><i /></span>;
   if (state.kind !== "ok") {
     const err = state.kind === "error";
-    return <span className="gs-pzs"><span className="gs-pz-none" title={err ? "The Prism scores could not be loaded just now." : NOT_RATED_TIP}>{err ? "Unavailable" : "Not rated yet"}</span></span>;
+    return <span className="gs-pzs"><span className="gs-pz-none" title={err ? "The Prism Fundamental scores could not be loaded just now." : NOT_RATED_TIP}>{err ? "Unavailable" : "Not rated yet"}</span></span>;
   }
   const { s } = state;
   return (
-    <span className="gs-pzs" role="group" aria-label={`${PRISM_NAME}: rating ${s.final == null ? "not available" : Math.round(s.final)} of 100; short-term technical ${techText(s.shortTerm.score)}; long-term technical ${techText(s.longTerm.score)}`}>
-      <Ring fill={s.final ?? 0} color={finalColor(s.final, s.label)} text={s.final == null ? MINUS : String(Math.round(s.final))} cap="Prism" tip={`${PRISM_NAME} rating: ${s.final == null ? "not available" : `${Math.round(s.final)} of 100${s.label ? `, ${s.label.toLowerCase()}` : ""}`}. Coloured by its word: green Strong or Healthy (65 or more), orange Average (50 to 64), red Weak or Poor (below 50).`} />
+    <span className="gs-pzs" role="group" aria-label={`${PRISM_NAME}: Prism Fundamental ${s.final == null ? "not available" : Math.round(s.final)} of 100; short-term technical ${techText(s.shortTerm.score)}; long-term technical ${techText(s.longTerm.score)}`}>
+      <Ring fill={s.final ?? 0} color={finalColor(s.final, s.label)} text={s.final == null ? MINUS : String(Math.round(s.final))} cap="Prism" tip={`Prism Fundamental: ${s.final == null ? "not available" : `${Math.round(s.final)} of 100${s.label ? `, ${s.label.toLowerCase()}` : ""}`}. Coloured by its word: green Strong or Healthy (65 or more), orange Average (50 to 64), red Weak or Poor (below 50).`} />
       {(["shortTerm", "longTerm"] as const).map((h) => {
         const t = s[h];
         return t.score == null
@@ -62,7 +62,7 @@ function TechBar({ label, t }: { label: string; t: TechScore }) {
 /** The preview's six scores: the four Prism categories (0-100) and the two technical ones, under the rating ring. */
 export function PrismPreviewScores({ state }: { state: State }) {
   if (state.kind === "loading") return <div className="gs-pre-sc gs-pz-prev gs-pz-load" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>;
-  if (state.kind !== "ok") return <p className="gs-pre-note">{state.kind === "error" ? "The Prism scores could not be loaded just now." : <><span className="gs-pz-none">Not rated yet</span> {NOT_RATED_TIP}</>}</p>;
+  if (state.kind !== "ok") return <p className="gs-pre-note">{state.kind === "error" ? "The Prism Fundamental scores could not be loaded just now." : <><span className="gs-pz-none">Not rated yet</span> {NOT_RATED_TIP}</>}</p>;
   const { s } = state;
   return (
     <div className="gs-pre-sc gs-pz-prev">

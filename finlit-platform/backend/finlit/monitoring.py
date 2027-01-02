@@ -20,6 +20,7 @@ from __future__ import annotations
 import hmac
 import json
 import os
+import re
 import time
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Literal, Optional, Tuple
@@ -54,6 +55,16 @@ def _iso(ts: Any) -> Optional[str]:
     return ts if isinstance(ts, str) and ts else None
 
 
+def _span_min(results: List[Dict[str, Any]]) -> Optional[int]:
+    """Minutes from the first to the last of these checks. Task #660 S3: 100 checks are 1 h 40 min for one asked every minute and over 8 hours for one
+    asked every five, so their percentages do not compare unless the page says how long each record is."""
+    try:
+        at = [datetime.fromisoformat(re.sub(r"\.\d+", "", str(r["timestamp"])).replace("Z", "+00:00")) for r in (results[0], results[-1])]
+        return max(0, round((at[1] - at[0]).total_seconds() / 60)) if len(results) > 1 else None
+    except (KeyError, IndexError, ValueError, TypeError):
+        return None
+
+
 def summarize(raw: Any) -> List[Dict[str, Any]]:
     """Gatus's /api/v1/endpoints/statuses as one row per check. 'goodPct' is the share of good results among those Gatus returned (the newest
     page), with 'checks' saying how many that is, so the figure never claims more history than it has."""
@@ -70,7 +81,7 @@ def summarize(raw: Any) -> List[Dict[str, Any]]:
             "up": (last.get("success") is True) if last else None,
             "latencyMs": round(dur / 1e6) if isinstance(dur, (int, float)) else None,   # Gatus gives nanoseconds
             "checkedAt": _iso(last.get("timestamp")) if last else None,
-            "goodPct": round(100.0 * good / len(results), 1) if results else None, "checks": len(results),
+            "goodPct": round(100.0 * good / len(results), 1) if results else None, "checks": len(results), "spanMin": _span_min(results),
             "errors": [str(x)[:200] for x in (last.get("errors") or [])][:3] if last else [],
             "events": [{"type": str(v.get("type") or ""), "at": _iso(v.get("timestamp"))} for v in (e.get("events") or []) if isinstance(v, dict)][-10:],
         })
@@ -84,7 +95,7 @@ def is_public(row: Dict[str, Any]) -> bool:
 
 def public_view(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Only what a visitor may see: no address, no error text, no response time, no internal group name, no private-group check."""
-    return [{"name": r["name"], "up": r["up"], "goodPct": r["goodPct"], "checks": r["checks"], "checkedAt": r["checkedAt"]} for r in rows if is_public(r)]
+    return [{"name": r["name"], "up": r["up"], "goodPct": r["goodPct"], "checks": r["checks"], "spanMin": r["spanMin"], "checkedAt": r["checkedAt"]} for r in rows if is_public(r)]
 
 
 def incidents(rows: List[Dict[str, Any]], limit: int = 20) -> List[Dict[str, Any]]:

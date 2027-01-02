@@ -176,7 +176,7 @@ describe("A3-A5: the list's table header", () => {
     await openList();
     const prism = within(table().tHead!.rows[0]).getByRole("button", { name: "About FinLit Prism" });
     fireEvent.click(prism);
-    expect(tips()).toEqual(["FinLit Prism reads a company two ways. Prism Fundamental rates its financial health from its filings, 0 to 100 (Strong, Healthy, Average, Weak, Poor). It is built from the 4 pillars beside it: Growth, Valuation, Quality and Risk; a higher Risk score means lower risk. Short term and Long term show which way the price has been moving."]);
+    expect(tips()).toEqual(["FinLit Prism reads a company two ways. Prism Fundamental rates its financial health from its filings, 0 to 100 (Strong, Healthy, Average, Weak, Poor). It is built from the 4 pillars beside it: Growth, Valuation, Quality and Safety index; a higher Safety index means lower risk. Short term and Long term show which way the price has been moving."]);
     fireEvent.click(within(table().tHead!.rows[0]).getByRole("button", { name: "About Price" }));
     expect(tips()).toEqual(["The last close, and that day's change."]);
     fireEvent.keyDown(document, { key: "Escape" });

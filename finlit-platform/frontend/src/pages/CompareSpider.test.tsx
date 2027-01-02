@@ -14,7 +14,7 @@ vi.mock("../lib/ui", () => ({ useUI: () => ({ has: (p: string) => p !== "gold", 
 vi.mock("../lib/title", () => ({ useDocTitle: () => undefined }));
 vi.mock("../components/diversification/DiversificationCard", () => ({ DiversificationCard: () => null }));
 vi.mock("../components/CompareCustom", () => ({ CompareCustom: () => null }));
-vi.mock("../components/CompareBar", () => ({ CompareBar: () => null }));
+vi.mock("../components/CompareBar", () => ({ CompareBar: () => null, CrossMark: () => null }));
 import { Compare } from "./Compare";
 
 const base = (i: number) => ({ symbol: "S" + i, name: "Company " + i, sector: "X", sample: false, scored: true, overall: null, band: null, pillar_quality: null, pillar_growth: null, pillar_profitability: null, pillar_balance: null, pillar_technical: null,

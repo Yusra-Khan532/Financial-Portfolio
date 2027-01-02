@@ -35,13 +35,12 @@ describe("P6: 01 Company description", () => {
     expect(container.querySelector(".biz2")!.textContent).not.toContain("Employees");   // the label of the old box (the description's own words are not in the test company)
     expect(all).not.toMatch(/\.bstats|\.bs[\s,{)]|\.bs-[iv]/);
   });
-  it("a company Discover has not placed: the short card is the second child of .biz2, beside the business card; Company history follows .biz2", () => {
+  it("a company Discover has not placed: the business card has the row to itself (25 Dec 2026: the header says it once)", () => {
     const { container } = mount(null);
     const biz = container.querySelector(".biz2")!;
-    expect([...biz.children].map((c) => c.className)).toEqual(["card acc acc-key biz-main", "card dth-card dtc dtc-none biz-dsc"]);
-    expect(biz.children[1].textContent).toContain("Tata Consultancy Services is not in one yet.");
+    expect([...biz.children].map((c) => c.className)).toEqual(["card acc acc-key biz-main"]);
     expect(biz.nextElementSibling?.className ?? "").not.toContain("dth-card");     // the old place, after Company history, is empty
-    expect(container.querySelectorAll(".dth-card")).toHaveLength(1);
+    expect(container.querySelectorAll(".dth-card")).toHaveLength(0);
   });
   it("while Discover loads, the business card has the row to itself (no empty column, no half card)", () => {
     const { container } = mount(undefined);

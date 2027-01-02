@@ -20,17 +20,17 @@ export const HOW: Record<string, string> = { purchase: "Purchase", sale: "Sale",
 
 const pct = (v: number | null) => (v == null ? MINUS : nf(v, 2) + "%");
 
-export function OwnInsider({ symbol }: { symbol: string }) {
+export function OwnInsider({ symbol, name = symbol }: { symbol: string; name?: string }) {
   const q = useQuery<InsiderResp>({ queryKey: ["insider", symbol], queryFn: () => apiGet(`/api/insider/${encodeURIComponent(symbol)}?limit=50`),
     staleTime: 10 * 60_000, retry: 1 });
   if (q.isLoading) return <div className="skeleton" style={{ height: 200 }} role="status" aria-label="Loading the insider trades" />;
   if (q.isError || !q.data) return <p className="faint">The insider and SAST trades could not be loaded. Please try again shortly.</p>;
   const d = q.data, rows = d.rows;
   return (
-    <div className="bbd bbd-own">
+    <div className="bbd bbd-own ow-card">
       <p className="bbd-ol">{rows.length
-        ? <><b>{nf(d.total, 0)}</b> insider and SAST {d.total === 1 ? "trade" : "trades"} disclosed for {symbol}{d.since ? ` since ${dayIn(d.since)}` : ""}; the latest {Math.min(rows.length, 20)} below.</>
-        : <>FinLit has read no insider-trading or substantial-acquisition disclosure for {symbol} yet.</>}</p>
+        ? <><b>{nf(d.total, 0)}</b> insider and SAST {d.total === 1 ? "trade" : "trades"} disclosed for {name}{d.since ? ` since ${dayIn(d.since)}` : ""}; the latest {Math.min(rows.length, 20)} below.</>
+        : <>FinLit has read no insider-trading or substantial-acquisition disclosure for {name} yet.</>}</p>
       {rows.length > 0 && <div className="bbd-cpt"><table className="ia-t"><caption className="sr-only">The latest insider and SAST trades in {symbol}</caption>
         <thead><tr><th scope="col">Date</th><th scope="col">Who</th><th scope="col">Action</th><th scope="col" className="r">Shares</th>
           <th scope="col" className="r">Holding</th><th scope="col">Filing</th></tr></thead>

@@ -62,6 +62,19 @@ export function companyOf(r: { description?: unknown; category?: unknown; symbol
   return names.get(sym.toUpperCase()) ?? "";
 }
 
+/** Task #660 (P18): text that tells a reader nothing ("Of the company.", "Voting results."). */
+const EMPTY_WHAT = /^(?:of|by|for)?\s*(?:the\s+)?(?:company|exchange|same|above|voting results?|announcement|disclosure|intimation|updates?|general updates?|others?)?[\s.:,-]*$/i;
+/** The rows worth a line: those that say something, and one for each event (the same company, day and words were listed up to three times). */
+export function usefulRows<R extends { date?: unknown; symbol?: unknown; category?: unknown; description?: unknown }>(rows: readonly R[]): R[] {
+  const seen = new Set<string>();
+  return rows.filter((r) => {
+    const { what } = split(r);
+    if (EMPTY_WHAT.test(what)) return false;
+    const key = [r.symbol, iso(r.date), what.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()].join("|");
+    return !seen.has(key) && !!seen.add(key);
+  });
+}
+
 type Ipo = { start_date?: unknown; end_date?: unknown; ipo_status?: unknown };
 /** IPOs open now and upcoming, from the dates: open only while today is between its open and close dates (the supplier's "Live" stayed on an
  *  issue two days after it closed). Without dates, the status word is used. */

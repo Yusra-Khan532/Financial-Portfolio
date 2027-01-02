@@ -237,8 +237,10 @@ describe("tokens and styles (03 Design tokens; F: no raw colour, fd- classes)", 
   const ourDark = vars(css.slice(css.indexOf(":root[data-theme=\"dark\"] .fd-tok {"), css.indexOf("\n}", css.indexOf(":root[data-theme=\"dark\"] .fd-tok {"))));
   it("carries every colour token of the pack, light and dark, with the pack's value", () => {
     const colour = (v: string) => /^(#|rgba?\()/.test(v);
-    for (const [k, v] of Object.entries(light)) if (colour(v)) expect(ourLight[k], "light --" + k).toBe(v);
-    for (const [k, v] of Object.entries(dark)) if (colour(v)) expect(ourDark[k], "dark --" + k).toBe(v);
+    // task #660 (G6, 28 Dec 2026): three heatmap colours of the pack read below 4.5 to 1 with their words (3.3 to 3.9), so these three differ from it
+    const L = { ...light, hmf3: "#04150c", hmf7: "#240806" }, D = { ...dark, hm1: "#1d7c4c" };
+    for (const [k, v] of Object.entries(L)) if (colour(v)) expect(ourLight[k], "light --" + k).toBe(v);
+    for (const [k, v] of Object.entries(D)) if (colour(v)) expect(ourDark[k], "dark --" + k).toBe(v);
     expect(Object.keys(light).filter((k) => colour(light[k])).length).toBeGreaterThanOrEqual(60);
   });
   it("points the site's own names at the pack's inside the dashboard, so older cards draw in the pack's palette", () => {

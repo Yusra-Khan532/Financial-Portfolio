@@ -33,7 +33,7 @@ const PERIOD = "Quarter or financial year (April to March), following the Quarte
 type TrendArgs = { title: string; what: string; y: string; read?: string; why: string; x?: string };
 const trend = ({ title, what, y, read, why, x = PERIOD }: TrendArgs): ChartHelpEntry => ({
   title, what, x, y,
-  read: read ?? "Taller columns mean a bigger number. The last column is highlighted as the latest period; hover any column for its exact value.",
+  read: read ?? "Taller columns mean a bigger number. The last column is highlighted as the latest period; point at or tap any column for its exact value.",
   why,
 });
 
@@ -75,7 +75,7 @@ export const CHART_HELP: Record<string, ChartHelpEntry> = {
     title: "How big a typical day's move is",
     what: "A count of how many trading sessions ended with each size of daily price change.",
     x: "Daily price change in per cent, from big falls on the left to big rises on the right. Red bars are falls and green bars are rises.",
-    y: "Number of trading sessions in that range. Hover a bar to see its count and share of all sessions.",
+    y: "Number of trading sessions in that range. Point at or tap a bar to see its count and share of all sessions.",
     read: "Most bars cluster near 0%, so most days are small moves. Long, thin tails on either side are the rare days with large moves.",
     why: "It shows what an ordinary day looks like for this share and how often the extreme days happen.",
   },
@@ -94,14 +94,14 @@ export const CHART_HELP: Record<string, ChartHelpEntry> = {
     what: "A step-by-step walk from the latest year's revenue down to the net profit that belongs to the company's shareholders. Every step adds up: each total is the one before it plus and minus the steps in between.",
     x: "The steps in order, one row each: revenue, operating costs, operating profit, other income, interest, depreciation, any one-offs, profit before tax, tax, minority and other, and net profit. Operating costs are revenue less operating profit; the statement's \"Total expenses\" also holds interest and depreciation, which have their own rows here.",
     y: "Each row's amount in rupees crore, and the same amount for every ₹100 of revenue. Minority and other is the difference between profit after tax and the net profit reported; for a group it is mostly the share of minority shareholders in its subsidiaries and its share of associates' results.",
-    read: "Blue rows are totals, green adds to profit and red takes away. Revenue and operating costs are far larger than the later steps, so their bars are cut short (a slanted break) and the scale fits the steps after them; their full amounts are in the ₹ Crore column. The bigger a red bar, the more of the revenue that cost uses up.",
+    read: "Blue rows are totals, green adds to profit and red takes away. Where revenue and operating costs are far larger than the later steps, their bars are cut short (a slanted break) and the scale fits the steps after them; their full amounts are in the ₹ Crore column. The bigger a red bar, the more of the revenue that cost uses up.",
     why: "It shows exactly which costs shrink the profit, rather than just the final number.",
   },
   "pl-margin-split": {
     title: "Where each ₹100 of income goes",
     what: "Each year's income (revenue plus other income) split into what it paid for: operating costs, interest, depreciation, tax, the share of minority shareholders and other items, and the net profit that remains. Every column is ₹100.",
     x: "Financial year (April to March).",
-    y: "Rupees out of every ₹100 of income. Operating costs take most of it, so their part is cut short at the top (a slanted break) and the scale below the break shows the smaller parts.",
+    y: "Rupees out of every ₹100 of income. The part for operating costs is cut short at the top (a slanted break) and the scale below the break shows the smaller parts.",
     read: "The green part at the bottom is the profit kept from every ₹100. A green part that grows from year to year means the business keeps more of each rupee it takes in. Point at a year to read all its parts. Because income includes other income, the profit here is a little lower than the net margin on revenue.",
     why: "It shows whether profits are growing because sales are growing, or because the company is keeping more of each rupee it earns.",
   },
@@ -134,7 +134,7 @@ export const CHART_HELP: Record<string, ChartHelpEntry> = {
   "bs-treemap": {
     title: "Assets at a glance",
     what: "The latest year's assets as a set of boxes, one per kind of asset.",
-    read: "The bigger the box, the bigger that kind of asset is as a share of the total. Hover a box for its value in rupees crore.",
+    read: "The bigger the box, the bigger that kind of asset is as a share of the total. Point at or tap a box for its value in rupees crore.",
     why: "It gives a quick picture of what the company holds most of, such as factories, cash or amounts customers owe.",
   },
 
@@ -152,11 +152,11 @@ export const CHART_HELP: Record<string, ChartHelpEntry> = {
   "own-donut": {
     title: "Owners today",
     what: "A ring showing the share of the company held by each group of owners in the latest report.",
-    read: "Bigger slices are bigger holders. Hover a slice, or a name in the list beside it, to highlight both.",
+    read: "Bigger slices are bigger holders. Point at or tap a slice, or a name in the list beside it, to highlight both.",
     why: "It shows who controls the company, which affects how big decisions are made.",
   },
   "own-bought-sold": {
-    title: "Who raised and who cut their stake",
+    title: "Whose share went up or down",
     what: "For each group of owners, its share in the earliest quarter on record next to its share in the latest, with the difference spelled out.",
     x: "Share of the company's shares held, in per cent.",
     y: "The owner groups, one row each.",
@@ -169,7 +169,7 @@ export const CHART_HELP: Record<string, ChartHelpEntry> = {
     title: "Dividends, bonus and splits",
     what: "A timeline of the company's corporate actions: dividends, bonus shares, stock splits and rights offers.",
     x: "Date of each action.",
-    read: "Dots on the line are cash dividends. Larger dots above the line are bonus issues, splits or rights offers. Hover a dot for the details.",
+    read: "Dots on the line are cash dividends. Larger dots above the line are bonus issues, splits or rights offers. Point at or tap a dot for the details.",
     why: "Regular payouts show a company that shares profit, and bonuses or splits change the number of shares you hold.",
   },
 
@@ -282,7 +282,7 @@ export const CHART_HELP: Record<string, ChartHelpEntry> = {
   "trend-fcf": trend({ title: "Free cash flow trend", what: "Cash from operations minus capital spending, for each year.", x: "Financial year (annual only).", y: "Rupees crore.", why: "It is the cash left for dividends, debt repayment or buybacks." }),
   "trend-net_profit": trend({ title: "Net profit trend", what: "The final profit left for shareholders after all costs and tax, for each period.", y: "Rupees crore.", why: "It is the bottom line that earnings per share and the P/E ratio are built on." }),
   "trend-eps": trend({ title: "Earnings per share trend", what: "Net profit divided by the number of shares, for each period.", y: "Rupees per share.", why: "It is the profit that belongs to a single share." }),
-  "trend-cashdebt": trend({ title: "Cash and borrowings", what: "The company's cash next to its borrowings at the end of each year.", x: "Financial year (annual only).", y: "Rupees crore.", read: "Taller cash columns than borrowings columns means the company holds more cash than it owes. Hover for exact values.", why: "It shows how comfortable the company's debt position is." }),
+  "trend-cashdebt": trend({ title: "Cash and borrowings", what: "The company's cash next to its borrowings at the end of each year.", x: "Financial year (annual only).", y: "Rupees crore.", read: "Taller cash columns than borrowings columns means the company holds more cash than it owes. Point at or tap a column for exact values.", why: "It shows how comfortable the company's debt position is." }),
   "trend-cfo": trend({ title: "Cash from operations", what: "Cash generated by running the business, for each year.", x: "Financial year (annual only).", y: "Rupees crore.", why: "A business that steadily produces cash from operations can fund itself." }),
   "trend-opm": trend({ title: "Operating margin trend", what: "Operating profit as a share of revenue.", y: "Per cent of revenue.", read: "Taller columns mean more profit is kept from each ₹100 of sales before interest and tax.", why: "It shows the pricing power and cost control of the core business." }),
   "trend-npm": trend({ title: "Net margin trend", what: "Net profit as a share of revenue.", y: "Per cent of revenue.", read: "Taller columns mean more profit is left from each ₹100 of sales after all costs and tax.", why: "It is the bottom-line version of margin and the most complete measure of profitability." }),
@@ -385,12 +385,12 @@ export const CHART_HELP: Record<string, ChartHelpEntry> = {
     why: "It gives a quick sense of the recent trend before reading the numbers.",
   },
   "report-pillars": {
-    title: "The FinLit Prism parts",
-    what: "A bar for each of FinLit Prism's four parts showing its score out of 100.",
+    title: "The parts of Prism Fundamental",
+    what: "A bar for each of the four parts of Prism Fundamental, showing its score out of 100.",
     x: "Score from 0 to 100.",
-    y: "The parts: Growth & Profitability, Valuation, Quality and Risk.",
-    read: "A fuller bar is a stronger part; higher is better for all four (a high Risk score means lower risk).",
-    why: "It shows which parts lift the Prism score and which weigh on it.",
+    y: "The parts: Growth & Profitability, Valuation, Quality and Safety index.",
+    read: "A fuller bar is a stronger part; higher is better for all four (a high Safety index means lower risk).",
+    why: "It shows which parts lift Prism Fundamental and which weigh on it.",
   },
 
   /* ---------------------------------------------------------------- dashboard and watchlist */
@@ -420,13 +420,13 @@ export const CHART_HELP: Record<string, ChartHelpEntry> = {
   },
   "dash-second": {
     title: "Worth a second look",
-    what: "Companies from your watchlist with a Strong or Healthy FinLit Prism score (65 or more) whose Prism Valuation part is 65 or more: the share price against earnings, book value and the company's own history.",
-    read: "Each row shows the company, its FinLit Prism band, its Prism score and its Valuation part, highest Valuation part first. Open it to see the full picture.",
+    what: "Companies from your watchlist with a Strong or Healthy Prism Fundamental score (65 or more) whose Prism Valuation part is 65 or more: the share price against earnings, book value and the company's own history.",
+    read: "Each row shows the company, its Prism Fundamental band, its Prism Fundamental score and its Valuation part, highest Valuation part first. Open it to see the full picture.",
     why: "It points to companies worth a closer look; it describes the scores and is not a recommendation.",
   },
   "dash-buckets": {
     title: "Watchlist by band",
-    what: "A bar showing how your followed stocks split across the FinLit Prism bands: Strong (80 or more), Healthy (65 to 79), Average (50 to 64) and Weak (below 50).",
+    what: "A bar showing how your followed stocks split across the Prism Fundamental bands: Strong (80 or more), Healthy (65 to 79), Average (50 to 64) and Weak (below 50).",
     read: "Each coloured block's width is the number of your stocks in that band; the list underneath gives the counts.",
     why: "It shows how your list is balanced between stronger and weaker companies.",
   },

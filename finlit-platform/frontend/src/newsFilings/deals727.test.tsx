@@ -130,7 +130,7 @@ describe("task #727: the deals desk (pack DealsDesk) on the site's deals data", 
 
   it("most active shares and clients (pack ACTIVE, CLIENTS) and the anchor lock-ins moved with the deals", () => {
     page();
-    expect(screen.getByText("Most active shares").parentElement!.textContent).toMatch(/IGIL₹1,281 CrNet −₹278.4 Cr/);
+    expect(screen.getByText("Most active shares").parentElement!.textContent).toMatch(/IGIL₹1,281 Cr3 deals · Net −₹278.4 Cr/);
     expect(screen.getByText("Most active clients").parentElement!.textContent).toMatch(/SBI MUTUAL FUND₹223 Cr1 share/);
     const lk = screen.getByRole("region", { name: /Anchor lock-in ends ahead/ });
     expect(within(lk).getByRole("link", { name: "Veegaland Developers" }).getAttribute("href")).toBe("/ipo/41");

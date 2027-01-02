@@ -3,26 +3,10 @@
 // Styles: styles/nav43.css (class prefix nv-, checked unused elsewhere). Behaviour locked in by components/nav/nav43.test.tsx.
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Link } from "react-router";
-import { showsNew, type MenuPage } from "../../lib/navMenu";
-import { panel } from "../../lib/pageFeedback";
 import { prefs, usePrefs, type NavPosition } from "../../lib/prefs";
 import { useAuthMaybe } from "../../lib/auth";
-import { useUIMaybe } from "../../lib/ui";
-import { Icon, snapSize } from "../../lib/icons";
+import { Icon } from "../../lib/icons";
 import { InfoButton as SiteInfoButton } from "../InfoButton";   // task #542 (M28): the one info button, under the menu's own wrapper below
-
-/** A 24px-grid stroke icon for a drawing the shared set does not have (the menu's panel moves). Task #626: drawn by the set's rules (styles/icons.css):
- *  16 or 20 px, the stroke in screen pixels; `sw` is kept for old calls and no longer changes the weight. */
-export function Svg({ d, size = 20, className }: { d: string; size?: number; sw?: number; className?: string }) {
-  const s = snapSize(size);
-  return <svg className={`flic flic-${s}${className ? " " + className : ""}`} aria-hidden="true" focusable="false" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
-}
-/** Task #626 (SIDE-MENU-AND-HEADER.md): each section's icon from the shared set. Company is a building and Sectors a split block (they were both bar
- *  charts), Compare two opposing arrows, News a news page. The current page's icon shows its soft fill (styles/icons.css, [aria-current]). */
-export const NAV_ICON: Record<string, string> = { dash: "navDash", mine: "navPortfolio", find: "navFind", company: "navCompany", sectors: "navSectors",
-  compare: "navCompare", calc: "navCalc", markets: "navMarkets", news: "navNews", funds: "navFunds", learn: "navLearn", apps: "navApps", help: "navHelp" };
-export const SectionIcon = ({ id, size = 20, active = false }: { id: string; size?: number; active?: boolean }) => <Icon name={NAV_ICON[id] ?? "navHelp"} size={size} active={active} />;
 
 /* ---- open the search box (Ctrl K: All; Ctrl / and "Find a page": Pages). Layout listens; every open menu closes. ---- */
 export const OPEN_SEARCH = "finlit:open-search";
@@ -36,7 +20,7 @@ export function useCloseOnSearch(close: () => void) {
 
 /* ---- the i tooltip: one at a time, on hover of the i, keyboard focus, or a click / tap (toggles); hides 160 ms after the pointer leaves so it can be
    entered; Esc hides it. In a flyout it opens to the right, 16px outside the flyout; in All pages and the top bar, under the i, right-aligned. ---- */
-type Tip = { key: string; text: string; id: string; el: HTMLElement; side: "right" | "below" } | null;
+type Tip = { key: string; text: string; id: string; el: HTMLElement; side: "right" | "below"; /** opened (or kept) by a click: only then does the next click close it */ held?: boolean; note?: React.ReactNode } | null;
 let tip: Tip = null;
 const tipSubs = new Set<() => void>();
 let hideTimer = 0;
@@ -46,15 +30,15 @@ const useTip = () => useSyncExternalStore((f) => { tipSubs.add(f); return () => 
 export const closeTip = () => { if (tip) setTip(null); };
 export const tipOpen = () => !!tip;
 
-export function InfoButton({ k, label, text, side }: { k: string; label: string; text: string; side: "right" | "below" }) {
+export function InfoButton({ k, label, text, side, note }: { k: string; label: string; text: string; side: "right" | "below"; /** what the row's marks mean, under the words */ note?: React.ReactNode }) {
   const t = useTip();
   const shows = t?.key === k;
   const id = "nv-tip-" + k.replace(/[^a-z0-9]+/gi, "-");
-  const show = (el: HTMLElement) => setTip({ key: k, text, id, el, side });
+  const show = (el: HTMLElement, held = false) => setTip({ key: k, text, id, el, side, held, note });
   return <SiteInfoButton className="nv-i" label={`About ${label}`} aria-expanded={shows} aria-describedby={shows ? id : undefined}
-    onPointerEnter={(e) => { if (e.pointerType === "mouse") show(e.currentTarget); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") hideSoon(); }}
-    onFocus={(e) => show(e.currentTarget)} onBlur={() => hideSoon()}
-    onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (shows) setTip(null); else show(e.currentTarget); }}
+    onPointerEnter={(e) => { if (e.pointerType === "mouse" && !shows) show(e.currentTarget); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") hideSoon(); }}
+    onFocus={(e) => { if (!shows) show(e.currentTarget); }} onBlur={() => hideSoon()}
+    onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (shows && t?.held) setTip(null); else show(e.currentTarget, true); }}
     onKeyDown={(e) => { if (e.key === "Escape" && shows) { e.stopPropagation(); setTip(null); } }} />;
 }
 
@@ -62,14 +46,16 @@ export function InfoButton({ k, label, text, side }: { k: string; label: string;
 export function TipLayer() {
   const t = useTip();
   const box = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
+  const [pos, setPos] = useState<{ left: number; top: number } | null>(null), [left, setLeft] = useState(false);
   useLayoutEffect(() => {
     if (!t || !box.current) { setPos(null); return; }
     const r = t.el.getBoundingClientRect(), b = box.current.getBoundingClientRect();
     if (t.side === "right") {
-      const fly = t.el.closest<HTMLElement>(".nv-fly")?.getBoundingClientRect();
+      const fly = t.el.closest<HTMLElement>(".nv-panel, .nv-fly")?.getBoundingClientRect();
       const row = t.el.closest<HTMLElement>(".nv-item")?.getBoundingClientRect() ?? r;
-      setPos({ left: (fly?.right ?? r.right) + 16, top: Math.max(8, Math.min(row.top + row.height / 2 - b.height / 2, innerHeight - b.height - 8)) });
+      const at = (fly?.right ?? r.right) + 12, flip = at + b.width > innerWidth - 8;
+      setLeft(flip);
+      setPos({ left: flip ? r.left - b.width - 12 : at, top: Math.max(8, Math.min(row.top + row.height / 2 - b.height / 2, innerHeight - b.height - 8)) });
     } else setPos({ left: Math.max(8, Math.min(r.right - b.width + 6, innerWidth - b.width - 8)), top: r.bottom + 8 });
   }, [t]);
   useEffect(() => {
@@ -80,41 +66,8 @@ export function TipLayer() {
     return () => { removeEventListener("keydown", k, true); removeEventListener("scroll", away, true); };
   }, [t]);
   if (!t || typeof document === "undefined") return null;
-  return createPortal(<div ref={box} id={t.id} role="tooltip" className={"nv-tip is-" + t.side} style={pos ? { left: pos.left, top: pos.top } : { visibility: "hidden" }}
-    onPointerEnter={() => window.clearTimeout(hideTimer)} onPointerLeave={hideSoon}>{t.text}</div>, document.body);
-}
-
-/** Pages a plan does not open carry a small gold dot ("Gold plan"), never hidden (the site's rule: locked tools stay visible behind an unlock card). */
-function useHasGold(): boolean {
-  const ui = useUIMaybe();
-  try { return !!ui?.has("gold"); } catch { return false; }
-}
-
-/** One page row: a real link (middle-click and "open in a new tab" work), aria-current on the current page, its badges and its i. Help's two rows open the forms. */
-export function PageRow({ p, current, ctx, counts, onPick }: { p: MenuPage; current: boolean; ctx: "fly" | "exp" | "top"; counts?: Record<string, number>; onPick?: () => void }) {
-  const gold = useHasGold();
-  const n = counts?.[p.to] ?? 0;
-  const body = <>
-    <span className="nv-row-t">{p.label}</span>
-    {showsNew(p) && <em className="nv-new">New</em>}
-    {n > 0 && <em className="nv-count" aria-label={`${n} new`}>{n > 99 ? "99+" : n}</em>}
-    {p.gold && !gold && <em className="nv-gold" title="Gold plan" aria-label="Gold plan" />}
-  </>;
-  return (
-    <div className={"nv-item" + (current ? " is-current" : "")}>
-      {p.action ? <button type="button" className="nv-row" aria-haspopup="dialog" onClick={() => { onPick?.(); panel.set(p.action!); }}>{body}</button>
-        : <Link to={p.to} className="nv-row" aria-current={current ? "page" : undefined} onClick={(e) => { if (!(e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) onPick?.(); }}>{body}</Link>}
-      <InfoButton k={`${ctx}:${p.to}`} label={p.label} text={p.sub} side={ctx === "fly" ? "right" : "below"} />
-    </div>
-  );
-}
-
-/** A flyout's or a mega-menu column's head: the section's tile, its name in the serif, and (flyouts) its one line under it. */
-export function MenuHead({ id, title, line, small, hid }: { id: string; title: string; line?: string; small?: boolean; hid?: string }) {
-  return <div className={"nv-head" + (small ? " is-small" : "")}>
-    <span className="nv-head-tile"><SectionIcon id={id} size={16} /></span>
-    <span className="nv-head-t"><b id={hid}>{title}</b>{line && <small>{line}</small>}</span>
-  </div>;
+  return createPortal(<div ref={box} id={t.id} role="tooltip" className={"nv-tip is-" + (t.side === "right" && left ? "left" : t.side)} style={pos ? { left: pos.left, top: pos.top } : { visibility: "hidden" }}
+    onPointerEnter={() => window.clearTimeout(hideTimer)} onPointerLeave={hideSoon}>{t.text}{t.note && <span className="nv-tip-n">{t.note}</span>}</div>, document.body);
 }
 
 /* ---- the menu position (pack Part G): a member can move it between the top bar and the side and back. Saved with the account (lib/prefs mirrors it to
@@ -129,7 +82,7 @@ export function moveMenu(to: NavPosition) {
   const back = prefs.get().navPosition;
   if (back === to) return;
   prefs.set({ navPosition: to });
-  showToast(to === "top" ? "Page menu: top bar only" : "Page menu: at the side", () => prefs.set({ navPosition: back }));   // task #553: the Page menu's words
+  showToast(to === "top" ? "The menu is at the top" : "The menu is at the side", () => prefs.set({ navPosition: back }));   // task #553: the Page menu's words
 }
 
 /* ---- the toast: bottom centre, 340px, a gold tick, Undo, 5 seconds (task #542, item 71: a caller may ask for longer, and for "text · Undo") ---- */
@@ -162,10 +115,10 @@ export function PositionCards({ onPick }: { onPick?: () => void }) {
       <span className="flh-pos-pic" aria-hidden="true">{pic}</span>{label}
     </button>);
   return <div className="flh-pos" role="group" aria-labelledby="flh-pos-t">
-    <p className="flh-ak" id="flh-pos-t">Page menu</p>
+    <p className="flh-ak" id="flh-pos-t">Where the menu sits</p>
     <div className="flh-pos-row">
-      {card("side", "At the side", <><i className="is-side" /><i className="is-line" /><i className="is-body" /></>)}
-      {card("top", "Top bar only", <><i className="is-top" /><i className="is-body is-wide" /></>)}
+      {card("top", "Top menu", <><i className="is-top" /><i className="is-body is-wide" /></>)}
+      {card("side", "Side menu", <><i className="is-side" /><i className="is-line" /><i className="is-body" /></>)}
     </div>
   </div>;
 }

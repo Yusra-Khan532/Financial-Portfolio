@@ -48,7 +48,7 @@ const BOXED: [string, RegExp][] = [
 /** The founder's one-line descriptions (the "Page Headers Preview" of 22 Nov 2026), each in the file that holds it. */
 const LINES: [string, string][] = [
   ["components/screener/ScreenerHead.tsx", "Filter every listed company by size, valuation, growth, debt, ownership and price trend."],
-  ["components/screener/ScreenerHead.tsx", "Every company's Prism score, its four health parts and two trend views: filter, sort, compare."],
+  ["components/screener/ScreenerHead.tsx", "Every company's Prism Fundamental score, its four health parts and two trend views: filter, sort, compare."],
   ["components/discover/v715/Shell.tsx", "Companies grouped by what they are building, from their newest investor presentations"],   // task #715: the pack's line, then " · Presentations and prices to <date>"
   ["pages/QueryBuilder.tsx", "Find companies that match your investment criteria."],   // task #501: the brief's description
   // pages/Baskets.tsx's line went with the page: My baskets is a drop-down on the Query builder page (founder, 25 Nov 2026)
@@ -92,7 +92,7 @@ const LINES: [string, string][] = [
   ["lib/glossaryPack.ts", "investing terms in plain words: what each means, why it matters, how to use it, and its formula."],
   ["pages/BrowserExtension.tsx", "Select a term or company on any web page to see a FinLit card. Free; it reads only your selection."],
   ["pages/Faqs.tsx", "questions across {PAGE_FAQS.length} pages; each page also lists its own at the bottom."],
-  ["pages/Research.tsx", "Prism score, statements, ratios, ownership and peers for"],
+  ["pages/Research.tsx", "Prism Fundamental score, statements, ratios, ownership and peers for"],
   ["pages/Services.tsx", "From your first investment to a portfolio review. Not sure which fits? Book a first session."],
   ["pages/About.tsx", "FinLit is an Indian stock and mutual fund research platform: company filings explained in plain English."],   // search growth M1 (27 Nov 2026): the first sentence says what FinLit is
   ["pages/ConnectAI.tsx", "A free, read-only connection that lets AI assistants look up FinLit's Indian market data."],

@@ -124,7 +124,7 @@ export function TrendSection({ t, shares, voice = "own" }: { t: TrendRead; share
                 {n > 0 && <CoChips named={!L} syms={g?.symbols ?? []} shares={shares} />}</td>; })}</tr>)}</tbody></table></Scroll>
         </div>
         <div className="eq-bp" role="group" aria-label="Business and price">
-          <p className="eq-bp-h"><b>Business and price</b><Tip text="The business, from the FinLit Prism score, beside the price, from the long-term trend." how="A Strong or Healthy Prism is a strong business, a Weak Prism a weak one. Where the two disagree, the price has run ahead of the business or fallen behind it. Shares in neither, an Average Prism or a flat long-term trend, are In between." label="About Business and price" /></p>
+          <p className="eq-bp-h"><b>Business and price</b><Tip text="The business, from the Prism Fundamental score, beside the price, from the long-term trend." how="A Strong or Healthy Prism is a strong business, a Weak Prism a weak one. Where the two disagree, the price has run ahead of the business or fallen behind it. Shares in neither, an Average Prism or a flat long-term trend, are In between." label="About Business and price" /></p>
           {BIZ.map(([k, tone, label, rule]) => { const b = t.business[k]; return <div key={k} className={"eq-bpr " + tone + (b.n ? "" : " e")}>
             <p className="eq-bpr-t"><b>{label}</b><b>{pc0(b.share)}</b></p><small>{stocks(b.n)} · {capFirst(rule)}</small><div className="eq-bpr-n"><CoChips named={!L} syms={b.symbols} shares={shares} empty={L ? "None on this list right now." : "None of your shares right now."} /></div></div>; })}
           {mid ? <div className={"eq-bpr n" + (mid.n ? "" : " e")}>
@@ -253,12 +253,12 @@ export function StyleTiltPack({ tilt, nameOf = (s) => s }: { tilt: StyleTilt | u
   const rated = tilt.parts.some((p) => p.avgPercentile != null);
   return (
     <Section id="eq-style" hide title="Style tilt" help="Where the average share in your list ranks among all the companies FinLit Prism rates, part by part: size, value, quality and momentum." how="The darker band in the middle reads as typical; each part says which way is higher." sub="Where the list's average share ranks among all companies FinLit Prism rates. The darker band, 35th to 65th, reads as typical.">
-      {!rated ? <p className="sp-note">None of these shares has a Prism score yet, so there is no style tilt to show.</p> : <>
+      {!rated ? <p className="sp-note">None of these shares has a Prism Fundamental score yet, so there is no style tilt to show.</p> : <>
         <ul className="eq-tilt">{tilt.parts.map((p) => { const at = p.avgPercentile; return (
-          <li key={p.part}><span>{p.part.replace(/ technical view$/i, " trend").replace(/^Short-term trend|^Long-term trend/, (x) => x)}{/^valuation/i.test(p.part) ? <small className="eqv-tilt-h">higher = cheaper</small> : /^risk/i.test(p.part) ? <small className="eqv-tilt-h">higher = safer</small> : null}</span>
+          <li key={p.part}><span>{p.part.replace(/^Risk$/, "Safety index").replace(/ technical view$/i, " trend").replace(/^Short-term trend|^Long-term trend/, (x) => x)}{/^valuation/i.test(p.part) ? <small className="eqv-tilt-h">higher = cheaper</small> : /^risk/i.test(p.part) ? <small className="eqv-tilt-h">higher = safer</small> : null}</span>
             <span className="eq-tt" aria-hidden="true"><i className="band" />{at != null && <b style={{ left: `${at}%` }} />}</span>
             <span className="eq-tv">{at == null ? tiltRead(p) : <><b>{ordinal(Math.round(at))}</b> · {capFirst(tiltRead(p))}</>}</span></li>); })}</ul>
-        <p className="sp-note">{tilt.sentence ? tilt.sentence + " " : ""}Valuation: higher means cheaper. Risk: higher means lower risk.</p>
+        <p className="sp-note">{tilt.sentence ? tilt.sentence + " " : ""}Valuation: higher means cheaper. Safety index: higher means lower risk.</p>
         {tilt.notRated.length > 0 && <p className="sp-note">Not rated by Prism yet, so left out: {tilt.notRated.map(nameOf).join(", ")}.</p>}
       </>}
     </Section>

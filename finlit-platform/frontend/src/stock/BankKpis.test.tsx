@@ -53,16 +53,16 @@ describe("bank KPI helpers", () => {
 });
 
 describe("bank KPI card", () => {
-  it("five quarters, each figure linked to its filing, each blank a dash that says why, never 0.00", async () => {
+  it("the quarters that have a figure, each figure linked to its filing, each blank a dash that says why, never 0.00", async () => {
     serve(REPLY);
     mount();
     await screen.findByText("Bank KPIs from its filings");
-    expect(screen.getAllByRole("columnheader").map((h) => h.textContent)).toEqual(["KPI", ...QS.map((q) => q.quarter)]);
+    expect(screen.getAllByRole("columnheader").map((h) => h.textContent)).toEqual(["KPI", "Q2 FY27", "Q1 FY27", "Q2 FY26"]);   // 25 Dec 2026: a quarter with no figure at all is named under the table, not drawn as an empty column
     const a = screen.getByRole("link", { name: /1.24%/ });
     expect(a.getAttribute("href")).toBe(DOC.link);
     expect(a.getAttribute("title")).toBe("Results filing, 18 Oct 2026, page 1 (standalone)");
     expect(screen.getByText("3 of 10 filed")).toBeTruthy();
-    expect(screen.getAllByLabelText(/^No figure:/).length).toBe(7);
+    expect(screen.queryAllByLabelText(/^No figure:/)).toHaveLength(0);       // the ones without a figure are named with their reason below
     for (const td of Array.from(document.querySelectorAll(".bkk-t td"))) expect(td.textContent).not.toMatch(/0\.00/);     // a blank is a dash, never 0.00
     fireEvent.click(screen.getByText(/Why some cells are blank/));
     expect(screen.getByText(/printed in the investor presentation/)).toBeTruthy();

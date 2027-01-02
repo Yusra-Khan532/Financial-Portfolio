@@ -37,7 +37,7 @@ describe("who has a watchlist, and how many companies", () => {
       expect(w.add).not.toHaveBeenCalled();
       expect(u.toast).not.toHaveBeenCalled();
       expect(u.upgrade).toHaveBeenCalledTimes(3);
-      expect(u.upgrade).toHaveBeenLastCalledWith("equity", "Watchlists are part of the Equity Portfolio, Combined, Gold and Platinum plans.");
+      expect(u.upgrade).toHaveBeenLastCalledWith("equity", "Watchlists are part of the Gold and Platinum plans.");
     }
   });
   it("Equity Portfolio and Combined add up to the limit, then hear what the higher plans keep", () => {

@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { BarSeries, CandlestickSeries, ColorType, CrosshairMode, LineSeries, LineStyle, createChart, type IChartApi, type MouseEventParams, type Time } from "lightweight-charts";
 import { BAR_SERIES, CANDLE_SERIES } from "../../../charts/candleColours";
-import { isLive, niftyOf, useIndices } from "../../../lib/indices";
+import { olderDate, isLive, niftyOf, useIndices } from "../../../lib/indices";
 import { useMembers } from "../../../lib/markets";
 import { useUIMaybe } from "../../../lib/ui";
 import { Icon } from "../../../lib/icons";
@@ -17,7 +17,7 @@ import { ReadingCard, useMarketRead } from "../MarketRead";
 import { FdInfo, useFdDrawer } from "./Kit";
 import { axisPrice } from "../../screener/chartPanelParts";
 import { CHART_IX, RANGES, breadth, changeOver, dm, dmy, hasOhlc, inRange, lvl, lvl0, nextSort, pct, rangeOff, sortRows, stats, tableRows, weekly, withEmas, withLive,
-  useIndexLevels, type ChartIx, type MBar, type Range, type TSort } from "../../../lib/fdMarket";
+  useIndexLevels, VIX_NOTE, type ChartIx, type MBar, type Range, type TSort } from "../../../lib/fdMarket";
 import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
 type Mode = "candles" | "bars" | "line";
@@ -115,7 +115,8 @@ const BREADTH_PREF = "fd748-bscope";   // 07 options rule 4: the breadth group i
 const readScope = () => { try { const v = localStorage.getItem(BREADTH_PREF); return isScope(v) ? v : SCOPE_ALL; } catch { return SCOPE_ALL; } };
 const VIX = "INDVIX";   // its change is drawn in the neutral colour (a rise in expected swings is neither good nor bad news)
 /** The section's body. `rows` is the screener's universe (every listed company with today's move). */
-export function MarketBody({ rows, compact }: { rows: readonly Row[]; compact: boolean }) {
+export function MarketBody({ rows: every, compact }: { rows: readonly Row[]; compact: boolean }) {
+  const rows = useMemo(() => every.filter((r) => !r.not_trading), [every]);   // the site's one count of listed companies leaves these out (task #660, C7)
   const [o, setO] = useState<Opt>(readOpt);
   const set = (p: Partial<Opt>) => { const n = { ...o, ...p }; setO(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* private window */ } };
   const idx = useIndices(), hist = useHistory(o.ix), mem = useMembers();
@@ -184,7 +185,7 @@ export function MarketBody({ rows, compact }: { rows: readonly Row[]; compact: b
             <tbody>{trows.map((r) => {
               const chartable = CHART_IX.some((x) => x.code === r.code);
               return <tr key={r.code} className={r.code === o.ix ? "fd-on" : undefined}>
-                <td>{chartable ? <button type="button" className="fd-mk-ix" aria-pressed={r.code === o.ix} onClick={() => set({ ix: r.code as ChartIx })}>{r.name}</button> : r.name}</td>
+                <td>{chartable ? <button type="button" className="fd-mk-ix" aria-pressed={r.code === o.ix} onClick={() => set({ ix: r.code as ChartIx })}>{r.name}</button> : r.name}{r.code === VIX && <> <FdInfo about="India VIX" text={VIX_NOTE} /></>}{olderDate(idx.data, r) && <small> · {dm(olderDate(idx.data, r)!)}</small>}</td>
                 <td className="n">{lvl(r.close)}</td><td className={"n " + (r.code === VIX ? "fd-vix" : cls(r.pct) ?? "")}>{pct(r.pct)}</td></tr>;
             })}</tbody>
           </table></div>

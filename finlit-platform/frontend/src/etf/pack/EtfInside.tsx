@@ -77,7 +77,7 @@ export function OwnSection({ d, ins, level, onLevel }: Props & { level: Level; o
   if (miss.length) cards.push({ kind: "insight", title: miss.length === 1 ? "One file is missing" : `${word(miss.length)} files are missing`, text: `${andList(miss)}'s monthly ${miss.length === 1 ? "file is" : "files are"} not loaded yet, so ${miss.length === 1 ? "it is" : "they are"} left out of this grid, not spread over the others.` });
   return (
     <Section id="etp-own" hide title="What your ETFs own: macro sector and size" help="The Indian shares inside your ETFs, added up from each fund house's latest monthly file, by NSE macro sector or sector and company size. Each chip is one company." how="Darker cells hold more of your list. A chip's dot is its reading on your plan; +N more opens the rest of the cell."
-      sub={`The Indian shares inside your ETFs, from each fund house's ${month(ins.asOf)} file. ${gold ? "Each chip is one company; its dot shows the FinLit Prism band." : "Each chip is one company (names only on this plan; the dots show FinLit Prism, see plans)."}${miss.length ? ` ${andList(miss)}'s file ${miss.length === 1 ? "is" : "are"} not loaded yet.` : ""}`}>
+      sub={`The Indian shares inside your ETFs, from each fund house's ${month(ins.asOf)} file. ${gold ? "Each chip is one company; its dot shows the Prism Fundamental band." : "Each chip is one company (names only on this plan; the dots show FinLit Prism, see plans)."}${miss.length ? ` ${andList(miss)}'s file ${miss.length === 1 ? "is" : "are"} not loaded yet.` : ""}`}>
       <LevelSwitch level={level} onLevel={onLevel} sp={sp} noun="ETFs" />
       {rows.length ? <Scroll label="what your ETFs own"><table className="sp-tb mfm-g mfm-gn">
         <thead><tr><th scope="col">{level === "macro" ? "Macro sector" : "Sector"}</th>{sizes.map((s) => <th key={s} scope="col">{SIZE_HEAD[s][0]}<small>{SIZE_HEAD[s][1]}</small></th>)}<th scope="col" className="r">Of your list</th></tr></thead>
@@ -288,7 +288,7 @@ export function InsideSubTabs(p: Props & { level: Level; onLevel: (l: Level) => 
 
 // ------------------------------------------------------------------------------------------------ 7 Largest stocks underneath
 export function LargestSection({ ins }: { ins: Inside }) {
-  const [all, setAll] = useState(false), rows = ins.top, shown = all ? rows : rows.slice(0, 5), gold = ins.scoreModel === "prism", model = "FinLit Prism";
+  const [all, setAll] = useState(false), rows = ins.top, shown = all ? rows : rows.slice(0, 5), gold = ins.scoreModel === "prism", model = "Prism Fundamental";
   const macroOf = useMemo(() => { const m = new Map<string, string>(); for (const [k, c] of Object.entries(ins.lookThrough?.macro ?? {})) for (const st of c.stocks) if (st.symbol) m.set(st.symbol, k.split("|")[0]); return m; }, [ins]);
   return (
     <Section id="etp-largest" hide title="Largest stocks underneath" help="The largest Indian holdings across your ETFs: each company's weight inside each ETF times the ETF's share of your list, added up." how={`"Of your ETFs" is that share of your list. The reading is the company's ${model} score, on a plan that has it.`}

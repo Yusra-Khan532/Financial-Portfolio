@@ -141,7 +141,10 @@ const EXEMPT: Record<string, string> = {
 delete EXEMPT["pages/Fundamentals.tsx.exempt"];
 // task #727: News & filings is the team's pack (newsFilings/): its drawings are icons and small bars with their figures written beside them
 // task #752: the News & filings page of the new pack: its drawings are small marks with their figures beside them, each tick and square a button
+EXEMPT["components/nav/Row.tsx"] = "icons only: the small gold crown beside a page the Gold plan opens, in every menu (26 Dec 2026); no chart";
+EXEMPT["components/nav/pageIcons.tsx"] = "icons only: the menus' icon family, one drawing per page, section and plan (26 Dec 2026); no chart";
 EXEMPT["newsFilings/NewsFilingsPage.tsx"] = "the tone tape (one 2 px tick per filing, each a button that opens it, its counts in the chips above), the Filing pulse (a grid of buttons, each square's count in its label and tooltip) and the reader's three-step tone gauge (task #752); no chart to enlarge";
+EXEMPT["components/CompareBar.tsx"] = "only the cross icon of the button that takes a company out of the comparison (task #660, P4), no chart";
 EXEMPT["newsFilings/DealsDesk.tsx"] = "the search magnifier (task #727); the bought / sold bars and the value bars sit beside their written figures in the pack's cards and table";
 EXEMPT["pages/Funds.tsx"] = "the Mutual Funds list page: only the wishlist star icon of its Wishlist button; the scheme report (/funds/<code>) moved to mf/report (task #546)";
 EXEMPT["components/dashboard/fd/Flows.tsx"] = "the 30-session FII and DII bars inside the dashboard's FII / DII flows card, with a hover, tap and arrow-key readout (task #616, pack 09); the full charts are on the FII / DII page, which the card's menu opens";
@@ -158,6 +161,7 @@ EXEMPT["components/world/GaugeTile.tsx"] = "a 64 px history line inside an opene
 // task #722: the forecasting page as the design pack "Forecast studio" draws it: the chart sits beside its method panel, every figure of it is in the
 // Year by year table under it and in its hover and arrow-key readout; the pack has no enlarge arrow
 EXEMPT["forecastStudio/Chart.tsx"] = "the Forecast studio chart (task #722): every reported and estimated figure and range is in the Year by year table under it and in its tooltip, read year by year with the arrow keys; the pack draws no enlarge arrow";
+EXEMPT["stock/ForecastSection.tsx"] = "the company report's small forecast cards (25 Dec 2026): each figure is written beside its bar and in the table under them; the full chart is the Forecast studio's";
 EXEMPT["forecastStudio/ui.tsx"] = "not a chart: the search, chevron and swap icons of the Forecast studio (task #722)";
 EXEMPT["forecastStudio/ForecastStudioPage.tsx"] = "not a chart: only the play and pause icon of Play the years (task #722); the chart is forecastStudio/Chart.tsx";
 EXEMPT["components/world/MarketTile.tsx"] = "a 120 x 28 line of the month's closes inside each world markets tile (task #588), no axis; the week's and month's moves, the figure and its as-of time are written above it";

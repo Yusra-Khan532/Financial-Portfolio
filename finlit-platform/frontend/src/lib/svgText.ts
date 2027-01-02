@@ -26,7 +26,8 @@ let queued = false;
 function fit(svg: SVGSVGElement) {
   const m = svg.getScreenCTM();
   if (!m) return;
-  const k = Math.hypot(m.a, m.b);
+  // 25 Dec 2026: the enlarged view's own scale is left out, so its labels grow with it (at 150% the chart grew and its words stayed small)
+  const k = Math.hypot(m.a, m.b) / ((svg as SVGSVGElement & { currentCSSZoom?: number }).currentCSSZoom || 1);
   if (!(k > 0)) return;
   let grown = false;
   svg.querySelectorAll<SVGTextContentElement>("text").forEach((t) => {

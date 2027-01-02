@@ -2,6 +2,7 @@
 /* Adapted from the design team's reference page (stress-lab handover, 11 Nov 2026): mounted in a shadow root, listeners removed on destroy, the second company a real peer. */
 /* Stress Lab page (task 79). Draws into a ShadowRoot from the payload of GET /api/stress/SYM/page with StressEngine (the JavaScript port of
    finlit_technicals/stress.py). Every number on the page is computed by the engine from the data; nothing is typed in. */
+import { tagShows } from '../components/NewTag';
 import { LEAVES_OUT, YOURS, panelHtml, flash as p1Flash } from '../p1/assume/assume';
 export function mountStressLab(root, E, D, opts) {
   'use strict';
@@ -362,7 +363,7 @@ export function mountStressLab(root, E, D, opts) {
       kpi('Interest cover', xx(s.interest_cover), s.interest_cover !== null && s.interest_cover < 1.5 ? -1 : 0, 'from ' + xx(b.interest_cover), 'How many times operating profit (EBITDA plus other income, less depreciation) covers interest. Under 1.5× is labelled <b>Debt cover at risk</b>.') +
       (SHOWV ? kpi('Value move', r.value ? pct(r.value.move_pct) : '–', r.value ? r.value.move_pct : 0, r.value && other ? (S.persistence === 'one_year' ? 'if the shock lasts: ' : 'if it lasts a year: ') + pct(other.move_pct) : r.value ? '' : 'not worked out: loss in the base period', valTip, 'rt') : '') +
       '</div>' + sureHtml(co, sc, r) + editedHtml() + '</div></div>';
-    if (opts.assume) $('head').insertAdjacentHTML('beforeend', panelHtml(assumeRows(r, co, sc), 'stress', S.p1as !== false, true));
+    if (opts.assume) $('head').insertAdjacentHTML('beforeend', panelHtml(assumeRows(r, co, sc), 'stress', S.p1as !== false, tagShows('assumptions')));
   }
   /* Task #621 (pack 05): "What this number assumes", under the result. Every figure comes from the same run the result above shows (r, co, sc);
      the fixed words are in p1/assume/assume.ts. It never shows a setting's source window or the calibration, only what the reader sees on the page. */

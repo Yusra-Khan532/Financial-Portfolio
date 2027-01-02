@@ -129,7 +129,7 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
     return { sym: e.symbol, name: e.name ?? null, tracks: e.tracks?.label ?? null, held, value: v, chg: c, rs: v != null && c != null ? v - v / (1 + c / 100) : null, y1: e.ret1y ?? null, y1Why: e.ret1yWhy ?? null }; });
   const classes = withShares([
     classRow("eq", eqItems, { score: model === "prism" ? { kind: "prism", value: avgPrism, label: avgPrism == null ? null : prismWord5(avgPrism), locked: false,
-      why: avgPrism == null ? (!heldSyms.length ? "No shares added yet." : eq.some((r) => /could not be loaded/.test(r.prismWhy ?? "")) ? "The FinLit Prism scores could not be loaded. Try again in a moment." : eq.some((r) => r.prismWhy === "Loading") ? "Loading" : "FinLit Prism has not rated your shares yet.") : `Average of your ${scored.length} rated ${scored.length === 1 ? "share" : "shares"}` }
+      why: avgPrism == null ? (!heldSyms.length ? "No shares added yet." : eq.some((r) => /could not be loaded/.test(r.prismWhy ?? "")) ? "The Prism Fundamental scores could not be loaded. Try again in a moment." : eq.some((r) => r.prismWhy === "Loading") ? "Loading" : "FinLit Prism has not rated your shares yet.") : `Average of your ${scored.length} rated ${scored.length === 1 ? "share" : "shares"}` }
       : { kind: "prism", value: null, label: null, locked: true, why: "FinLit Prism comes with a plan that has it." },
       st: middleWord(eq.map((r) => r.st)), lt: middleWord(eq.map((r) => r.lt)) }),
     classRow("mf", mfItems, { score: { kind: "mfs", value: sum?.score?.value != null ? Math.round(sum.score.value) : null, label: sum?.score?.label ?? fundWord(sum?.score?.value ?? null), locked: !!sum?.score?.locked,
@@ -510,7 +510,7 @@ export const prism1 = (v: number): number => Math.round(v * 10) / 10;
 export const scoreWord = (v: { score: number | null; word: string | null }): string | null => (v.score != null ? prismWord5(prism1(v.score)) : v.word);
 /** FinLit Prism's badge on the Dashboard: the shared badge's look (.sbx, coloured by its word), the number to one decimal, the word of that number. */
 export function PrismOne({ score }: { score: number }) {
-  const n = prism1(score), word = prismWord5(n), text = `FinLit Prism ${n.toFixed(1)} out of 100: ${word}`;
+  const n = prism1(score), word = prismWord5(n), text = `Prism Fundamental ${n.toFixed(1)} out of 100: ${word}`;
   return <span className="sbx sbx-sm" data-band={prismWordBand(n, word)} role="img" aria-label={text} title={text}><b className="sbx-n">{n.toFixed(1)}</b><span className="sbx-w">{word}</span></span>;
 }
 
@@ -551,7 +551,7 @@ export function MoneyBody({ d, tab, onTab, compact, full = false, pick, onKinds,
   return (
     <div className="fd-m">
       <SumBar d={d} pickName={pickName} />
-      {d.sharesOnly && d.counts.eq > 0 && <p className="fd-note">These totals are your shares. Mutual fund and ETF portfolios are part of the Mutual Fund + ETF, combined, Gold and Platinum plans. <Link to="/plans">See plans</Link></p>}
+      {d.sharesOnly && d.counts.eq > 0 && <p className="fd-note">These totals are your shares. Mutual fund and ETF portfolios are part of the Mutual Fund + ETF, Gold and Platinum plans. <Link to="/plans">See plans</Link></p>}
       <TabRow d={d} tab={tab} onTab={onTab} pick={pick} onKinds={onKinds} />
       <div id="fd-m-panel" role="tabpanel" aria-labelledby={"fd-mt-" + tab}>
         {tab === "all" && <AllTab d={d} onTab={onTab} picked={sel !== "all"} />}

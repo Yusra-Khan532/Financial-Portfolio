@@ -38,9 +38,12 @@
   }
 
   // ---- what each ratio means (level phrase, rule of thumb, so-what by direction) ----
-  const marg = (what, lossWhat) => ({lvl: L => `About ₹${r1(L)} of ${what} per ₹100 of sales`, neg: L => `${lossWhat} of about ₹${r1(-L)} per ₹100 of sales`, good: 'Costs are taking a smaller slice of sales', bad: 'Costs are taking a bigger slice of sales'});
+  // 25 Dec 2026: these margins come measured against total income (sales plus other income), checked on 26 companies, so the words say income, not sales
+  const marg = (what, lossWhat) => ({lvl: L => `About ₹${r1(L)} of ${what} per ₹100 of total income`, neg: L => `${lossWhat} of about ₹${r1(-L)} per ₹100 of total income`, good: 'Costs are taking a smaller slice of income', bad: 'Costs are taking a bigger slice of income'});
+  // one set of levels for ROE and ROCE on the page: the tiles above the table use the same 10% and 15%
+  const LEVEL = L => (L < 10 ? ['info', 'low (under 10%)'] : L < 15 ? ['info', 'moderate (10% to 15%)'] : ['info', 'high (15% or more)']);
   const RX = {
-    asset_turnover: {lvl: L => `Each ₹1 of assets brings in about ₹${r2(L)} of sales`, good: 'Assets are producing more sales', bad: 'The asset base is growing faster than sales', link: 'dupont'},
+    asset_turnover: {lvl: L => `Each ₹1 of assets brings in about ₹${r2(L)} of income`, good: 'Assets are producing more income', bad: 'The asset base is growing faster than income', link: 'dupont'},
     cash_conversion_cycle: {lvl: L => L < 0 ? `Suppliers fund day-to-day running for about ${int(-L)} days` : `Cash is now tied up for about ${int(L)} days in day-to-day running`, good: 'Less cash is tied up in day-to-day running', bad: 'More cash is tied up in day-to-day running', ccc: true},
     current_ratio: {lvl: L => L < 1 ? `Current assets cover about ${pc(L)} of bills due within a year` : `Current assets cover bills due within a year ${r2(L)} times`, thumb: L => L >= 1.5 ? ['ok', 'a comfortable cushion'] : L >= 1 ? ['ok', 'a thin cushion'] : ['weak', 'tight'], good: 'More short-term cushion', bad: 'Less short-term cushion'},
     debt_to_assets: {lvl: L => `Borrowing funds about ${pc(L)} of assets`, thumb: L => L >= 1 ? ['weak', 'debts are larger than assets'] : L < 0.3 ? ['ok', 'low'] : L < 0.5 ? ['ok', 'moderate'] : ['weak', 'high'], good: 'Less of the business is funded by borrowing', bad: 'More of the business is funded by borrowing'},
@@ -48,30 +51,31 @@
     debt_to_fcf: {lvl: L => `Debt equals about ${r1(L)} years of free cash flow`, thumb: L => L < 3 ? ['ok', 'quick to repay'] : L < 6 ? ['ok', 'manageable'] : ['weak', 'slow to repay'], good: 'Free cash flow has grown faster than debt', bad: 'Debt is outgrowing free cash flow'},
     debtor_days: {lvl: L => `Customers take about ${int(L)} ${Math.round(L) === 1 ? 'day' : 'days'} to pay`, good: 'Faster collections free up cash', bad: 'Slower collections tie up cash', link: 'earnings-cash', linkWhen: 'bad', cc: ['debtor', 'customers are paying slower', 'customers are paying faster']},
     dividend_payout: {lvl: L => L <= 0 ? 'Paid no dividend in the latest year' : `Pays out about ₹${rnd(L, 0)} of every ₹100 of profit and keeps the rest`, up: 'Paying out a bigger share of profit', down: 'Keeping more profit to reinvest'},
-    ebit_margin: marg('operating profit after depreciation', 'Operating loss'),
-    ebitda_margin: marg('operating profit before depreciation', 'Operating loss'),
+    ebit_margin: marg('profit before interest and tax', 'Loss before interest and tax'),
+    ebitda_margin: marg('profit before interest, tax and depreciation', 'Loss before interest, tax and depreciation'),
     effective_tax_rate: {lvl: L => `Pays about ${rnd(L, 0)}% of pre-tax profit as tax`, thumb: L => Math.abs(L - 25) <= 4 ? ['ok', 'close to the usual 25%'] : L < 15 ? ['weak', 'well below the usual 25%: check why'] : ['ok', L < 25 ? 'below the usual 25%' : 'above the usual 25%'], up: 'A higher tax rate trims profit', down: 'A lower tax rate lifts profit; check it can last'},
     financial_leverage: {lvl: L => `₹${r2(L)} of assets for every ₹1 of equity`, thumb: L => L < 3 ? ['ok', 'moderate'] : ['weak', 'high'], good: 'Less reliance on outside money', bad: 'Assets are growing faster than equity: this lifts ROE but adds risk', link: 'dupont'},
     gross_margin: {lvl: L => `Keeps about ₹${r1(L)} of every ₹100 of sales after direct costs`, good: 'Direct costs are taking a smaller slice', bad: 'Direct costs are taking a bigger slice'},
     interest_coverage: {lvl: L => L >= 20 ? `Interest is a small cost: operating profit covers it ${int(L)} times` : `Operating profit covers interest ${r1(L)} times`, neg: () => 'Operating profit does not cover interest', thumb: L => L >= 20 ? null : L >= 3 ? ['ok', 'comfortable (above 3×)'] : L >= 1.5 ? ['ok', 'adequate'] : ['weak', 'weak (under 1.5×)'], good: 'Profit is growing faster than interest costs', bad: 'Interest costs are growing faster than profit'},
     inventory_days: {lvl: L => `Holds about ${int(L)} days of stock`, good: 'Less cash is tied up in stock', bad: 'More cash is tied up in stock', cc: ['inventory', 'stock is held longer', 'stock is held for less time']},
     lt_debt_to_equity: {lvl: L => `₹${r2(L)} of long-term debt for every ₹1 of equity`, thumb: L => L < 0.5 ? ['ok', 'still low (under 0.5)'] : L < 1 ? ['ok', 'moderate'] : ['weak', 'high'], good: 'Less long-term borrowing', bad: 'More long-term borrowing, usually to fund new projects'},
-    net_margin: {lvl: L => `Keeps about ₹${r1(L)} of every ₹100 of sales as profit`, neg: L => `Loses about ₹${r1(-L)} on every ₹100 of sales`, good: 'More of each sale is left as profit', bad: 'Less of each sale is left as profit', link: 'dupont'},
-    operating_margin: marg('operating profit', 'Operating loss'),
+    net_margin: {lvl: L => `Keeps about ₹${r1(L)} of every ₹100 of total income as profit`, neg: L => `Loses about ₹${r1(-L)} on every ₹100 of total income`, good: 'More of each rupee of income is left as profit', bad: 'Less of each rupee of income is left as profit', link: 'dupont'},
+    operating_margin: marg('operating profit after depreciation', 'Operating loss'),
     payable_days: {lvl: L => `Pays suppliers in about ${int(L)} days`, up: 'Taking longer to pay suppliers frees cash but can strain them', down: 'Paying suppliers faster uses cash', cc: ['payable', 'suppliers are being paid faster', 'suppliers are being paid more slowly']},
-    pretax_margin: {lvl: L => `About ₹${r1(L)} of every ₹100 of sales is left after interest and depreciation`, neg: L => `Pre-tax loss of about ₹${r1(-L)} per ₹100 of sales`, good: 'More is left before tax', bad: 'Less is left before tax'},
+    pretax_margin: {lvl: L => `About ₹${r1(L)} of every ₹100 of total income is left before tax`, neg: L => `Pre-tax loss of about ₹${r1(-L)} per ₹100 of total income`, good: 'More is left before tax', bad: 'Less is left before tax'},
     quick_ratio: {lvl: L => L < 1 ? `Without selling stock, liquid assets cover about ${pc(L)} of bills due within a year` : `Liquid assets alone cover bills due within a year ${r2(L)} times`, thumb: L => L >= 1 ? ['ok', 'comfortable'] : L >= 0.6 ? ['ok', 'common for businesses that hold a lot of stock'] : ['weak', 'thin'], good: 'More liquid cushion', bad: 'Less liquid cushion'},
     retention_ratio: {lvl: L => L < 0 ? 'Paid out more than its profit in the latest year' : `Keeps about ₹${rnd(L, 0)} of every ₹100 of profit to reinvest`, up: 'Reinvesting a bigger share of profit', down: 'Paying out more of its profit'},
     roa: {lvl: L => `Earns about ₹${r1(L)} a year for every ₹100 of assets`, neg: L => `Loses about ₹${r1(-L)} a year for every ₹100 of assets`, thumb: L => L < 5 ? ['info', 'low'] : L < 10 ? ['info', 'moderate'] : ['info', 'strong'], good: 'Assets are earning more', bad: 'Profit is not keeping up with the asset base'},
-    roce: {lvl: L => `Earns about ₹${r1(L)} for every ₹100 of capital employed`, neg: L => `Loses about ₹${r1(-L)} for every ₹100 of capital employed`, thumb: L => L < 12 ? ['info', 'below the 12% many investors look for'] : L < 18 ? ['info', 'healthy'] : ['info', 'strong'], good: 'Capital is earning more', bad: 'Capital is earning less'},
-    roe: {lvl: L => `Earns about ₹${r1(L)} for every ₹100 of shareholders' money`, neg: L => `Loses about ₹${r1(-L)} for every ₹100 of shareholders' money`, thumb: L => L < 12 ? ['info', 'low (under 12%)'] : L < 18 ? ['info', 'healthy'] : ['info', 'strong'], good: 'Returns to shareholders are improving', bad: 'Returns to shareholders are slipping', link: 'dupont'},
+    roce: {lvl: L => `Earns about ₹${r1(L)} for every ₹100 of capital employed`, neg: L => `Loses about ₹${r1(-L)} for every ₹100 of capital employed`, thumb: L => LEVEL(L), good: 'Capital is earning more', bad: 'Capital is earning less'},
+    roe: {lvl: L => `Earns about ₹${r1(L)} for every ₹100 of shareholders' money`, neg: L => `Loses about ₹${r1(-L)} for every ₹100 of shareholders' money`, thumb: L => LEVEL(L), good: 'Returns to shareholders are improving', bad: 'Returns to shareholders are slipping', link: 'dupont'},
     rota: {lvl: L => `Earns about ₹${r1(L)} for every ₹100 of tangible assets`, neg: L => `Loses about ₹${r1(-L)} for every ₹100 of tangible assets`, thumb: L => L < 5 ? ['info', 'low'] : L < 10 ? ['info', 'moderate'] : ['info', 'strong'], good: 'Tangible assets are earning more', bad: 'Profit is not keeping up with tangible assets'}
   };
   // banks, NBFCs and insurers read some ratios differently
+  const FIN = L => (L < 1 ? ['info', 'low (under 1%)'] : L < 2 ? ['info', 'usual for banks, lenders and insurers (1% to 2%)'] : ['info', 'high for banks, lenders and insurers (2% or more)']);
   const RXL = {
-    roa: {thumb: L => L < 1 ? ['info', 'low for a lender (under 1%)'] : L < 2 ? ['info', 'healthy for a lender'] : ['info', 'strong for a lender']},
-    rota: {thumb: L => L < 1 ? ['info', 'low for a lender (under 1%)'] : L < 2 ? ['info', 'healthy for a lender'] : ['info', 'strong for a lender']},
-    financial_leverage: {thumb: () => ['ok', 'normal for a lender, which lends out borrowed money'], bad: 'More of the balance sheet is funded by borrowing', link: null},
+    roa: {thumb: L => FIN(L)},
+    rota: {thumb: L => FIN(L)},
+    financial_leverage: {thumb: () => ['ok', 'normal for a bank, lender or insurer, which works with other people\'s money'], bad: 'More of the balance sheet is other people\'s money', link: null},
     net_margin: {lvl: L => `Keeps about ₹${r1(L)} of every ₹100 of income as profit`, good: 'More of each rupee of income is left as profit', bad: 'Less of each rupee of income is left as profit', link: null},
     roce: {thumb: () => null},
     operating_margin: {lvl: L => `About ₹${r1(L)} of operating profit per ₹100 of income`},
@@ -197,11 +201,16 @@
     else if (d < -0.05) vd = 'below';
     else vd = 'steady';
 
+    // 25 Dec 2026: the slope of the years between can point one way while the last year stands the other side of the first ("Improving over the last five
+    // years: 0.06 → 0.26×" on a debt ratio). Then the line says what happened: back from a high or a low, with its year.
+    const across = g * (L - w5[0][1]), turned = !why && streak < 3 && !((g > 0 ? isMax : isMin) && moved) && !((g > 0 ? isMin : isMax) && moved) && ((vd === 'improving' && across <= 0) || (vd === 'watch' && across >= 0));
+    if (turned) vd = 'steady';
     const atWorst = (g > 0 ? isMin : isMax) && moved, atBest = (g > 0 ? isMax : isMin) && moved;
     const wWord = tie ? 'joint worst' : 'worst', bWord = tie ? 'Joint most favourable' : 'Most favourable';
     const since = posSince && posSince !== yr(F0i) ? ` (positive since ${posSince})` : '';
     let l1;
-    if (atWorst && (vd === 'weak' || vd === 'watch')) l1 = streak >= 3 ? `${updown(sdir)} ${streak} years running (${FA(sStart, L)}), ${wWord} in ${yrs}.` : `${wWord[0].toUpperCase() + wWord.slice(1)} in ${yrs}: ${FA(P, L)} in ${yr(Li)}.`;
+    if (turned) { const lowFirst = across > 0 === g > 0, x = lowFirst ? mn5 : mx5, xi = W.find((i) => v[i] === x); l1 = `At ${F(L)}${latestTag}, after a ${lowFirst ? 'low' : 'high'} of ${F(x)} in ${yr(xi)}.`; }
+    else if (atWorst && (vd === 'weak' || vd === 'watch')) l1 = streak >= 3 ? `${updown(sdir)} ${streak} years running (${FA(sStart, L)}), ${wWord} in ${yrs}.` : `${wWord[0].toUpperCase() + wWord.slice(1)} in ${yrs}: ${FA(P, L)} in ${yr(Li)}.`;
     else if (why === 'sharp') l1 = `${g * (L - P) < 0 ? (L < P ? 'Fell' : 'Rose') + ' sharply' : (L > P ? 'Jumped' : 'Dropped')} in ${yr(Li)}: ${FA(P, L)}.`;
     else if (streak >= 2 && (streak >= 3 || why === 'streak2') && ((sdir * g < 0 && (vd === 'weak' || vd === 'watch')) || (sdir * g > 0 && vd === 'improving'))) l1 = `${updown(sdir)} ${streak} years running: ${FA(sStart, L)}${since}${latestTag}.`;
     else if (vd === 'improving' && atBest) l1 = `${bWord} in ${yrs}: ${FA(P, L)}${latestTag}.`;
@@ -216,7 +225,8 @@
     if (R.ccc) l2 += cccWhy();
     else {
       let so = '';
-      if (vd === 'weak' || vd === 'improving' || (vd === 'watch' && lastBad)) so = vd === 'improving' ? R.good : R.bad;
+      // the so-what speaks of the latest year, beside its arrow: "smaller slice" stood beside a margin that had just halved
+      if (vd === 'improving') so = lastBad ? '' : R.good; else if ((vd === 'weak' || vd === 'watch') && lastBad) so = R.bad;
       const cd = ccDriver();
       if (so) l2 += ` ${so}.`; if (cd) l2 += ` This is ${cd}.`;
     }

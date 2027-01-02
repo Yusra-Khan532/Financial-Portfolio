@@ -6,13 +6,14 @@
 //                   business from the presentation, the theme's four figures as on its Discover card, the other themes, what to check, two links.
 // Data: GET /api/discovery/company (404 = not placed), the Discover board and the same prices the Discover page joins (discovery/model.ts), so every figure
 // here is the one the theme page shows. Describes what the company's own presentation says; never a pick. Styles: styles/dth.css (class prefix dth-).
+import { plainName } from "../lib/companyLabel";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useHoverOpen } from "../lib/hoverOpen";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "../lib/api";
 import { useUniverse } from "../lib/screener";
-import { BASE, fmtDate, joinRows, short, stat, themePath, useBoard, type BoardTheme, type DRow } from "../discovery/model";
+import { BASE, fmtDate, joinRows, stat, themePath, useBoard, type BoardTheme, type DRow } from "../discovery/model";
 import { buttonClass } from "../components/ui";
 import "../styles/dth.css";
 import { InfoButton } from "../components/InfoButton";
@@ -90,24 +91,26 @@ function Tip() {
 
 /** 20a, under the classification row in the header card. `jump` scrolls below the sticky section bar (the report's own). */
 export function ThemeChips({ symbol, name, jump }: { symbol: string; name: string; jump?: (id: string) => void }) {
-  const d = useDiscoverFor(symbol), co = short(name);
+  const d = useDiscoverFor(symbol), co = plainName({ symbol, name });
   if (d.failed) return null;   // Discover could not be read: nothing rather than a wrong line
   if (d.company === undefined || (d.company && !d.ready)) return (   // task #915: loading. Every company gets this row, so its room is kept (unseen, the size of the line below)
-    <div className="dth dth-none hx-room" aria-hidden="true"><span className="dth-k"><Spark /><span data-room="Discover themes" /></span>
+    <div className="dth dth-none hx-room" aria-hidden="true"><span className="dth-k"><Spark /><span data-room="Discover" /></span>
       <span className="dth-nil" data-room={`${co} is not in a Discover theme yet. Discover places a company from the words of its newest investor presentation. Open Discover ↗`} /></div>);
   if (d.company === null) return (
-    <nav className="dth dth-none" aria-label="Discover themes"><span className="dth-k"><Spark />Discover themes</span>
+    <nav className="dth dth-none" aria-label="Discover themes"><span className="dth-k"><Spark />Discover</span>
       <span className="dth-nil">{co} is not in a Discover theme yet. Discover places a company from the words of its newest investor presentation. <Link to={BASE}>Open Discover<ExtMark /></Link></span></nav>);
   // Task #312 (developer file 20, change 1): one line, not a heading, three chips and a stage row (162 px, 311 on a phone): ✦ Discover · the main theme
   // chip (Main theme) · "also" the other themes · the stage · What it says ↓ · (i). The counts move to the tooltips (they stay on the card below).
   const date = d.company.document?.date, mainLabel = d.mainName ?? d.company.theme;
+  // "also" names as many themes as fit the line (about 46 letters), then "and 2 more"
+  let room = 46, fit = 0; for (const t of d.others) { room -= t.label.length + 2; if (room < 0 && fit) break; fit++; }
   const many = (n?: number) => (n != null ? `, ${n.toLocaleString("en-IN")} ${n === 1 ? "company" : "companies"} in Discover` : "");
   return (
     <nav className="dth dtx" aria-label={`Discover themes featuring ${co}`}>
       <span className="dtx-k"><Spark />Discover</span>
       <Link className="dtx-main" to={themeLink(d.main?.name ?? d.company.theme, co)} title={`Main theme: ${mainLabel}${many(d.main?.n)}. Opens it in Discover with ${co} found.`}>
         <b>{mainLabel}</b><em className="ui-chip ui-chip--gold">Main theme</em><Arrow /></Link>
-      {d.others.length > 0 && <span className="dtx-also">also {d.others.map((t, i) => <span key={t.name}>{i > 0 ? ", " : ""}<Link to={themeLink(t.name, co)} title={`${t.label} in Discover${t.n != null ? ` (${t.n.toLocaleString("en-IN")} ${t.n === 1 ? "company" : "companies"})` : ""}`}>{t.label}</Link></span>)}</span>}
+      {d.others.length > 0 && <span className="dtx-also">also {d.others.slice(0, fit).map((t, i) => <span key={t.name}>{i > 0 ? ", " : ""}<Link to={themeLink(t.name, co)} title={`${t.label} in Discover${t.n != null ? ` (${t.n.toLocaleString("en-IN")} ${t.n === 1 ? "company" : "companies"})` : ""}`}>{t.label}</Link></span>)}{d.others.length > fit ? <span className="dtx-n" title={d.others.slice(fit).map((t) => t.label).join(", ")}> and {d.others.length - fit} more</span> : null}</span>}
       <span className="dtx-end">
         {d.row?.st && <span title={date ? `Its investor presentation of ${fmtDate(date)} describes it as ${(STAGE[d.row.st]?.[0] ?? d.row.st).replace(/^its own sentences describe it as /, "")}` : STAGE[d.row.st]?.[0]}><Stage st={d.row.st} /></span>}
         <a className="dtx-go" href="#dth-card" onClick={(e) => { e.preventDefault(); if (jump) jump("dth-card"); else document.getElementById("dth-card")?.scrollIntoView({ block: "start" }); }}>What it says ↓</a>
@@ -119,14 +122,9 @@ export function ThemeChips({ symbol, name, jump }: { symbol: string; name: strin
 /** 20b, in 01 Company overview, beside the business card: what the company's presentation says it is building. Task #532 (dev-44c P6): a company
  *  Discover has not placed gets the same card with one line and a way into Discover. Nothing while loading, or when Discover could not be read. */
 export function BuildCard({ symbol, name }: { symbol: string; name: string }) {
-  const d = useDiscoverFor(symbol), co = short(name);
+  const d = useDiscoverFor(symbol), co = plainName({ symbol, name });
   if (d.company === undefined || d.failed) return null;
-  if (d.company === null) return (
-    <div className="card dth-card dtc dtc-none biz-dsc">
-      <div className="dtc-h"><span className="dth-ck"><Spark />From Discover</span><h3>Not in a theme yet</h3></div>
-      <p className="dtc-lede">Discover places a company in a theme from the words of its newest investor presentation. {co} is not in one yet.</p>
-      <div className="dtc-acts"><Link className={buttonClass("secondary", "md", "dth-btn")} to={BASE}>Open Discover<Arrow /></Link></div>
-    </div>);
+  if (d.company === null) return null;   // 25 Dec 2026: the header already says it is not in a theme yet; said twice it left a half-empty card here
   if (!d.ready) return null;
   const c = d.company, theme = d.mainName ?? c.theme, doc = c.document, words = c.words ?? [], shown = words.slice(0, 5), rest = words.slice(5);
   const q = businessPassage(c.passages), st = d.row?.st ?? null, verify = d.main?.verify?.[0];
@@ -143,7 +141,7 @@ export function BuildCard({ symbol, name }: { symbol: string; name: string }) {
         {shown.length > 0 && <span className="dtc-words"> Its words: {shown.map((w) => <i key={w}>{w}</i>)}{rest.length > 0 && <i className="dth-more" title={rest.join(", ")}>+{rest.length} more</i>}</span>}</p>
       {/* developer file 47 (founder, 27 Nov 2026: "remove the four boxes from Discover, we are already showing them on the report"): the theme's four
          figures (companies, 3-month and 1-year medians, long-term uptrend) are no longer drawn here; the header row's tooltip still counts the companies */}
-      <p className="dtc-check"><b>What to check:</b> {verify ? `${verify.replace(/\.?\s*$/, ".")} ` : ""}A theme word alone is not proof of real business.</p>
+      <p className="dtc-check"><b>What to check:</b> {verify ? `${verify.replace(/^Check (\w)/, (_, x: string) => x.toUpperCase()).replace(/\.?\s*$/, ".")} ` : ""}A theme word alone is not proof of real business.</p>
       {/* developer file 50 (founder, 27 Nov 2026, 3:54 pm: "highlight this"): the card's one action is its main button, filled in the card's gold */}
       <div className="dtc-acts"><Link className={buttonClass("primary", "md", "dth-btn dth-go")} to={themeLink(d.main?.name ?? c.theme, co)}>See the theme in Discover<Arrow /></Link>
         {doc?.link && <a className="dth-link" href={doc.link} target="_blank" rel="noopener noreferrer">Open the presentation<ExtMark /></a>}

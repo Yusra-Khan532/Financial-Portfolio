@@ -5,12 +5,12 @@
 //  * HundredChart: each year's ₹100 of income, with the operating costs' part cut short (≈) so the parts after it (interest, depreciation,
 //    tax and the profit left) are drawn on a scale that can be read. A line above lists every part of the year in focus.
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { MINUS, cr, nf } from "../lib/format";
+import { MINUS, cr, nf, num } from "../lib/format";
 import { hundred, runs, type BridgeStep, type PlRows } from "./plBridge";
 import "../styles/profit.css";
 
 const crf = (v: number) => (v < 0 ? MINUS : "") + (Math.abs(v) >= 1000 ? cr(Math.abs(v)) : nf(Math.abs(v), 0));
-const rs = (v: number) => "₹" + nf(v, 1);
+const rs = (v: number) => (v < 0 ? MINUS : "") + "₹" + nf(v, 1);
 
 /** Colours of the parts: the profit in the gain colour, the costs after operating costs in shades of the loss colour, and the operating costs
  *  (the bulk of every ₹100, cut short) in a quiet neutral, so the eye goes to the parts drawn to scale. */
@@ -39,7 +39,7 @@ export function ProfitBridge({ steps, year }: { steps: BridgeStep[]; year: strin
       {steps.map((s, i) => {
         const b = r[i], a = at(Math.min(b.from, b.to)), z = at(Math.max(b.from, b.to)), cut = past(Math.max(b.from, b.to));
         const kind = s.total ? "t" : s.value >= 0 ? "up" : "down", per = rev ? (Math.abs(s.value) / rev) * 100 : null;
-        const say = `${s.label}: ${s.total ? "" : s.value >= 0 ? "adds " : "takes away "}₹${crf(Math.abs(s.value))} crore${per != null ? `, ₹${nf(per, 1)} of every ₹100 of revenue` : ""}`;
+        const say = `${s.label}: ${s.total ? "" : s.value >= 0 ? "adds " : "takes away "}₹${crf(Math.abs(s.value))} crore${per != null ? `, ₹${num(per, 1)} of every ₹100 of revenue` : ""}`;
         return (
           <div className={"plb-r" + (s.total ? " tot" : "")} role="row" key={s.key} title={say}>
             <span className="plb-l" role="rowheader">{s.label}</span>
@@ -78,7 +78,7 @@ export function HundredChart({ periods, rows }: { periods: string[]; rows: PlRow
   return (
     <div className="p100" ref={box}>
       <div className="p100-read" aria-live="polite"><b>{fc.p}</b>{fc.h.parts.map((x) => <span key={x.key}><i style={{ background: PART_COLOR[x.key] }} />{x.label} <em>{rs(x.value)}</em></span>)}{fc.h.loss > 0 && <span className="neg">Net loss <em>{rs(fc.h.loss)}</em></span>}</div>
-      {w > 0 && <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={`Where each ₹100 of income goes, ${cols[0].p} to ${cols[n - 1].p}: ` + cols.map((c) => `${c.p} net profit ₹${nf(val(c, "np"), 1)}, operating costs ₹${nf(val(c, "opcost"), 1)}`).join("; ")} onMouseLeave={() => setHv(null)}>
+      {w > 0 && <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={`Where each ₹100 of income goes, ${cols[0].p} to ${cols[n - 1].p}: ` + cols.map((c) => `${c.p} net profit ₹${num(val(c, "np"), 1)}, operating costs ₹${num(val(c, "opcost"), 1)}`).join("; ")} onMouseLeave={() => setHv(null)}>
         {ticks.map((t) => <g key={t}><line x1={pl} x2={W - pr} y1={Y(t)} y2={Y(t)} stroke="var(--border)" strokeDasharray={t ? "3 5" : undefined} /><text x={pl - 8} y={Y(t) + 4} textAnchor="end" fontSize="11" fill="var(--faint)" fontFamily="var(--mono)">₹{t}</text></g>)}
         <text x={pl - 8} y={pt + 9} textAnchor="end" fontSize="11" fill="var(--faint)" fontFamily="var(--mono)">₹100</text>
         <path d={`M${pl - 30},${pt + capH + 5} l8,-4 l8,8 l8,-8 l6,3`} fill="none" stroke="var(--faint)" strokeWidth="1.2" />
@@ -90,10 +90,10 @@ export function HundredChart({ periods, rows }: { periods: string[]; rows: PlRow
             <g key={c.p} opacity={hv == null || hv === i ? 1 : 0.5} onMouseEnter={() => setHv(i)}>
               <rect x={x - bw / 2} y={pt} width={bw} height={Math.max(0, y0 - pt)} fill={PART_COLOR.opcost} stroke="var(--border-strong)" strokeWidth="1" />
               <polygon points={`${x - bw / 2 - 1},${pt + capH + 4} ${x + bw / 2 + 1},${pt + capH - 2} ${x + bw / 2 + 1},${pt + capH + 6} ${x - bw / 2 - 1},${pt + capH + 12}`} fill="var(--s1)" />
-              {step >= 30 && <text x={x} y={pt + 25} textAnchor="middle" fontSize="11" fontWeight="600" fill="var(--text)" fontFamily="var(--mono)">{nf(val(c, "opcost"), 1)}</text>}
+              {step >= 30 && <text x={x} y={pt + 25} textAnchor="middle" fontSize="11" fontWeight="600" fill="var(--text)" fontFamily="var(--mono)">{num(val(c, "opcost"), 1)}</text>}
               {parts.map((s) => <rect key={s.k} x={x - bw / 2} y={s.y} width={bw} height={Math.max(0.5, s.h)} fill={PART_COLOR[s.k]} />)}
-              {np && np.h >= 15 && bw >= 26 && <text x={x} y={np.y + np.h / 2 + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--s1)" fontFamily="var(--mono)">{nf(np.v, 1)}</text>}
-              {c.h.loss > 0 && <text x={x} y={lb - 4} textAnchor="middle" fontSize="11" fontWeight="600" fill="var(--loss)">loss</text>}
+              {np && np.h >= 15 && bw >= 26 && <text x={x} y={np.y + np.h / 2 + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--s1)" fontFamily="var(--mono)">{num(np.v, 1)}</text>}
+              {c.h.loss > 0 && <text x={x} y={lb - 4} textAnchor="middle" fontSize="11" fontWeight="600" fill="var(--loss)" stroke="var(--s1)" strokeWidth={4} strokeLinejoin="round" paintOrder="stroke">loss</text>}
               <text x={x} y={H - 6} textAnchor="middle" fontSize="11" fill={hv === i ? "var(--text)" : "var(--faint)"}>{c.p}</text>
               <rect x={x - step / 2} y={pt} width={step} height={H - pt} fill="transparent" />
             </g>

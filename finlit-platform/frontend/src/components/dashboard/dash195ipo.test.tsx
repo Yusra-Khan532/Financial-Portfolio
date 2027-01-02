@@ -28,6 +28,6 @@ describe("IPO open now", () => {
     state = { isLoading: false, isError: false, data: [{ id: 1, name: "SAMPLE POWER LTD", status: "open", openDate: "2026-11-16", closeDate: "2026-11-19", priceLow: 98, priceHigh: 104 }] };
     const c = show();
     expect(c.querySelector(".dsh-strip1")).toBeNull();
-    expect(c.textContent).toContain("Sample Power Ltd");
+    expect(c.textContent).toContain("Sample Power");
   });
 });

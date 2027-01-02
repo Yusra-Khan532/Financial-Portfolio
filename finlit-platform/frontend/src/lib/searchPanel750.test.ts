@@ -2,7 +2,7 @@
 // rows of the live search list (names, codes, market values, NSE industries as /api/stocks/search-index gave them on 17 Dec 2026).
 import { describe, expect, it } from "vitest";
 import {
-  ago, capBand, countBy, lastSession, movingMost, moversTitle, didYouMean, emptyLine, fmtCount, fundStem, groupsOf, norm, onePerFund, parseQuery, passesStock, ratingKey, remember, runSearch,
+  ago, asked, capBand, countBy, lastSession, movingMost, moversTitle, didYouMean, emptyLine, fmtCount, fundStem, groupsOf, norm, onePerFund, parseQuery, passesStock, ratingKey, remember, runSearch,
   scoreText, sortStocks, statusLine, stocksFromIndex, toneOf, tries, NO_STOCK_FILTER, type EtfE, type FundE, type IndexE, type Lists, type PageE, type DocE,
 } from "./searchPanel";
 
@@ -209,5 +209,25 @@ describe("task #750: the empty box's movers follow the last session, not the cal
     expect(moversTitle("Large companies", "2026-12-18", "2026-12-18")).toBe("Large companies moving most today");
     expect(moversTitle("Your holdings", "2026-12-18", "2026-12-19")).toBe("Your holdings that moved most on Fri, 18 Dec");
     expect(moversTitle("Large companies", "", "2026-12-19")).toBe("Large companies moving most today");
+  });
+});
+
+describe("task #660 (27 Dec 2026, M): questions, calculators and a misspelt name", () => {
+  const page = (to: string, name: string, extra = "") => ({ k: "page" as const, id: "p:" + to, name, area: "Tools", path: to, desc: "", gold: false, _n: norm(`${name} ${extra}`) });
+  it("a question asks for the words inside it; a company's own name is left as typed", () => {
+    expect(asked("what is pe ratio")).toBe("pe ratio");
+    expect(asked("how to calculate xirr")).toBe("xirr");
+    expect(asked("meaning of roe")).toBe("roe");
+    expect(asked("roe meaning")).toBe("roe");
+    for (const q of ["whirlpool", "what", "howard", "infosys", "hdfc bank"]) expect(asked(q), q).toBeNull();
+  });
+  it('"what is pe ratio" opens the Glossary on "pe ratio" first, then the P/E calculator', () => {
+    const r = runSearch(L({ pages: [page("/sharpe-ratio-calculator", "Sharpe ratio calculator"), page("/eps-calculator", "P/E, EPS & PEG calculator", "pe ratio")] }), "what is pe ratio");
+    expect(r.learn.map((x) => (x.o.k === "page" ? x.o.path : x.o.id))).toEqual(["/glossary?q=pe%20ratio", "/eps-calculator"]);
+  });
+  it('"sip calculator" lists the SIP calculator before the other calculators', () => {
+    const r = runSearch(L({ pages: [page("/eps-calculator", "P/E, EPS & PEG calculator", "valuation sip calculators"), page("/dcf-calculator", "DCF valuation calculator", "valuation sip calculators"), page("/sip-calculator", "SIP calculator")] }), "sip calculator");
+    expect(r.learn[0].o.name).toBe("SIP calculator");
+    expect(r.learn).toHaveLength(3);
   });
 });

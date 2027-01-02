@@ -24,7 +24,7 @@ const LEVELS: { level: Level; key: "macros" | "nsecs" | "industries"; title: str
   { level: "ind", key: "industries", title: "Industry", one: "industry", all: NSE_INDUSTRIES.length, say: "NSE's 59 industries." },
 ];
 const RANGES: { k: PrismRangeKey; label: string; em?: string }[] = [
-  { k: "z", label: "Prism" }, ...PRISM_PARTS.map((x) => ({ k: x.range, label: x.label, em: x.range === "zr" ? "high = low risk" : undefined })),
+  { k: "z", label: "Prism Fundamental" }, ...PRISM_PARTS.map((x) => ({ k: x.range, label: x.label, em: x.range === "zr" ? "high = low risk" : undefined })),
 ];
 /** Empty means no limit; anything typed is held to 0-100 (SPEC §3). */
 const clamp = (v: string) => (v.trim() === "" || !Number.isFinite(Number(v)) ? "" : String(Math.min(100, Math.max(0, Number(v)))));
@@ -95,11 +95,11 @@ function PrismDrop({ s, open, setOpen }: { s: Screener; open: Open; setOpen: (o:
   const { draft, setDraft } = s, c = useMemo(() => scoreCounts(s.found, draft), [s.found, draft]);
   const n = prismOnCount(draft);
   return (
-    <Drop id="prism" open={open} setOpen={setOpen} label="Prism score" n={n} wide title="Prism score" desc="Describes financial health and price trend from filings and prices; not a recommendation."
+    <Drop id="prism" open={open} setOpen={setOpen} label="Prism scores" n={n} wide title="Prism scores" desc="Describes financial health and price trend from filings and prices; not a recommendation."
       foot={<><button type="button" className="fx-lnk" disabled={!n} onClick={() => setDraft((d) => withoutScoreFilters(d))}>Clear score filters</button><span>{n ? `${n} on` : "Counts are for this list"}</span></>}>
       <div className="fx-list afx-sf">
         <section className="afx-sfs" aria-labelledby="afx-rt"><h4 id="afx-rt">FinLit Prism<OwnModelMark /></h4>
-          <div className="afx-bands" role="group" aria-label="FinLit Prism">
+          <div className="afx-bands" role="group" aria-label="Prism Fundamental">
             {PRISM_LABELS.map((l) => { const on = draft.labels.includes(l), cnt = c.labels[l];
               return <label key={l} className={"afx-bchk" + (!cnt && !on ? " fx-zero" : "")}><input type="checkbox" checked={on} disabled={!cnt && !on} onChange={() => s.setLabel(l)} /><span className={ratingCls(l)}>{LABEL_WORD[l]}</span><small>{nf(cnt, 0)}</small></label>; })}
           </div>

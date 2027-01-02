@@ -7,13 +7,14 @@ import type { Segments } from "../lib/api";
 import {
   axisCr, axisPct, cagrText, chartModel, chartSummary, mixStatus, niceTicks, pp, sortRows, tableRows,
   type ChartModel, type SortKey, type TableRow,
+  REMAINING,
 } from "../lib/segmentMix";
 import { ChartZoom, useZoomHeight } from "../components/ChartZoom";
 import { TabGroup, type TabView } from "../components/TabGroup";
 import { capFirst } from "../lib/dots";
 
 type Mode = "revenue" | "share";
-const rs = (n: number | null | undefined) => (n == null ? "—" : "₹" + cr(n) + " Cr");
+const rs = (n: number | null | undefined) => (n == null ? "—" : (n < 0 ? MINUS : "") + "₹" + cr(Math.abs(n)) + " Cr");
 const cls = (n: number | null | undefined) => (n == null || Math.abs(n) < 0.05 ? "" : n > 0 ? "pos" : "neg");
 
 /** Developer file 43 (founder, 27 Nov 2026: "better suitable graph for How the mix has changed"). One line a segment, its share of the segments' revenue
@@ -22,7 +23,7 @@ const cls = (n: number | null | undefined) => (n == null || Math.abs(n) < 0.05 ?
  *  into O2C) left a gap in the stack. Lines put every segment on the axis. Point at a year to read all of them; point at a segment in the list to pick out
  *  its line. Drawn at the real pixel width so the text keeps its size on a phone. */
 /** A line's end label: a segment's own short form when its name ends with one ("Oil to Chemicals (O2C)" → "O2C"), else the name, cut at 16 letters. */
-export const shortName = (s: string) => { const m = /\(([^)]{1,6})\)\s*$/.exec(s); return m ? m[1] : s.length > 16 ? s.slice(0, 15) + "…" : s; };
+export const shortName = (s: string) => { const m = /\(([^)]{1,6})\)\s*$/.exec(s); return m ? m[1] : s.length > 19 ? s.slice(0, 18).trimEnd() + "…" : s; };
 export const placeLabels = (ys: number[], gap: number, lo: number, hi: number): number[] => {
   const order = ys.map((y, i) => [y, i] as const).sort((a, b) => a[0] - b[0]), out = new Array<number>(ys.length);
   let prev = -Infinity;
@@ -44,7 +45,7 @@ function MixLines({ model, mode, hl }: { model: ChartModel; mode: Mode; hl: stri
   }, []);
   const [svgRef, H] = useZoomHeight<SVGSVGElement>(w < 480 ? 250 : 300);
   const ends = w >= 560;                                                         // room for labels at the line ends; a phone reads the list under the chart
-  const n = model.years.length, pl = mode === "revenue" ? 44 : 36, pr = ends ? 168 : 12, pt = 12, pb = 26;
+  const n = model.years.length, pl = mode === "revenue" ? 48 : 42, pr = ends ? 214 : 12, pt = 12, pb = 26;
   const val = (sr: ChartModel["series"][number], i: number) => (mode === "revenue" ? sr.values[i] : sr.shares[i]);
   const top = Math.max(1, ...model.series.flatMap((sr) => model.years.map((_, i) => val(sr, i) ?? 0)));
   const ticks = niceTicks(top, 4), max = ticks[ticks.length - 1] || 1;
@@ -55,14 +56,14 @@ function MixLines({ model, mode, hl }: { model: ChartModel; mode: Mode; hl: stri
   // the line of a segment, broken where a year is missing; its last reported year
   const path = (sr: ChartModel["series"][number]) => { let d = "", on = false; model.years.forEach((_, i) => { const v = val(sr, i); if (v == null) { on = false; return; } d += `${on ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`; on = true; }); return d; };
   const lastI = (sr: ChartModel["series"][number]) => { for (let i = n - 1; i >= 0; i--) if (val(sr, i) != null) return i; return -1; };
-  const live = model.series.filter((sr) => lastI(sr) === n - 1);                // still reported in the latest year: labelled at the right
+  const live = model.series.filter((sr) => lastI(sr) === n - 1 && !(sr.key === REMAINING && (sr.shares[n - 1] ?? 0) < 0.5));                // still reported in the latest year: labelled at the right
   const at = placeLabels(live.map((sr) => Y(val(sr, n - 1) as number)), 15, pt + 4, H - pb - 2);
   const dim = (k: string) => hl != null && hl !== k;
   return (
     <div className="mx-chart mx-lines" ref={box} onMouseLeave={() => setHv(null)}>
       <svg ref={svgRef} width={w} height={H} viewBox={`0 0 ${w} ${H}`} role="img" aria-label={chartSummary(model, mode)}>
-        {ticks.map((t) => <g key={t}><line x1={pl} x2={w - pr} y1={Y(t)} y2={Y(t)} stroke="var(--border)" strokeDasharray={t ? "3 5" : undefined} strokeWidth={t === 0 ? 1.2 : 1} /><text x={pl - 6} y={Y(t) + 3.5} textAnchor="end" fontSize="11" fill="var(--faint)" fontFamily="Inter Variable, Inter, monospace">{fmt(t)}</text></g>)}
-        {model.years.map((y, i) => <text key={y} x={X(i)} y={H - 8} textAnchor={n > 1 && i === 0 ? "start" : n > 1 && i === n - 1 ? "end" : "middle"} fontSize="11" fill={hv === i ? "var(--text)" : "var(--faint)"}>{label(y)}</text>)}
+        {ticks.map((t) => <g key={t}><line x1={pl} x2={w - pr} y1={Y(t)} y2={Y(t)} stroke="var(--border)" strokeDasharray={t ? "3 5" : undefined} strokeWidth={t === 0 ? 1.2 : 1} /><text x={pl - 6} y={Y(t) + 3.5} textAnchor="end" fontSize="12" fill="var(--faint)" fontFamily="Inter Variable, Inter, monospace">{fmt(t)}</text></g>)}
+        {model.years.map((y, i) => <text key={y} x={X(i)} y={H - 8} textAnchor="middle" fontSize="12" fill={hv === i ? "var(--text)" : "var(--faint)"}>{label(y)}</text>)}
         {hv != null && <line x1={X(hv)} x2={X(hv)} y1={pt} y2={H - pb} stroke="var(--border-strong)" strokeDasharray="3 3" />}
         {model.series.map((sr) => {
           const k = sr.key, li = lastI(sr), on = !dim(k);
@@ -79,18 +80,18 @@ function MixLines({ model, mode, hl }: { model: ChartModel; mode: Mode; hl: stri
           return (
             <g key={sr.key} opacity={dim(sr.key) ? 0.25 : 1}>
               {Math.abs(at[j] - Y(v)) > 2 && <line x1={X(n - 1) + 5} x2={w - pr + 8} y1={Y(v)} y2={at[j]} stroke={sr.color} strokeWidth={1} opacity={0.6} />}
-              <text x={w - pr + 12} y={at[j] + 4} fontSize="11" fill="var(--text)"><tspan fontWeight="600">{shortName(sr.label)}</tspan><tspan dx="6" fill="var(--muted)" fontFamily="Inter Variable, Inter, monospace">{mode === "revenue" ? axisCr(v) : nf(v, 1) + "%"}</tspan>{d != null && <tspan dx="5" fill={Math.abs(d) < 0.05 ? "var(--faint)" : d > 0 ? "var(--pos, var(--gain))" : "var(--neg, var(--loss))"} fontFamily="Inter Variable, Inter, monospace">{(d > 0 ? "+" : d < 0 ? "−" : "") + nf(Math.abs(d), 1)}</tspan>}</text>
+              <text x={w - pr + 12} y={at[j] + 4} fontSize="12" fill="var(--text)"><tspan fontWeight="600">{shortName(sr.label)}</tspan><tspan dx="6" fill="var(--muted)" fontFamily="Inter Variable, Inter, monospace">{mode === "revenue" ? axisCr(v) : num(v, 1) + "%"}</tspan>{d != null && <tspan dx="5" fill={Math.abs(d) < 0.05 ? "var(--faint)" : d > 0 ? "var(--pos, var(--gain))" : "var(--neg, var(--loss))"} fontFamily="Inter Variable, Inter, monospace">{(d > 0 ? "+" : d < 0 ? "−" : "") + nf(Math.abs(d), 1)}</tspan>}</text>
             </g>
           );
         })}
         {model.years.map((y, i) => <rect key={y} x={X(i) - (w - pl - pr) / Math.max(1, n - 1) / 2} y={pt} width={(w - pl - pr) / Math.max(1, n - 1)} height={H - pt - pb} fill="transparent" tabIndex={0} style={{ outline: "none" }}
           onMouseEnter={() => setHv(i)} onFocus={() => setHv(i)} onBlur={() => setHv(null)} onKeyDown={(e) => { if (e.key === "Escape") setHv(null); }}
-          aria-label={`${y}: ${model.series.filter((s) => s.values[i] != null).map((s) => `${s.label} ${rs(s.values[i])}, ${s.shares[i] == null ? "—" : nf(s.shares[i] as number, 1) + "%"}`).join("; ")}`} />)}
+          aria-label={`${y}: ${model.series.filter((s) => s.values[i] != null).map((s) => `${s.label} ${rs(s.values[i])}, ${s.shares[i] == null ? "—" : num(s.shares[i] as number, 1) + "%"}`).join("; ")}`} />)}
       </svg>
       {hv != null && (
         <div className="mb-tip mx-tip" role="status" style={{ left: `${Math.min(Math.max((X(hv) / w) * 100, 22), 78)}%` }}>
           <b>{model.years[hv]} · Segment revenue {rs(model.totals[hv])}</b>
-          {model.series.filter((s) => s.values[hv] != null).sort((a, b) => (b.values[hv] ?? 0) - (a.values[hv] ?? 0)).map((s) => <span key={s.key}><i style={{ background: s.color }} />{s.label}<em>{rs(s.values[hv])} · {capFirst(s.shares[hv] == null ? "—" : nf(s.shares[hv] as number, 1) + "%")}</em></span>)}
+          {model.series.filter((s) => s.values[hv] != null).sort((a, b) => (b.values[hv] ?? 0) - (a.values[hv] ?? 0)).map((s) => <span key={s.key}><i style={{ background: s.color }} />{s.label}<em>{rs(s.values[hv])} · {capFirst(s.shares[hv] == null ? "—" : num(s.shares[hv] as number, 1) + "%")}</em></span>)}
         </div>
       )}
     </div>
@@ -111,7 +112,7 @@ function MixKey({ model, mode, hl, setHl }: { model: ChartModel; mode: Mode; hl:
       return <li key={s.key} title={s.members ? s.members.join(", ") : undefined}>
         <button type="button" aria-pressed={hl === s.key} onMouseEnter={() => setHl(s.key)} onMouseLeave={() => setHl(null)} onFocus={() => setHl(s.key)} onBlur={() => setHl(null)} onClick={() => setHl(hl === s.key ? null : s.key)}>
           <i style={{ background: s.color }} aria-hidden="true" /><b>{s.label}</b>{l != null && l < n - 1 && <small className="mx-until">until {model.years[l]}</small>}
-          {now != null && <em>{mode === "revenue" ? rs(now) : nf(now, 1) + "%"}{l != null && l < n - 1 ? ` in ${model.years[l]}` : ""}</em>}
+          {now != null && <em>{mode === "revenue" ? rs(now) : num(now, 1) + "%"}{l != null && l < n - 1 ? ` in ${model.years[l]}` : ""}</em>}
           {d != null && Number.isFinite(d) && <span className={cls(d)}>{mode === "revenue" ? signed(d, 0) : pp(d)}{since}</span>}
         </button></li>;
     })}</ul>
@@ -156,7 +157,7 @@ function TrendTable({ rows, latest, sort, setSort }: { rows: TableRow[]; latest:
                 <td className="mx-gone" colSpan={8} data-l=""><span className="chip ghost">{r.trendLabel || "Discontinued / merged"}</span> Not reported in {latest}{r.lastReported ? `. Last reported in ${r.lastReported}${r.lastRevenue != null ? ` (${rs(r.lastRevenue)})` : ""}` : ""}.</td>
               ) : (<>
                 <td data-l={`Revenue ${latest}`}>{rs(r.revenue)}</td>
-                <td data-l="Share now">{r.sharePct == null ? "—" : nf(r.sharePct, 1) + "%"}</td>
+                <td data-l="Share now">{r.sharePct == null ? "—" : num(r.sharePct, 1) + "%"}</td>
                 <td data-l="Share change" className={cls(r.shareChangePp)}>{r.window && r.years >= 2 ? <>{pp(r.shareChangePp)}<small>since {r.window[0]}</small></> : "—"}</td>
                 <td data-l="Growth a year" className={cls(r.cagrPct)}>{r.cagrPct == null ? <span className="faint" title={r.trend === "new" || r.trend === "short" ? "Fewer than three comparable years" : undefined}>{r.trend ? "Not enough years" : "—"}</span> : <>{cagrText(r.cagrPct)}<small>{r.window?.[0]} to {r.window?.[1]}</small></>}</td>
                 <td data-l="Last year" className={cls(r.yoyPct)}>{r.yoyPct == null ? "—" : signed(r.yoyPct, 1)}</td>
@@ -180,6 +181,7 @@ export function insightTile(sentence: string): InsTile {
   if ((m = t.match(/^(.+?) gained the most share of segment revenue: from ([\d.]+%) to ([\d.]+%) \(([\d.]+) percentage points? up\) over (FY\d+) to (FY\d+)\.?$/))) return { k: "good", l: "Gained most share", n: m[1], f: `+${m[4]} pts`, s: `${m[2]} → ${m[3]} of revenue · ${m[5]} → ${m[6]}`, t };
   if ((m = t.match(/^(.+?) lost the most share of segment revenue: from ([\d.]+%) to ([\d.]+%) \(([\d.]+) percentage points? down\) over (FY\d+) to (FY\d+)\.?$/))) return { k: "warn", l: "Lost most share", n: m[1], f: `${MINUS}${m[4]} pts`, s: `${m[2]} → ${m[3]} of revenue · ${m[5]} → ${m[6]}`, t };
   if ((m = t.match(/^The largest segment \((.+)\) stayed at about ([\d.]+%) of segment revenue between (FY\d+) and (FY\d+)\.?$/))) return { k: "info", l: "Largest segment", n: m[1], f: `${m[2]} of revenue`, s: `About the same share, ${m[3]} → ${m[4]}`, t };
+  if ((m = t.match(/^The largest segment \((.+)\) went from ([\d.]+%) to ([\d.]+%) of segment revenue between (FY\d+) and (FY\d+), so revenue became (more|less) concentrated\.?$/))) return { k: "info", l: "Largest segment", n: m[1], f: `${m[3]} of revenue`, s: `${m[2]} in ${m[4]}: the company leans on it ${m[6]} than it did`, t };
   if ((m = t.match(/^(.+?) (?:are|is) not reported in (FY\d+); (.+?)\.?$/))) {
     const yrs: string[] = [];
     const nm = m[1].replace(/\s*\(last reported (FY\d+)\)/g, (_x, y: string) => { yrs.push(y); return ""; }).replace(/ and /g, ", ");
@@ -202,8 +204,10 @@ export function SegmentHistory({ seg }: { seg?: Segments }) {
   const ins = seg.insights;
   const many = model.years.length >= 2;
   // Task #216 (README 3.16): the three parts are one highlighted tab group: How the mix has changed · Segment trends · Insights (only the parts there are).
+  // 25 Dec 2026: with one year there is no mix to show; a heading, a gap and two lines said so. It is one line now
+  if (!many) return <p className="mx-empty muted">{text}<NoteDot>{ins?.basis || "Shares are of the sum of the segment revenues, which can differ from reported revenue because inter-segment sales are removed."}</NoteDot></p>;
   const views: TabView[] = [{ key: "mix", label: "How the mix has changed", content: <>
-      <ChartZoom label="How the segment mix has changed" className="cz-r">
+      <ChartZoom label="How the mix has changed" className="cz-r">
       <div className="mx-h">
         <h4>How the mix has changed</h4>
         {many && <div className="seg" role="group" aria-label="Chart values"><button type="button" aria-pressed={mode === "share"} onClick={() => setMode("share")}>Share of revenue (%)</button><button type="button" aria-pressed={mode === "revenue"} onClick={() => setMode("revenue")}>Revenue (₹ Cr)</button></div>}
@@ -216,7 +220,7 @@ export function SegmentHistory({ seg }: { seg?: Segments }) {
           <div className="sr-only"><table>
             <caption>Revenue by segment and fiscal year, ₹ crore, with share of the sum of segment revenues</caption>
             <thead><tr><th scope="col" className="fp-l">Segment</th>{model.years.map((y) => <th scope="col" key={y}>{y}</th>)}</tr></thead>
-            <tbody>{model.series.map((s) => <tr key={s.key}><th scope="row" className="fp-l">{s.label}</th>{model.years.map((y, i) => <td key={y}>{s.values[i] == null ? "not reported" : `${nf(s.values[i] as number, 0)} Cr, ${s.shares[i] == null ? "—" : nf(s.shares[i] as number, 1) + "%"}`}</td>)}</tr>)}</tbody>
+            <tbody>{model.series.map((s) => <tr key={s.key}><th scope="row" className="fp-l">{s.label}</th>{model.years.map((y, i) => <td key={y}>{s.values[i] == null ? "not reported" : `${num(s.values[i] as number, 0)} Cr, ${s.shares[i] == null ? "—" : num(s.shares[i] as number, 1) + "%"}`}</td>)}</tr>)}</tbody>
           </table></div>
         </>
       ) : null}

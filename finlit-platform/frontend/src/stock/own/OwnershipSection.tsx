@@ -25,7 +25,7 @@ export function seriesOf(o?: Ownership, ins?: OwnInsights): OwnSeries | null {
 
 /** Section 10. `ins` is the stored ownership insights (never the premium endpoint); `insWhy` is the reason when they cannot be had. `symbol` (the
  *  report's share) adds the tab "Bulk & block deals": NSE's deals in the share, dots on its price chart (the Block and Bulk Deals page, /markets/block-bulk-deals, has every share; tasks #727, #751). */
-export function OwnershipSection({ o, ins, insWhy, symbol }: { o?: Ownership; ins?: OwnInsights; insWhy?: string | null; symbol?: string }) {
+export function OwnershipSection({ o, ins, insWhy, symbol, name }: { o?: Ownership; ins?: OwnInsights; insWhy?: string | null; symbol?: string; name?: string }) {
   const [pick, setPick] = useState<number | null>(null);
   const [q, setQ] = useState(CMP_OPTIONS[1].q);
   const series = seriesOf(o, ins);
@@ -58,8 +58,8 @@ export function OwnershipSection({ o, ins, insWhy, symbol }: { o?: Ownership; in
         { key: "changed", label: "What changed", content: <OwnInsightCards ins={ins} why={insWhy} stale={stale} /> },
         { key: "pattern", label: "Pattern over time", content: <OwnCharts series={series} /> },
         { key: "facts", label: "Filing facts & top holders", content: <OwnFacts ins={stale ? undefined : ins} /> },
-        ...(symbol ? [{ key: "deals", label: "Bulk & block deals", content: <OwnDeals symbol={symbol} /> }] : []),
-        ...(symbol ? [{ key: "insider", label: "Insider & SAST trades", content: <OwnInsider symbol={symbol} /> }] : []),   // task #842 (FinLit AI A10)
+        ...(symbol ? [{ key: "deals", label: "Bulk & block deals", content: <OwnDeals symbol={symbol} name={name} /> }] : []),
+        ...(symbol ? [{ key: "insider", label: "Insider & SAST trades", content: <OwnInsider symbol={symbol} name={name} /> }] : []),   // task #842 (FinLit AI A10)
       ]} />
       <p className="ow-foot">pts = percentage points of the company. From quarterly shareholding filings. Information only, not advice.</p>
     </section>

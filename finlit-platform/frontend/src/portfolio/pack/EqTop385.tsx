@@ -86,10 +86,10 @@ export function ScoreCards({ c, view, onView, sixOpen, onSix }: { c: CardsInput;
             <button type="button" className="eqc-sixb" aria-expanded={sixOpen} aria-controls="eqc-six" onClick={onSix}>{sixOpen ? "Hide the six parts" : "See the six parts"} <i aria-hidden="true">{sixOpen ? "▴" : "▾"}</i></button>
           </div></>}
       </div>
-      {card("portfolio", "Strength", "The average FinLit Prism of your shares, by their value now once every share has a quantity. FinLit Prism is the fundamental score: it reads the company's own figures, not the price trend. The bar splits your shares by Prism band.",
-        c.locked || !c.strength ? <><p className="eqc-fs">FinLit Prism · Fundamental score</p><p className="eqc-x">FinLit Prism scores each share on Gold. <Link to="/plans">See plans</Link></p></>
+      {card("portfolio", "Strength", "The average Prism Fundamental of your shares, by their value now once every share has a quantity. It is the fundamental score of FinLit Prism: it reads the company's own figures, not the price trend. The bar splits your shares by Prism band.",
+        c.locked || !c.strength ? <><p className="eqc-fs">Prism Fundamental</p><p className="eqc-x">Prism Fundamental scores each share on Gold. <Link to="/plans">See plans</Link></p></>
         : <><p className="eqc-v1"><b>{c.strength.avg == null ? MINUS : Math.round(c.strength.avg)}</b>{c.strength.word && <span className={"eqc-pill " + bandOf(c.strength.word)}>{c.strength.word}</span>}</p>
-          <p className="eqc-fs">FinLit Prism · Fundamental score</p>
+          <p className="eqc-fs">Prism Fundamental</p>
           {tot > 0 && <span className="eqc-seg" aria-hidden="true">{c.strength.counts.filter(([, n]) => n).map(([w, n]) => <i key={w} className={bandOf(w)} style={{ flex: n }} />)}</span>}
           <p className="eqc-x">{c.strength.counts.filter(([, n]) => n).map(([w, n]) => `${n} ${w.toLowerCase()}`).map(afterDot).join(" · ") || "No share scored yet"}</p></>)}
       {card("diversification", "Diversification", "The diversification score, 0 to 100: how widely the shares spread across NSE's macro sectors and how independently they move. It measures how spread out the list is, not how safe it is.",
@@ -142,9 +142,9 @@ export function SixParts({ s, choices, onChoices, nameOf, open }: { s: ScoreAnsw
           <p className="eqc-px">These choices change how the six parts add up to one score for your situation; they are kept in this browser. Under 3 years, the price-trend part reads the short-term trend. Nothing here suggests what to do with any share.</p></div>}
       </div>
       <ol className="eqc-sg">
-        {row("strength", "Strength", "The same reading as the Strength card: the average FinLit Prism, the fundamental score, of your shares by value.",
+        {row("strength", "Strength", "The same reading as the Strength card: the average Prism Fundamental, the fundamental score, of your shares by value.",
           <><b className="eqc-num">{st.figure ?? MINUS}</b>{st.figure != null && <small>of 100</small>}{st.word && <span className={"eqc-pill " + bandOf(st.word)}>{st.word}</span>}</>,
-          st.figure != null ? `Average FinLit Prism of the shares, by value · ${st.scoredShare === 1 ? `All ${s.of} rated` : `${pc(st.scoredShare)} of the value rated`}` : st.why, "Same as the Strength card")}
+          st.figure != null ? `Average Prism Fundamental of the shares, by value · ${st.scoredShare === 1 ? `All ${s.of} rated` : `${pc(st.scoredShare)} of the value rated`}` : st.why, "Same as the Strength card")}
         {row("spread", "Spread", "The same reading as the Diversification card. Moves like counts shares that rise and fall together as one bet.",
           <><b className="eqc-num">{sp.figure ?? MINUS}</b>{sp.figure != null && <small>of 100</small>}<span className="eqc-pill n">{sp.word}</span></>,
           sp.figure != null ? (sv ? `Moves like ${sv.effective_stocks.toFixed(1)} of ${s.of} shares · Spread like ${sv.effective_sectors.toFixed(1)} sectors` : "Counting each share equally") : sp.why, "Same as the Diversification card")}

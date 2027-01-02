@@ -3,7 +3,7 @@
    On a phone it now drops in just under the sticky header (57 px), clear of the + button and the bottom bar. It closes by itself after
    6 s (Notifications.tsx TOAST_MS) and keeps its solid card. Four :root win over mobile-app.css's three. */
 @media (max-width: 860px) {
-  :root:root:root:root .alx-toasts { top: calc(57px + 8px + env(safe-area-inset-top, 0px)); bottom: auto; left: 12px; right: 12px; width: auto; }
+  :root:root:root:root .alx-toasts { top: calc(57px + 8px + env(safe-area-inset-top, 0px)); top: max(calc(57px + 8px + env(safe-area-inset-top, 0px)), var(--alx-below, 0px)); bottom: auto; left: 12px; right: 12px; width: auto; }
   :root:root:root:root .alx-toasts .alx-toast { animation-name: alxDrop; }
 }
 @keyframes alxDrop { from { opacity: 0; transform: translateY(-14px); } }

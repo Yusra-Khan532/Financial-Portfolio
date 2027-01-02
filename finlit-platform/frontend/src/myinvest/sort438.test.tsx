@@ -87,21 +87,21 @@ describe("Every company you own, counted once", () => {
   it("point 3: every data heading is a real button with the faint arrow pair and aria-sort=none", async () => {
     const t = await everyCo();
     const ths = within(t).getAllByRole("columnheader");
-    expect(ths.map((h) => h.textContent)).toEqual(["Company", "All together", "Held", "Direct", "Through funds", "Through ETFs", "Size", "FinLit Prism", "Against peers"]);
+    expect(ths.map((h) => h.textContent)).toEqual(["Company", "All together", "Held", "Direct", "Through funds", "Through ETFs", "Size", "Prism Fundamental", "Against peers"]);
     for (const h of ths) { expect(h.getAttribute("aria-sort")).toBe("none"); expect(h.querySelector("button.fl-sort .fl-sort-ar svg")).not.toBeNull(); }
     expect(screen.getAllByText("Click any heading to sort this table.").length).toBeGreaterThan(0);
   });
   it("point 4: FinLit Prism puts the highest score first; the not-rated rows (listed abroad) stay last after the 2nd click too", async () => {
     const t = await everyCo(); showAll();
-    press(t, "FinLit Prism");
-    const scores = col(t, "FinLit Prism");
+    press(t, "Prism Fundamental");
+    const scores = col(t, "Prism Fundamental");
     expect(scores[0]).toMatch(/^81/);
     expect(scores.slice(-5).every((x) => x === "Not rated: listed abroad")).toBe(true);
-    press(t, "FinLit Prism");
-    const up = col(t, "FinLit Prism");
+    press(t, "Prism Fundamental");
+    const up = col(t, "Prism Fundamental");
     expect(up[0]).toMatch(/^44/);
     expect(up.slice(-5).every((x) => x === "Not rated: listed abroad")).toBe(true);
-    expect(heading(t, "FinLit Prism").getAttribute("aria-sort")).toBe("ascending");
+    expect(heading(t, "Prism Fundamental").getAttribute("aria-sort")).toBe("ascending");
   });
   it("point 5: Size runs Large, Mid, Small, Micro, then Listed abroad", async () => {
     const t = await everyCo(); showAll();
@@ -172,12 +172,12 @@ describe("Every company you own, counted once", () => {
   });
   it("point 15: aria-sort on the heading, and a polite announcement of the change", async () => {
     const t = await everyCo();
-    press(t, "FinLit Prism");
-    expect(heading(t, "FinLit Prism").getAttribute("aria-sort")).toBe("descending");
+    press(t, "Prism Fundamental");
+    expect(heading(t, "Prism Fundamental").getAttribute("aria-sort")).toBe("descending");
     const live = document.querySelector(".fl-sortbar .fl-sr[aria-live=polite]")!;
-    expect(live.textContent).toBe("Sorted by FinLit Prism, highest score first");
-    expect(within(heading(t, "FinLit Prism")).getByRole("button").getAttribute("title")).toBe("Sorted highest score first. Press to reverse.");
-    press(t, "FinLit Prism"); press(t, "FinLit Prism");
+    expect(live.textContent).toBe("Sorted by Prism Fundamental, highest score first");
+    expect(within(heading(t, "Prism Fundamental")).getByRole("button").getAttribute("title")).toBe("Sorted highest score first. Press to reverse.");
+    press(t, "Prism Fundamental"); press(t, "Prism Fundamental");
     expect(live.textContent).toBe("Back to FinLit’s order");
     expect(within(heading(t, "Size")).getByRole("button").getAttribute("title")).toBe("Sort by Size, large to micro");
   });
@@ -198,7 +198,7 @@ describe("Every company you own, counted once", () => {
     sessionStorage.setItem(STORE, JSON.stringify({ "mi-every": { key: "prism", dir: "desc" } }));
     const d = D(); d.plan = "silver" as AllInvestments["plan"]; st.answer = d; st.plan = "silver";
     const t = await everyCo();
-    expect(within(t).getAllByRole("columnheader").map((h) => h.textContent)).not.toContain("FinLit Prism");
+    expect(within(t).getAllByRole("columnheader").map((h) => h.textContent)).not.toContain("Prism Fundamental");
     expect(document.querySelector(".fl-sort-on")).toBeNull();
   });
 });
@@ -292,7 +292,7 @@ describe("the other tables", () => {
     const d = D();
     wrap(<EquityTab d={d} />);
     const t = table("Macro sector");
-    expect(within(t).getAllByRole("columnheader").map((h) => h.textContent)).toEqual(["Share", "Macro sector", "Size", "FinLit Prism", "Against peers", "1 day", "1 year", "Value", "Of everything"]);
+    expect(within(t).getAllByRole("columnheader").map((h) => h.textContent)).toEqual(["Share", "Macro sector", "Size", "Prism Fundamental", "Against peers", "1 day", "1 year", "Value", "Of everything"]);
     expect(within(t).getAllByRole("columnheader").every((h) => h.querySelector(".fl-sort-ar"))).toBe(true);
     const also = table("Held by");
     press(also, "All together");
@@ -397,7 +397,7 @@ describe("03 no side effects", () => {
     const t = await everyCo(); showAll();
     const rows = () => [...t.querySelectorAll("tbody tr")].map((r) => r.innerHTML).sort();
     const before = rows();
-    for (const h of ["Company", "All together", "Held", "Direct", "Through funds", "Through ETFs", "Size", "FinLit Prism", "Against peers"]) { press(t, h); expect(rows()).toEqual(before); press(t, h); expect(rows()).toEqual(before); }
+    for (const h of ["Company", "All together", "Held", "Direct", "Through funds", "Through ETFs", "Size", "Prism Fundamental", "Against peers"]) { press(t, h); expect(rows()).toEqual(before); press(t, h); expect(rows()).toEqual(before); }
   });
   it("no buy / sell wording in what the feature adds", () => {
     const src = readFileSync(join(__dirname, "sort438.tsx"), "utf8");

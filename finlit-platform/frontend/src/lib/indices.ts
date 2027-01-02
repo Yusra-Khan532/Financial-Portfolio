@@ -8,7 +8,7 @@ export type IndexRow = {
   close: number | null; changePct: number | null; points: number | null; open: number | null; high: number | null; low: number | null;
   pe: number | null; pb: number | null; divYield: number | null; date: string | null;
   /** "dhan": live level, move and range (time = Dhan's last update); "finedge": last close. P/E, P/B and yield are always FinEdge's, of valDate. */
-  source?: "dhan" | "finedge"; time?: string | null; valDate?: string | null;
+  source?: "dhan" | "finedge" | /** Dhan's closing level of `date`, kept until FinEdge files that day (task #660, O1) */ "close"; time?: string | null; valDate?: string | null;
 };
 export type IndexFeed = { items: IndexRow[]; key: string[]; asOf: string | null; marketOpen: boolean; live?: boolean };
 export type Stat = { now: number; median: number; mean: number; sd: number; min: number; max: number; pctile: number; n: number };
@@ -21,6 +21,9 @@ export type IndexHistory = {
 /** Task #748 rework (17 Dec 2026): an index level is live only while the market is open AND the row is today's Dhan reading. Until Dhan answers,
  *  the feed holds FinEdge's last close (16 Dec's on the morning of 17 Dec), which reads "close of 16 Dec", never "live". */
 export const isLive = (feed: IndexFeed | null | undefined, row: IndexRow | null | undefined): boolean => !!feed?.marketOpen && row?.source === "dhan";
+/** Task #660 (O1): the row's own date when it is older than the page's (the feed's newest), else null: a level never stands under a later day's date. */
+export const olderDate = (feed: IndexFeed | null | undefined, row: Pick<IndexRow, "date"> | null | undefined): string | null =>
+  (row?.date && feed?.asOf && row.date.slice(0, 10) < feed.asOf.slice(0, 10) ? row.date.slice(0, 10) : null);
 /** The Nifty 50 row of the feed. */
 export const niftyOf = (feed: IndexFeed | null | undefined): IndexRow | undefined => feed?.items?.find((r) => r.code === "NIF50");
 

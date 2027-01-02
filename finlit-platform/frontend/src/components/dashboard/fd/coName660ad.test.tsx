@@ -23,6 +23,6 @@ describe("task #660 01-ph4: CoName's small line", () => {
   });
   it("the bold name keeps the full name on hover", () => {
     const { container } = render(<CoName sym="JUNIPER" line="x" />);
-    expect(container.querySelector("b")!.getAttribute("title")).toBe("Juniper Hotels Ltd");
+    expect(container.querySelector("b")!.getAttribute("title")).toBe("Juniper Hotels");
   });
 });

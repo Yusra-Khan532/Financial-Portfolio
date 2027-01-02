@@ -9,7 +9,7 @@
   .etf-list .etf-table thead th.num, .etf-list .etf-table thead .etf-sort { white-space: nowrap; }
   /* compact rows (73-116 px, median 99): the symbol and the price share one line under the name, and a long name takes two lines at most (whole in
      its hover title and on the ETF's page) */
-  .etf-list .etf-table .etf-sub { flex-wrap: nowrap; }
+  .etf-list .etf-table .etf-sub { flex-wrap: wrap; gap: 0 8px; }   /* task #660 (M4): a long symbol sends the price to the next line instead of under the 1-day column */
   .etf-list .etf-table .etf-name a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
   /* 32-g1: the floating Tools button (bottom right, 48 px) covered "Next 40 →" at the right end of the pager when the page scrolled up. The two buttons

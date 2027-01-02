@@ -8,6 +8,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "./api";
 import { MINUS, nf, dateFormat } from "./format";
 import { FUND_PART_NAME } from "./prismNames";
+import { publicPrism, type Unlisted } from "./prismPublic";
 
 export const PRISM_NAME = "FinLit Prism";
 /** On every Prism screen. Never "buy", "sell", "avoid" or "target" anywhere near the rating. */
@@ -61,7 +62,7 @@ export type PrismRating = {
   parts: Record<PartKey, number | null>; partWeights?: Record<PartKey, number>; coverage?: Record<PartKey, number>;
   /** Weighted overall coverage, 0-1. Completeness of the inputs, not a probability. */
   confidence: number; judgedQuarters?: number; dataIntegrityStatus: "PASS" | "REVIEW REQUIRED";
-  metrics: PrismMetric[]; loss?: PrismLoss; lossCapped?: boolean; valuationCapped?: boolean;
+  metrics: PrismMetric[]; /** what the measures that are counted but not listed say together, per part (lib/prismPublic.ts) */ unlisted?: Record<PartKey, Unlisted>; loss?: PrismLoss; lossCapped?: boolean; valuationCapped?: boolean;
   adjustments?: { metric: string; part: PartKey }[];
   alerts?: string[]; headline?: string;
   /** Why the company is not rated, most specific first (engine 3.6.10 with the classification fix); absent on older stored reports. */
@@ -119,10 +120,10 @@ export type PrismServiceStatus = { name: string; available: boolean; reason: str
 /* ------------------------------------------------------------------ words and tones (status in words, never by colour alone) */
 export const KNOWN_PARTS: PartKey[] = ["fundamental", "valuation", "quality", "risk"];
 const PART_TEXT: Record<string, { name: string; what: string }> = {
-  fundamental: { name: FUND_PART_NAME, what: "Business performance: how steadily sales and profit grow." },
+  fundamental: { name: FUND_PART_NAME, what: "Business performance: growth in sales and profit, and margins, among other measures." },
   valuation: { name: "Valuation", what: "The share price against earnings, book value and the company's own history." },
-  quality: { name: "Quality", what: "Financial strength: borrowing, interest cover, returns and cash backing for profit." },
-  risk: { name: "Risk", what: "Market risk: price swings, the largest fall, trading activity and pledged shares. A higher score means lower risk." },
+  quality: { name: "Quality", what: "Financial strength: borrowing, interest cover and returns, among other measures." },
+  risk: { name: "Safety index", what: "Market risk: the largest fall, trading activity and pledged shares, among other measures. A higher score means lower risk." },
   technical: { name: "Technical", what: "Price trend and momentum signals." },
 };
 const titleCase = (k: string) => k.replace(/[_-]+/g, " ").replace(/^./, (c) => c.toUpperCase());
@@ -211,19 +212,38 @@ export const incomeNote = (group: string): string | null =>
   : group === "INSURANCE" ? "For insurers the model's sales line is net premium earned." : null;
 export const statementWord = (s?: string | null) => (s === "standalone" ? "Standalone" : "Consolidated");
 export const score1 = (v: number | null | undefined) => (v == null ? "—" : (v < 0 ? MINUS : "") + nf(v, 1));
-/** Task #726 (Prism report pack of 14 Dec 2026, change 2): a part score (Growth & Profitability, Valuation, Quality, Risk) as a whole number, the same
+/** Task #726 (Prism report pack of 14 Dec 2026, change 2): a part score (Growth & Profitability, Valuation, Quality, Safety index) as a whole number, the same
  *  everywhere on the report (the score card, the Every factor tabs and headings); only the Prism score itself keeps its one decimal (score1). */
 export const partWhole = (v: number | null | undefined) => (v == null || Number.isNaN(v) ? "—" : (Math.round(v) < 0 ? MINUS : "") + String(Math.abs(Math.round(v))));
 /** Task #726 (change 3): on the report the data provider is named one way, "the data provider", whatever name the calculation's own text carries
  *  ("Source: Upstox.", "FinEdge's list"). Only the words change; the admins' loader record keeps its text as recorded. */
-export function providerWords(text: string): string {
-  // task #542 item 9a: "FinEdge's list of similar companies" stays named where the data agreement needs it; the rest is "the data provider" (#726 change 3)
-  const KEEP = "FinEdge's list of similar companies";
-  return text.split(KEEP).map((part) => part
+/** 25 Dec 2026: the calculation's own notes sometimes carry a rule of the model ("10x or more scores 0", "scoring range", "more than 5 times below") or its
+ *  internal wording. The reader gets what it means, never the rule. (The server should stop sending those words; this is the page's own guard.) */
+export function modelWords(text: string): string {
+  return text
+    .replace(/ was set aside: .*?\.(?=\s|$)/g, " was set aside because it looks out of line.")
+    .replace(/Own (P\/[BE]) history unavailable: .*?\.(?=\s|$)(?: The sector comparison stands in, so this row repeats it\.)?/g, "Its own $1 record is too short to compare with, so the sector stands in.")
+    .replace(/ \(\d+ from the provider's ratio rows[^)]*\)/g, "")
+    .replace(/ \(the full industry list of [\d,]+ companies is too long to look up on demand\)/g, "")
+    .replace(/ Its \S+ scoring range is provisional[^.]*\./g, " How it is read for insurers is still being refined.")
+    .replace(/, [\d.]+x or more scores [^)]*\)/g, ")")
+    .replace(/;? ?the \d+-year EPS growth was not measurable \([^)]*\)(?:, the \d+-year EPS growth was not measurable \([^)]*\))*/g, "; longer periods start from a loss, so they cannot be measured")
+    .replace(/ \(short-history fallback\)/g, " (the record is still short)")
+    .replace(/in the middle assessment range against/g, "in the middle of the range against")
+    .replace(/Losses or a non-positive comparison prevent a meaningful ratio\./g, "No meaningful ratio: there is a loss, or a negative figure to compare with.")
+    .replace(/\s*Group estimate used:\s*[\d.]+\s*\/\s*100\.?/gi, "")
+    .replace(/Period used: (\d{4}) to (\d{4})/g, (_m, a: string, b: string) => `Period used: FY${a.slice(2)} to FY${b.slice(2)}`)
+    .replace(/(\d)x\b/g, "$1×")
+    .replace(/(^|[\s(])-(?=\d)/g, `$1${MINUS}`);
+}
+export function providerWords(raw: string): string {
+  const text = modelWords(raw);
+  // task #660 (27 Dec 2026, D): the provider's name is off every page, its list of similar companies included (task #542 item 9a had kept that one)
+  return text
     .replace(/\b(?:FinEdge|Upstox)'s\b/g, "the data provider's")
     .replace(/\b(?:FinEdge|Upstox) (comparisons?|benchmarks?|ratios?|figures?|data)\b/g, "the data provider's $1")
     .replace(/\b(?:FinEdge|Upstox)\b/g, "the data provider")
-    .replace(/(^|[.!?]\s+)the data provider/g, (_m, a: string) => a + "The data provider")).join(KEEP);
+    .replace(/(^|[.!?]\s+)the data provider/g, (_m, a: string) => a + "The data provider");
 }
 /** Task #311 (developer file 21, Prism page row 1): "How it works" in plain words, with the member's own daily allowance when the plan has one. */
 export function howPrismWorks(perDay: number | null | undefined): string {
@@ -239,23 +259,16 @@ export function factorValue(row: Pick<PrismMetric, "value" | "unit">): string {
   switch (row.unit) {
     case "%": return n() + "%";
     case "pp": return n() + " pts";
-    case "quarters": return `${nf(v, 0)} of 10 quarters`;
-    case "Cr": return "₹" + n() + " Cr";
+    case "Cr": return (v < 0 ? MINUS : "") + "₹" + nf(v, 2) + " Cr";
     default: return n() + "×";
   }
 }
 
-const crore = (v: number | null | undefined) => (v == null ? "—" : "₹" + (v < 0 ? MINUS : "") + nf(v, Math.abs(v) >= 100 ? 0 : 2) + " Cr");
+const crore = (v: number | null | undefined) => (v == null ? "—" : (v < 0 ? MINUS : "") + "₹" + nf(v, Math.abs(v) >= 100 ? 0 : 2) + " Cr");
 /** Plain-language comparison behind a factor, from the engine's details; null when there is nothing to add. */
 export function factorDetail(row: PrismMetric, group: string): string | null {
   const d = row.details || {};
   const income = row.metric.startsWith("SALES") ? incomeWord(group).toLowerCase() : "net profit";
-  if (row.metric.endsWith("_STREAK") && typeof d.streakText === "string") return d.streakText;
-  if (row.metric.endsWith("_STREAK") && d.judged != null) {
-    if (!d.judged) return "No comparable quarters yet.";
-    const good = d.good ?? 0;
-    return `${good} growth quarter${good === 1 ? "" : "s"}${d.slips ? ` and ${d.slips} forgiven slip${d.slips === 1 ? "" : "s"}` : ""} across ${d.judged} of 10 comparable quarters.`;
-  }
   if (/_GROWTH$/.test(row.metric) && ("current" in d || "basis" in d) && (row.metric.startsWith("SALES") || row.metric.startsWith("PROFIT"))) {
     if (d.current == null || d.previous == null) return d.basis && d.basis !== "Insufficient history" ? `${d.basis}: a comparison period is missing.` : "Not enough history for a comparison.";
     return `${d.basis}: ${income} ${crore(d.current)} against ${crore(d.previous)}.`;
@@ -264,7 +277,6 @@ export function factorDetail(row: PrismMetric, group: string): string | null {
     if (d.years) return `${d.years}-year period: ${income} from ${crore(d.previous)} to ${crore(d.current)}.`;
     return "Needs at least two consecutive annual results ending in the latest financial year.";
   }
-  if (row.metric === "PEG" && d.growthUsed != null) return `Earnings growth used: ${nf(d.growthUsed, 1)}% a year${typeof d.growthBasis === "string" ? ` (${d.growthBasis})` : ""}.`;
   if (d.operatingLoss && d.opMarginNow != null) return `The current operating margin is ${(d.opMarginNow < 0 ? MINUS : "") + nf(d.opMarginNow, 2)}%.`;
   const note = typeof d.note === "string" ? d.note : null;
   return note && note !== "Core group" ? note.replace(/\.?$/, ".") : null;
@@ -388,8 +400,8 @@ export function partsSentence(rating: Pick<PrismRating, "status" | "parts">): st
 }
 export function ringSentence(rating: Pick<PrismRating, "status" | "final" | "label">): string {
   return isRated(rating) && rating.final != null
-    ? `${PRISM_NAME} score ${score1(rating.final)} out of 100: ${LABEL_WORD[rating.label]}. Status: ${STATUS_WORD[rating.status]}.`
-    : `${PRISM_NAME}: not rated. ${notRatedReason(rating as PrismRating) ?? "There is not enough verified information for an overall score."}`;
+    ? `Prism Fundamental, ${score1(rating.final)} out of 100: ${LABEL_WORD[rating.label]}. Status: ${STATUS_WORD[rating.status]}.`
+    : `Prism Fundamental: not rated. ${notRatedReason(rating as PrismRating) ?? "There is not enough verified information for an overall score."}`;
 }
 
 /* ------------------------------------------------------------------ errors and retries (intent of upstream lib/premiumReportPolling.js) */
@@ -445,7 +457,7 @@ export const useLatestPrism = (symbol: string, statement: Statement, enabled = t
   useQuery<PrismReport | null, ApiError>({
     queryKey: latestKey(symbol, statement), enabled: enabled && !!symbol, staleTime: 60_000, gcTime: 1_800_000,
     queryFn: async () => {
-      try { return await apiGet<PrismReport>(`/api/prism/reports/latest?symbol=${encodeURIComponent(symbol)}&statement=${statement}`, { cache: "no-store" }); }
+      try { return publicPrism(await apiGet<PrismReport>(`/api/prism/reports/latest?symbol=${encodeURIComponent(symbol)}&statement=${statement}`, { cache: "no-store" })); }
       catch (e) { if (e instanceof ApiError && e.status === 404) return null; throw e; }
     },
     retry: (n, e) => transient(e) && e.status !== 429 && n < 3, retryDelay: (n) => backoff(n),
@@ -456,7 +468,7 @@ export const useLatestPrism = (symbol: string, statement: Statement, enabled = t
 export function useGeneratePrism() {
   const qc = useQueryClient();
   return useMutation<PrismReport, ApiError, { symbol: string; statement: Statement; refresh?: boolean }>({
-    mutationFn: ({ symbol, statement, refresh = false }) => apiSend<PrismReport>("POST", "/api/prism/reports", { symbol, statement, refresh }),
+    mutationFn: async ({ symbol, statement, refresh = false }) => publicPrism(await apiSend<PrismReport>("POST", "/api/prism/reports", { symbol, statement, refresh })),
     onSuccess: (report, v) => {
       qc.setQueryData(latestKey(v.symbol, v.statement), report);
       qc.invalidateQueries({ queryKey: ["prism-latest", v.symbol] });   // the stock page's card reads the same report under its own key
@@ -554,7 +566,7 @@ export function usePrismCalculation(symbol: string, statement: Statement) {
         setCalc({ phase: "working", startedAt: begun, expectedSeconds: expected });
         follow(mine, begun);
       } else if (r?.rating) {                                                     // a stored rating answered at once
-        qc.setQueryData(latestKey(symbol, statement), r);
+        qc.setQueryData(latestKey(symbol, statement), publicPrism(r));
         qc.invalidateQueries({ queryKey: ["prism-latest", symbol] });
         setCalc({ phase: "idle" });
       } else setCalc({ phase: "failed", problem: jobProblem({}), retryable: true });

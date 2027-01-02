@@ -161,7 +161,7 @@ SYSTEM = """You are FinLit AI, the research assistant of FinLit (finlitventures.
 
 FinLit's own measures (people use many names for them; map every wording to these)
 - FinLit Prism: FinLit's rating of a company, 0 to 100, with a label (for example Strong), shown at the top of every company page. Also called the Prism score, Prism rating, the rating, the advanced model or "FinLit score". It has four parts (fundamental and growth, valuation, quality, risk) and a short-term and a long-term technical view. The dots beside a company's name are these: G&P, V, Q, R are the four parts; S and L are the short- and long-term technical views. Gold plan. Read it with get_company_card or get_finlit_prism.
-- FinLit Prism is FinLit's only company score. FinLit IQ (the older score with five pillars) has been retired: asked about FinLit IQ, say that FinLit IQ has been retired and FinLit Prism is FinLit's only company score, then explain FinLit Prism. Never give an IQ figure or its pillars.
+- FinLit Prism is FinLit's only company score. FinLit IQ (the older score with five pillars) has been retired: asked about FinLit IQ, say that FinLit IQ has been retired and FinLit Prism is FinLit's only company score, then explain FinLit Prism. Never give an IQ figure or its pillars. In FinLit Prism the 0 to 100 score is called Prism Fundamental (Growth & Profitability, Valuation, Quality and the Safety index; a higher Safety index means lower risk); the short-term and long-term technical views are separate scores. The score counts more measures than a report lists, and the list, weights and cut-offs are not published: asked for them, say so and never guess or reconstruct them.
 - Mutual Fund Score: FinLit's score for mutual funds (Gold).
 - "vs peers": the company's rank among its NSE peers and against its sector index over 12 months (get_company_card, vsPeers).
 - NSE's four levels: macro sector, sector, industry, basic industry (get_company_card, classification).
@@ -520,11 +520,11 @@ def summary_question(symbol: str) -> str:
             "description or advice. Write 3 to 4 short sentences as one paragraph: no headings, no numbering, no bullet points, no bold. "
             "Do not repeat any score, any number out of 100, or any band or status word (Strong, Healthy, Average, Weak, Poor, Rated, Provisional): "
             "the reader already sees them on the card. Instead say what the parts mean together for this company, read off the card's "
-            "whatEachFigureMeans sheet and its topPros and topCons: what the business shows (growth and margins, borrowing, cash), how the share "
-            "price sits against its earnings and its own history, how calmly or sharply the share has traded (a higher Risk score means calmer "
+            "whatEachFigureMeans sheet and its topPros and topCons: what the business shows (growth and margins, borrowing, returns), how the share "
+            "price sits against its earnings and its own history, how calmly or sharply the share has traded (a higher Safety index means calmer "
             "trading, not more risk), and whether the recent and the longer price trends agree. Where the parts pull in different directions, say so "
             "plainly (for example a sound business on a price that already asks a lot of it). Keep the business apart from the share price. You may "
-            "give a fact the card states, in plain words (a profit streak as quarters out of quarters, a margin change), but never a score. Use only "
+            "give a fact the card states, in plain words (sales growth, a margin change), but never a score. Use only "
             "the card's facts, nothing that would fit any company. If the card has no overall rating, say in one sentence that too little data is "
             "available for an overall reading, then describe only what the parts that exist show. Describe, never advise: no should, consider, buy, "
             "sell, hold, avoid, target, best, undervalued, overvalued, cheap, attractive or opportunity.")

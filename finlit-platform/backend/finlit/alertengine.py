@@ -40,7 +40,7 @@ METRICS: Dict[str, M] = {
     "return_1y":      dict(label="1-year return", unit="%", live=False, tier="silver", ops=("above", "below")),
     # task #283 PR D: FinLit Prism's score (prism_reports.final, 0 to 100; none for a company not rated), FinLit's only company score. A member's alert
     # on the retired overall score was converted to it (finlit/iq_retire.py); an alert on a part of the retired score was paused with the reason.
-    "prism_final":    dict(label="FinLit Prism score", unit="", live=False, tier="gold", ops=("above", "below")),
+    "prism_final":    dict(label="Prism Fundamental", unit="", live=False, tier="gold", ops=("above", "below")),
     "overall":        dict(label="Overall score (retired)", unit="", live=False, tier="silver", ops=("above", "below")),
     "pillar_quality": dict(label="Quality score", unit="", live=False, tier="silver", ops=("above", "below")),
     "pillar_growth":  dict(label="Growth score", unit="", live=False, tier="silver", ops=("above", "below")),

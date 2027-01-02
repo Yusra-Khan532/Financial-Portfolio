@@ -142,3 +142,39 @@ def test_no_text_the_server_sends_names_a_retired_plan():
                     and re.search(r"\b(tier|plan)\b", ast.unparse(n.func.value)) and name != "auth/entitlements.py"):
                 found.append(f"{name}:{n.lineno} {ast.unparse(n)}")
     assert found == []
+
+
+# Task #959 (1 Jan 2027, "remove these plans from everywhere"): Equity Portfolio and Combined are no longer offered; who already has one loses nothing.
+def test_959_no_sentence_names_a_plan_that_is_no_longer_offered():
+    from finlit.auth.entitlements import OFF_SALE, part_of
+    assert OFF_SALE == {"equity", "combined"}
+    assert part_of("equity") == part_of("combined") == "the Gold and Platinum plans"
+    assert part_of("mfetf") == "the Mutual Fund + ETF, Gold and Platinum plans"
+    root = Path(__file__).resolve().parents[1] / "finlit"
+    names = re.compile(r"Equity Portfolio|\bcombined plan\b|\b[Cc]ombined, Gold\b|one-area plan")
+    bad = []
+    for p in root.rglob("*.py"):
+        tree = ast.parse(p.read_text())
+        docs = {id(n.body[0].value) for n in ast.walk(tree) if isinstance(n, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+                and n.body and isinstance(n.body[0], ast.Expr)}
+        bad += [f"{p.name}:{n.lineno} {n.value[:80]}" for n in ast.walk(tree)
+                if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs and names.search(n.value)]
+    assert not bad, bad
+
+
+@pytest.mark.integration
+async def test_959_a_removed_plan_cannot_be_asked_for_and_its_members_keep_it(app):  # noqa: F811
+    m = await signed_in(app, "n959@example.com", plan="free")
+    for plan in ("equity", "combined"):
+        r = await m.post("/api/me/plan-request", json={"plan": plan})
+        assert r.status_code == 409 and r.json()["detail"]["status"] == "plan_not_offered", r.text
+    async with app.state.store.pool.acquire() as conn:
+        assert await conn.fetchval("SELECT count(*) FROM plan_requests") == 0
+    assert (await m.post("/api/me/plan-request", json={"plan": "gold"})).status_code == 201
+    eq = await signed_in(app, "e959@example.com", plan="equity")
+    assert (await eq.get("/api/auth/me")).json()["plan"] == "equity"
+    assert (await eq.put("/api/me/watchlist", json={"lists": [{"id": "a", "name": "A", "symbols": ["TCS"]}]})).status_code != 403
+    both = await signed_in(app, "c959@example.com", plan="combined")
+    assert (await both.get("/api/me/mf-portfolio")).status_code == 200
+    r = await both.post("/api/me/plan-request", json={"plan": "combined"})
+    assert r.status_code == 409 and r.json()["detail"]["status"] == "already_included", r.text

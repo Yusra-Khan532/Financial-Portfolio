@@ -57,9 +57,9 @@ export function TodayStrip({ symbols, held, rows, prism, loading = false }: { sy
       <Tile to="dsh-b-mystocks" k={`Your investments, ${day === "Today" ? "today" : day}`}
         v={big ? <>{name(big.s)} <i className={tone(big.c)}>{pct(big.c)}</i></> : MINUS}
         small={big ? `biggest move of your ${symbols.length} ${symbols.length === 1 ? "stock" : "stocks"}` : !symbols.length ? "Follow or add stocks to see this" : q.isLoading ? "Loading prices…" : "No price move held yet"} />
-      <Tile to="dsh-b-glance" k="Your equity, FinLit Prism"
+      <Tile to="dsh-b-glance" k="Your equity, Prism Fundamental"
         v={!prism ? MINUS : g?.avgPrism != null ? <>{g.avgPrism} · {capFirst(bandWord(g.avgPrism).word)}</> : MINUS}
-        small={!held.length ? "Add the shares you hold to see this" : !prism ? "FinLit Prism is part of Gold" : g?.avgPrism == null && loading ? "Loading scores…" : g?.avgPrism == null ? "No Prism score is stored yet for these shares" : weak ? `${weak.label} is the weak spot` : `${g.scored} of ${g.count} shares scored`} />
+        small={!held.length ? "Add the shares you hold to see this" : !prism ? "FinLit Prism is part of Gold" : g?.avgPrism == null && loading ? "Loading scores…" : g?.avgPrism == null ? "No Prism Fundamental score is stored yet for these shares" : weak ? `${weak.label} is the weak spot` : `${g.scored} of ${g.count} shares scored`} />
       <Tile to="dsh-b-market" k="Nifty 50"
         v={nifty?.close != null ? <>{nf(nifty.close)} <i className={tone(nifty.changePct)}>{pct(nifty.changePct)}</i></> : MINUS}
         small={nifty?.close != null ? breadth : idx.isLoading ? "Loading…" : "Not in today's index feed"} />

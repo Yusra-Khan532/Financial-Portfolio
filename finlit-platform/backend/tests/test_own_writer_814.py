@@ -168,7 +168,10 @@ def test_the_workflow_and_the_kaggle_route_keep_public_logs_to_counts():
     wf = (ROOT / ".github" / "workflows" / "offload-own-writer.yml").read_text()
     assert lint.check_workflow(ROOT / ".github" / "workflows" / "offload-own-writer.yml") == [] and lint.check_all(ROOT) == []
     assert "python -m finlit.world.offload.client own-writer --runner github --skip-if-fresh-hours 20" in wf
-    assert "pip install -q -r finlit/world/offload/runners/writer-requirements.txt" in wf and "contents: read" in wf and "workflow_dispatch" in wf
+    # the model runner is compiled for the machine that runs it, never taken from a cache another kind of machine filled ("Illegal instruction", 2 Jan 2027)
+    for w in (wf, (ROOT / ".github" / "workflows" / "offload-deep-writer.yml").read_text()):
+        assert "pip install -q -r finlit/world/offload/runners/writer-requirements.txt" in w and "cache: pip" not in w and "actions/cache" not in w
+    assert "contents: read" in wf and "workflow_dispatch" in wf
     req = (BACKEND / "finlit" / "world" / "offload" / "runners" / "writer-requirements.txt").read_text()
     assert "llama-cpp-python==0.3.38" in req
     kag = (BACKEND / "finlit" / "world" / "offload" / "runners" / "kaggle_notebook.py").read_text()

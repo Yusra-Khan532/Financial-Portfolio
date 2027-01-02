@@ -83,7 +83,7 @@ describe("sorting (04 §5)", () => {
   it("the Sort drop-down: live's options, the Gold ones only for Gold, and the current sort always listed", () => {
     const free = sortOptions(false, "co", 1).map((o) => o.l);
     expect(free).toEqual(["Most filings, 90 days", "3-month move", "1-year move", "Nearest its 52-week high", "Largest company", "Company A–Z"]);
-    expect(sortOptions(true, "co", 1).map((o) => o.l)).toEqual(["FinLit Prism", "Most filings, 90 days", "Short-term trend", "Long-term trend", "3-month move", "1-year move",
+    expect(sortOptions(true, "co", 1).map((o) => o.l)).toEqual(["Prism Fundamental", "Most filings, 90 days", "Short-term trend", "Long-term trend", "3-month move", "1-year move",
       "Nearest its 52-week high", "Largest company", "Company A–Z"]);
     const rev = sortOptions(false, "co", -1);
     expect(rev.at(-1)).toEqual({ v: "co:-1", l: "Company Z–A" });

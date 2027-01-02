@@ -50,7 +50,7 @@ export function headerDateLine(family: string | null, pricesAt: string | null | 
 export function AdvancedScoreScreener() {
   const { has } = useUI();
   const auth = useAuthMaybe();
-  useDocTitle("Advanced stock screener", "Every listed company with its Prism score: the four financial-health parts and the short-term and long-term technical views. Gold plan.");
+  useDocTitle("Advanced stock screener", "Every listed company with its Prism Fundamental score: the four financial-health parts and the short-term and long-term technical views. Gold plan.");
   // task #659 (fault 16): until the account answers, the page does not know the plan: a loading state, never "Unlock with Gold" to a Gold or Platinum member
   if (auth && auth.ready === false) return <PlanWait />;
   return has("gold") ? <Advanced /> : <AdvancedUpgrade />;
@@ -123,12 +123,12 @@ function AdvancedAll({ route }: { route: ReturnType<typeof usePresetRoute> }) {
         <p>Every Prism figure runs from 0 to 100 (the technical views from {MINUS}100 to +100) and is worked out from a company's filed statements and its prices.</p>
         <dl>
           <dt>FinLit Prism</dt><dd>{EXPLAIN.prism} {prismAsOf ? <>Newest ratings were calculated on {dateIN(prismAsOf)}.</> : null}{techAsOf ? <> Technical columns use prices up to {dateIN(techAsOf)}.</> : null}</dd>
-          <dt>Prism parts</dt><dd>{PRISM_PARTS.map((x) => `${x.label}: ${x.say}`).join(" ")} Each part is 0 to 100 and higher is better; a high Risk score means lower risk.</dd>
+          <dt>Prism parts</dt><dd>{PRISM_PARTS.map((x) => `${x.label}: ${x.say}`).join(" ")} Each part is 0 to 100 and higher is better; a high Safety index means lower risk.</dd>
           <dt>Technical views</dt><dd>{EXPLAIN.technical} The filter bands are the ones on the Prism card: {TECH_BANDS.pos.label}, {TECH_BANDS.neutral.label} and {TECH_BANDS.neg.label}. A strong uptrend counts as {TECH_BANDS.pos.label} and a strong downtrend as {TECH_BANDS.neg.label}.</dd>
-          <dt>Not rated yet</dt><dd>Prism scores are calculated about 30 seconds each from the provider's data, so they are added in steps: first for companies with a full report, then a few hundred more companies every night, largest first. A company without one shows "Not rated yet" and a Rate now link to its Prism page, which starts the calculation when opened. "Not rated" means Prism looked and the filed data was not enough.</dd>
+          <dt>Not rated yet</dt><dd>Prism Fundamental scores are calculated about 30 seconds each from the provider's data, so they are added in steps: first for companies with a full report, then a few hundred more companies every night, largest first. A company without one shows "Not rated yet" and a Rate now link to its Prism page, which starts the calculation when opened. "Not rated" means Prism looked and the filed data was not enough.</dd>
           <dt>Size</dt><dd>By market value, one scale for the whole site: {CAPS.map((c) => `${c} cap ${CAP_RANGE[c].charAt(0).toLowerCase()}${CAP_RANGE[c].slice(1)}`).join(", ")}. A company with no market value has no size.</dd>
           <dt>Macro sector, sector and industry</dt><dd>NSE's own classification: 12 macro sectors, 22 sectors and 59 industries. The three lists are linked: picking a macro sector narrows the sectors and industries offered. Inside one list, ticking more than one shows any of them; across lists, a company must match each. A company NSE does not classify (listed only on the BSE, for example) is left out while any of the three is set.</dd>
-          <dt>Prism score filter</dt><dd>Rating words follow the Prism score, from Strong down to Poor, and Not rated without a score. Score ranges run 0 to 100 (an empty box means no limit). The technical views use five words: Strong uptrend, Uptrend, Sideways, Downtrend and Strong downtrend.</dd>
+          <dt>Prism Fundamental score filter</dt><dd>Rating words follow the Prism Fundamental score, from Strong down to Poor, and Not rated without a score. Score ranges run 0 to 100 (an empty box means no limit). The technical views use five words: Strong uptrend, Uptrend, Sideways, Downtrend and Strong downtrend.</dd>
           <dt>Leader, In line, Laggard</dt><dd>After a company's name: where its 52-week price performance ranks among its peers, from the weekly peer ranking. It describes past price performance only.</dd>
           <dt>Missing data</dt><dd>A dash means the figure is not available (not rated yet, or not enough data). It never counts as a pass and is never treated as zero.</dd>
         </dl>

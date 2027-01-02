@@ -34,9 +34,9 @@ describe("task #283 PR D: the account notice", () => {
 
 describe("task #283 PR D: FinLit Prism's score as an alert", () => {
   it("is offered in its own group, for Gold", () => {
-    expect(METRICS.prism_final).toMatchObject({ label: "FinLit Prism score", tier: "gold", group: "FinLit Prism" });
+    expect(METRICS.prism_final).toMatchObject({ label: "Prism Fundamental", tier: "gold", group: "FinLit Prism" });
     expect(GROUPS).toContain("FinLit Prism"); expect(GROUPS).not.toContain("Retired score");
     expect(tierLocked("gold", "silver")).toBe(true); expect(tierLocked("gold", "gold")).toBe(false); expect(tierLocked("silver", "basic")).toBe(true); expect(tierLocked("basic", "basic")).toBe(false);
-    expect(say({ metric: "prism_final", op: "above", value: 65 })).toBe("FinLit Prism score rises to or above 65");
+    expect(say({ metric: "prism_final", op: "above", value: 65 })).toBe("Prism Fundamental rises to or above 65");
   });
 });

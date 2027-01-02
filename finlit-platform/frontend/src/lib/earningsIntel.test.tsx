@@ -49,7 +49,7 @@ describe("sign and rounding of operating cash flow / profit", () => {
 describe("earnings intelligence rules", () => {
   it("header stats show honest signs", () => {
     const { x } = run();
-    expect(x.stats[0]).toMatchObject({ label: "Profit growth", value: "+80.6%", sub: "Mar 2026 YoY" });
+    expect(x.stats[0]).toMatchObject({ label: "Profit growth", value: "+80.6%", sub: "FY26 YoY" });
     expect(x.stats[1].value).toBe("−₹1,012 Cr");
   });
   it("owner example: weak cash backing, receivables and inventory investigate, text generated from data", () => {
@@ -57,7 +57,7 @@ describe("earnings intelligence rules", () => {
     expect(x.pill.label).toBe("Weak cash backing");
     expect(mod(x, "cash").badge).toBe("Red flag");
     expect(mod(x, "receivables").badge).toBe("Investigate");
-    expect(mod(x, "receivables").facts[0]).toBe("Receivables grew 89.0% vs revenue 57.9% in Mar 2026.");
+    expect(mod(x, "receivables").facts[0]).toBe("Receivables grew 89.0% vs revenue 57.9% in FY26.");
     expect(mod(x, "inventory").badge).toBe("Investigate");
     expect(mod(x, "fcf").badge).toBe("Weak");
     expect(x.happening).toContain("Profit is growing, but cash generation has weakened significantly");

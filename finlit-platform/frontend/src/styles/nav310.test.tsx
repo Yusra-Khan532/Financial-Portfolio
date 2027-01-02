@@ -26,6 +26,7 @@ import { StepsBar } from "../components/StepsBar";
 import { SectionNav } from "../components/SectionNav";
 import { useInShell } from "../lib/shellPresence";
 import { SECTION_BAR_MIN, showsTape } from "../lib/nav";
+import { HELP } from "../lib/navMenu";
 
 const SRC = join(__dirname, "..");
 const read = (p: string) => readFileSync(join(SRC, p), "utf8");
@@ -38,16 +39,18 @@ describe("top bar", () => {
   const layout = read("components/Layout.tsx");
   // Task #553 (developer files of 6 Dec 2026, HEADER-SPEC): one header on every page, members and visitors alike: the seven menus are always there (folded
   // into the menu button at 1265 px and narrower), the side menu stays the in-page menu; the old tool header (top--tool, nv-hd, TopNav) is gone.
-  it("every page has the one header with its seven menus, signed in or not, with or without the left menu", () => {
+  it("every page has the one header with its seven menus, signed in or not; with the side menu on screen it leaves them out", () => {
     expect(layout).toMatch(/<SiteHeader onSearch=\{\(\) => openSearch\("all"\)\} \/>/);
     expect(layout).not.toMatch(/top--tool|nv-hd|<TopNav|className="topnav"/);
     const header = read("components/header/SiteHeader.tsx");
-    expect(header).toMatch(/HEADER_MENUS\.map\(\(m\) => <NavMenu /);
-    expect(header).not.toMatch(/useInShell/);   // no second header for tool pages
+    expect(header).toMatch(/\{HEADER_MENUS\.map\(\(x\) => /);
+    expect(header.match(/<header /g)).toHaveLength(1);   // no second header for tool pages
+    expect(header).toMatch(/const side = pos === "side" && inShell && desk;/);   // 26 Dec 2026: one menu at a time: while the side menu is on screen the header leaves its seven out
+    expect(header).toMatch(/\{!side && <nav className="flh-nav"/);
   });
   it("the account menu does not repeat the left menu's pages (components/nav/Account.tsx, the header's account menu)", () => {
     const acct = read("components/nav/Account.tsx");
-    expect(read("components/header/SiteHeader.tsx")).toContain("{member ? <><NotificationBell /><AccountMenu /></> : visitor}");
+    expect(read("components/header/SiteHeader.tsx")).toContain("{member ? <AccountMenu /> : signInLinks}");
     expect(acct).not.toMatch(/to="\/dashboard"|to="\/watchlist"/);
   });
   it("the AppShell says it is on screen, so the header knows (and stops knowing once it is gone)", () => {
@@ -81,10 +84,10 @@ describe("left menu", () => {
       for (const m of strip(read(f)).matchAll(/@media \(max-width: 960px\) \{([^{}]*\{[^{}]*\})/g)) expect(m[1], f).not.toMatch(/\.shell|\.side\b/);
     }
   });
-  it("the current page is aria-current=page (task #499: the gold row of developer file 43), and the current section is marked in the menu", () => {
+  it("the current page is aria-current=page (one mark in every menu: green, bold, a line at the left), and the current section is marked in the menu", () => {
     const css = strip(read("styles/nav43.css"));
-    expect(css).toMatch(/\.nv-row\[aria-current="page"\] \{ background: var\(--ui-nv-gold-soft\); box-shadow: inset 2px 0 0 var\(--ui-nv-gold-line\); font-weight: 600; \}/);
-    expect(css).toMatch(/\.nv-ri\.is-here \.nv-rt \{ background: var\(--ui-nv-ink\); color: var\(--ui-nv-ink-fg\);/);
+    expect(css).toMatch(/\.nv-item\.is-current \.nv-row-t \{ color: var\(--pri\); font-weight: 600; \}/);   // 26 Dec 2026: green, with a line at its left, in every menu
+    expect(css).toMatch(/\.nv-ri\.is-here \{ color: var\(--pri\); font-weight: 600; \}/);
     render(<MemoryRouter initialEntries={["/sectors"]}><Routes><Route element={<AppShell />}><Route path="*" element={<p>page</p>} /></Route></Routes></MemoryRouter>);
     const cur = document.querySelectorAll('.nv-rail [aria-current="page"], .nv-rail [aria-current="true"]');
     expect(cur.length).toBe(1);
@@ -96,14 +99,15 @@ describe("left menu", () => {
     const on = [...document.querySelectorAll('.nv-fly [aria-current="page"]')];
     expect(on.map((a) => a.textContent)).toEqual(["Company report"]);
   });
-  it("Help and feedback, the side menu's last item, opens Raise a Query and Share feedback", () => {
+  it("Plans & help, the side menu's last item, has Raise a Query (its form) and Share feedback (its page)", () => {
     render(<MemoryRouter initialEntries={["/dashboard"]}><Routes><Route element={<AppShell />}><Route path="*" element={<p>page</p>} /></Route></Routes></MemoryRouter>);
-    const b = screen.getByRole("button", { name: "Help and feedback" });
+    const b = screen.getByRole("button", { name: "Plans & help" });
     expect(b.getAttribute("aria-expanded")).toBe("false");
     act(() => { fireEvent.click(b); });
     expect(b.getAttribute("aria-expanded")).toBe("true");
-    const fly = screen.getByRole("group", { name: "Help and feedback" });
-    expect([...fly.querySelectorAll("button.nv-row")].map((x) => x.textContent)).toEqual(["Raise a Query", "Share feedback"]);
+    const fly = screen.getByRole("group", { name: "Plans & help" });
+    expect([...fly.querySelectorAll("button.nv-row")].map((x) => x.textContent)).toEqual(["Raise a Query"]);
+    expect(fly.querySelector('a[href="/feedback"]')).toBeTruthy();
   });
 });
 
@@ -157,6 +161,6 @@ describe("ticker strip and floating dock", () => {
     expect(layout).toContain("{!bare && <FeedbackTab />}");                    // the slim tab on the right edge (computers)
     // task #553: the phone menu (it replaced the Menu sheet); the header's account menu is the spec's (Account and plan, Settings, Page menu, Sign out)
     expect(read("components/header/PhoneMenu.tsx")).toMatch(/<HelpActions className="flh-b flh-pm-row"/);
-    expect(read("lib/navMenu.ts")).toMatch(/label: "Raise a Query"[\s\S]*label: "Share feedback"/);              // the side menu's and All pages' Help
+    expect(HELP.pages.map((p) => p.label)).toEqual(expect.arrayContaining(["Raise a Query", "Share feedback"]));              // the side menu's and All pages' Help
   });
 });

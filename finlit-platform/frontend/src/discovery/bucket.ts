@@ -77,7 +77,7 @@ export const BUCKET_SORTS: { k: string; t: string; gold?: boolean; f: (a: BRow, 
   { k: "mentions", t: "Most mentions", f: (a, b) => (b.mentions ?? 0) - (a.mentions ?? 0) || a.i - b.i },
   { k: "newest", t: "Newest filing first", f: (a, b) => (b.document?.date ?? "").localeCompare(a.document?.date ?? "") || a.i - b.i },
   { k: "mc", t: "Largest market value", f: (a, b) => (b.mc ?? -1) - (a.mc ?? -1) || a.i - b.i },
-  { k: "prism", t: "FinLit Prism", gold: true, f: (a, b) => (b.pr ?? -1) - (a.pr ?? -1) || a.i - b.i },
+  { k: "prism", t: "Prism Fundamental", gold: true, f: (a, b) => (b.pr ?? -1) - (a.pr ?? -1) || a.i - b.i },
   { k: "co", t: "Company name", f: (a, b) => a.n.localeCompare(b.n) },
 ];
 export const sortBucket = (rows: BRow[], k: string) => rows.slice().sort((BUCKET_SORTS.find((x) => x.k === k) ?? BUCKET_SORTS[0]).f);

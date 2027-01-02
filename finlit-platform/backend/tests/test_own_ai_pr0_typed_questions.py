@@ -41,4 +41,4 @@ async def test_a_paying_member_is_never_told_written_answers_are_a_paid_feature(
     r = await m.post("/api/ask/card", json={"question": "Why did TCS fall today?"})
     b = r.json()
     assert r.status_code == 200 and b["code"] == "no_card"
-    assert "part of the combined plan" not in b["note"] and "FinLit AI answers it" in b["note"]
+    assert "are part of Gold and Platinum" not in b["note"] and "FinLit AI answers it" in b["note"]

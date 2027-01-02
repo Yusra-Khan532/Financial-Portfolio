@@ -24,9 +24,9 @@ def test_a_saved_screen_on_the_retired_score_reads_finlit_prism_and_says_what_it
     assert new["ranges"] == {"roe": {"min": 15}, "prism_final": {"min": 65.0, "max": None}}           # overall 70 → Prism 65 (Healthy); parts removed
     assert new["bands"] == ["strong", "healthy", "average", "weak"]                                  # Mixed → Average, Watch → Weak
     assert new["sort"] == "prism_final" and new["cols"] == ["prism_final", "pe"]
-    assert "FinLit IQ 70 or more → FinLit Prism score 65 or more (Healthy)" in was
+    assert "FinLit IQ 70 or more → Prism Fundamental 65 or more (Healthy)" in was
     assert any("Growth part 60 or more: removed" in w for w in was) and any("change since last quarter" in w for w in was)
-    assert "FinLit IQ rating Mixed → FinLit Prism rating Average" in was and "FinLit IQ rating Watch → FinLit Prism rating Weak" in was
+    assert "FinLit IQ rating Mixed → Prism Fundamental rating Average" in was and "FinLit IQ rating Watch → Prism Fundamental rating Weak" in was
     assert st["ranges"]["overall"] == {"min": 70}                                                    # pure: the input is not changed
     assert r.convert_state(new) == (new, [])                                                         # a second run changes nothing more
     assert r.convert_state({"ranges": {"overall": {"min": 78}}})[0]["ranges"]["prism_final"]["min"] == 80
@@ -49,9 +49,9 @@ def test_saved_screens_retired_ready_made_screens_are_removed_and_converted_ones
 
 def test_a_basket_query_is_rewritten_on_finlit_prism():
     q, was = r.convert_query("FinLit IQ > 70 AND ROE > 15")     # saved before PR D, "FinLit IQ" named the retired score
-    assert q == "Fundamental Prism score > 65 AND Return on equity > 15" and was == ["FinLit IQ above 70 → FinLit Prism score above 65 (Healthy)"]
-    assert r.convert_query("overall score >= 78")[0] == "Fundamental Prism score >= 80"
-    assert r.convert_query("overall between 60 and 75")[0] == "Fundamental Prism score >= 65 AND Fundamental Prism score <= 80"
+    assert q == "Prism Fundamental > 65 AND Return on equity > 15" and was == ["FinLit IQ above 70 → Prism Fundamental above 65 (Healthy)"]
+    assert r.convert_query("overall score >= 78")[0] == "Prism Fundamental >= 80"
+    assert r.convert_query("overall between 60 and 75")[0] == "Prism Fundamental >= 65 AND Prism Fundamental <= 80"
     q, was = r.convert_query("Growth score > 50 OR ROE > 20")    # a part of the retired score has no Prism twin: its condition goes
     assert q == "Return on equity > 20" and "removed" in was[0]
     assert r.convert_query("quality score > 60") == (None, ["“Quality (retired) > 60”: removed (FinLit Prism has no matching part)"])
@@ -65,7 +65,7 @@ def test_a_basket_query_is_rewritten_on_finlit_prism():
 
 def test_alerts_on_the_score_become_prism_alerts_and_alerts_on_its_parts_are_paused():
     a = r.convert_alert({"symbol": "TCS", "metric": "overall", "op": "above", "value": 70})
-    assert a["action"] == "prism" and a["value"] == 65 and a["was"] == "alert on TCS: FinLit IQ at or above 70 → FinLit Prism score at or above 65 (Healthy)"
+    assert a["action"] == "prism" and a["value"] == 65 and a["was"] == "alert on TCS: FinLit IQ at or above 70 → Prism Fundamental at or above 65 (Healthy)"
     assert r.convert_alert({"symbol": "TCS", "metric": "overall", "op": "above", "value": 78})["value"] == 80
     p = r.convert_alert({"symbol": "INFY", "metric": "pillar_quality", "op": "above", "value": 60})
     assert p["action"] == "pause" and "paused" in p["was"]
@@ -88,8 +88,8 @@ def test_typing_the_retired_name_in_the_query_builder_gets_a_clear_message_and_a
     assert not a.ok and ql.metrics_in(a.root) == ["overall"]                       # the levels differ: 70 on one is not 70 on the other
     (p,) = a.problems
     assert p.code == "plan_score" and "FinLit Prism is FinLit's only company score" in p.message and "FinLit IQ" not in p.message
-    assert p.fixes == [{"label": "Use Prism score", "start": 0, "end": 9, "text": "Prism score"}]
-    fixed = "Prism score" + "FinLit IQ > 70"[p.fixes[0]["end"]:]
+    assert p.fixes == [{"label": "Use Prism Fundamental", "start": 0, "end": 9, "text": "Prism Fundamental"}]
+    fixed = "Prism Fundamental" + "FinLit IQ > 70"[p.fixes[0]["end"]:]
     b = ql.analyze(fixed, "gold")
     assert b.ok and ql.metrics_in(b.root) == ["prism_final"]                       # one click and it runs on FinLit Prism
     assert [q.code for q in ql.analyze("Growth score > 70", "gold").problems] == ["plan_score"]          # a part: no twin, no fix
@@ -141,13 +141,13 @@ async def test_a_member_with_an_iq_screen_alert_and_label_alert_gets_prism_versi
     assert (await c.get("/api/me/state")).json()["screens"][0]["converted"] == got[0]["converted"]
 
     baskets = {b["name"]: b for b in (await c.get("/api/screener/baskets")).json()["baskets"]}
-    assert set(baskets) == {"Strong IQ"} and baskets["Strong IQ"]["query"] == "Fundamental Prism score > 80 AND Return on equity > 15"
+    assert set(baskets) == {"Strong IQ"} and baskets["Strong IQ"]["query"] == "Prism Fundamental > 80 AND Return on equity > 15"
     assert baskets["Strong IQ"]["status"] == "ok" and "scales differ" in baskets["Strong IQ"]["converted"]["text"]
 
     alerts = {a["id"]: a for a in (await c.get("/api/alerts")).json()["alerts"]}
     iq, part = alerts[str(a_iq)], alerts[str(a_part)]
-    assert iq["metric"] == "prism_final" and iq["value"] == 65 and iq["status"] == "active" and iq["label"] == "FinLit Prism score" and iq["met"] is None
-    assert "FinLit IQ at or above 70 → FinLit Prism score at or above 65 (Healthy)" in iq["converted"]["text"]
+    assert iq["metric"] == "prism_final" and iq["value"] == 65 and iq["status"] == "active" and iq["label"] == "Prism Fundamental" and iq["met"] is None
+    assert "FinLit IQ at or above 70 → Prism Fundamental at or above 65 (Healthy)" in iq["converted"]["text"]
     assert part["status"] == "paused" and part["metric"] == "pillar_quality" and "no matching part" in part["pausedReason"] and part["retired"] is True
     assert (await c.patch(f"/api/alerts/{a_part}", json={"status": "active"})).json()["detail"]["status"] == "retired_metric"   # kept paused
 
@@ -165,7 +165,7 @@ async def test_a_member_with_an_iq_screen_alert_and_label_alert_gets_prism_versi
     await r.convert_all(pool)
     assert len([x for x in (await c.get("/api/notifications")).json()["notifications"] if x["kind"] == "notice"]) == 1   # never a second notice
 
-    # the converted alert works: it learns its side first, then fires when the FinLit Prism score crosses 65
+    # the converted alert works: it learns its side first, then fires when the Prism Fundamental crosses 65
     async with pool.acquire() as conn:
         await _prism(conn, 60.0)
     await eng.evaluate(pool, app.state.mailer, "http://test", "daily")
@@ -176,7 +176,7 @@ async def test_a_member_with_an_iq_screen_alert_and_label_alert_gets_prism_versi
     await eng.evaluate(pool, app.state.mailer, "http://test", "daily")
     async with pool.acquire() as conn:
         title = await conn.fetchval("SELECT title FROM notifications WHERE alert_id = $1", a_iq)
-        assert title and "FinLit Prism score is now 71" in title
+        assert title and "Prism Fundamental is now 71" in title
         assert await conn.fetchval("SELECT count(*) FROM notifications WHERE alert_id = $1", a_part) == 0          # a paused alert never fires
     await c.aclose()
 

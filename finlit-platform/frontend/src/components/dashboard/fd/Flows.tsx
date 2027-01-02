@@ -12,6 +12,7 @@ import { chip, cr, dm, lastN, readout, runWords, scale, things, totals } from ".
 import { Things } from "./Sectors";
 import { FdInfo } from "./Kit";
 import { Waiting } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
+import { touchWords } from "../../../lib/touchWords";
 
 const cls = (v: number | null | undefined) => (v == null || v === 0 ? undefined : v > 0 ? "fd-up" : "fd-dn");
 const arrow = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "▲ " : "▼ ");
@@ -131,7 +132,7 @@ export function FlowsBody({ compact = false }: { compact?: boolean }) {
       </div>
       {bars.length > 0 && <>
         <p className="fd-fl-lg" aria-live="polite"><span><i className="fd-fl-fii" />FII</span><span><i className="fd-fl-dii" />DII</span>
-          {pick != null ? <b className="fd-fl-ro">{readout(bars[pick])}</b> : <span className="fd-fl-hint">₹ crore · hover a bar</span>}
+          {pick != null ? <b className="fd-fl-ro">{readout(bars[pick])}</b> : <span className="fd-fl-hint">{touchWords("₹ crore · hover a bar")}</span>}
           <span className="fd-seg fd-sm fd-fl-n" role="group" aria-label="Sessions">{([10, 30] as const).map((v) => <button key={v} type="button" aria-pressed={n === v} onClick={() => setN(v)}>{v} sessions</button>)}</span></p>
         <Bars bars={bars} pick={pick} onPick={setPick} h={h} />
         <p className="fd-fl-tot">Last {bars.length} sessions: <span className="fd-fl-nw">FII <b className={cls(t.fii)}>{cr(t.fii)}</b></span>{t.dii != null && <> · <span className="fd-fl-nw">DII <b className={cls(t.dii)}>{cr(t.dii)}</b></span></>}

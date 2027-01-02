@@ -135,3 +135,6 @@ export const indexLevelsQuery = (code: string) => ({
 export const useIndexLevels = (code: string) => useQuery<IndexLevels, ApiError>({ ...indexLevelsQuery(code), placeholderData: keepPreviousData });
 /** The closes only (oldest first). */
 export const useIndexCloses = (code: string) => useQuery<IndexLevels, ApiError, IndexLevelsRow[]>({ ...indexLevelsQuery(code), select: (r) => r.rows });
+
+/** The one note on India VIX, on the Dashboard and Markets today (task #660, 27 Dec 2026, A9). */
+export const VIX_NOTE = "India's fear gauge: expected Nifty swing over the next 30 days.";

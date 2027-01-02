@@ -107,6 +107,6 @@ describe("missing years between the shown ones are named (task #190 upgrade)", (
     open(stand as unknown as Financials);
     expect(screen.queryByText(/No .* figures for/)).toBeNull();          // standalone FY19..FY26 is consecutive
     fireEvent.click(btn("Consolidated")); await settle();
-    expect(screen.getByText("No consolidated figures for FY14 to FY24 in our data sources: the columns on either side are not consecutive years.")).toBeTruthy();
+    expect(screen.getAllByText("No consolidated figures for FY14 to FY24 in our data sources: the columns on either side are not consecutive years.").length).toBeGreaterThan(0);   // under each statement that has the gap
   });
 });

@@ -16,7 +16,7 @@ export function OwnMoves({ moves, q, sel, onQ }: { moves: Moves; q: number; sel:
   }, [words]);
   return (
     <section className="ow-card" aria-labelledby="ow-moves" ref={box}>
-      <div className="ow-sec-h"><h3 id="ow-moves" className="ow-h2">Who raised and who cut their stake<ChartHelp id="own-bought-sold" />{sel !== 0 && moves.note ? <NoteDot>{moves.note}</NoteDot> : null}</h3><span className="ow-small ow-muted">{sel === 0 ? `${moves.to}, no earlier filing to compare` : `${moves.from} → ${moves.to}`}</span></div>
+      <div className="ow-sec-h"><h3 id="ow-moves" className="ow-h2">Whose share went up or down<ChartHelp id="own-bought-sold" />{sel !== 0 && moves.note ? <NoteDot>{moves.note}</NoteDot> : null}</h3><span className="ow-small ow-muted">{sel === 0 ? `${moves.to}, no earlier filing to compare` : `${moves.from} → ${moves.to}`}</span></div>
       <div className="ow-seg" role="group" aria-label="Compare with">
         {CMP_OPTIONS.map((o) => <button key={o.q} type="button" aria-pressed={o.q === activeQ} disabled={sel - o.q < 0} aria-label={o.label} onClick={() => onQ(o.q)}><span className="ow-lg" aria-hidden="true">{o.label}</span><span className="ow-sh" aria-hidden="true">{o.short}</span></button>)}
       </div>

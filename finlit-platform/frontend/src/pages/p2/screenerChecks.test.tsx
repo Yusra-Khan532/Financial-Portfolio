@@ -96,7 +96,7 @@ describe("the chips (README (b))", () => {
     const th = [...table().querySelectorAll("thead tr.ssw-hd th")].filter((h) => h.querySelector(".p2-root"));
     expect(th).toHaveLength(3);
     for (const h of th) {
-      expect(h.querySelector(".p2-root .p2-new")!.textContent).toBe("New");
+      expect(h.querySelector(".p2-new")).toBeNull();   // task #660 (C10): its 14 days are over
       expect(h.querySelector(".p2-root button.info")!.getAttribute("aria-label")).toMatch(/^What is (Piotroski F|Beneish M|Altman Z)-score\?$/);   // task #660 T (08-d2): the shared (i)
     }
     fireEvent.click(th[2].querySelector("button")!);

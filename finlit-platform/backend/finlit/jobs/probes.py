@@ -9,13 +9,15 @@ BEHIND_SHARE = 0.02      # more than 2% of the reports behind the newest session
 
 def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
     async def technicals() -> Optional[bool]:
-        from ..prism_technical import current_target
+        from ..prism_technical import current_target, no_newer
         target = await current_target(store.redis, datetime.now(timezone.utc))
         async with store.pool.acquire() as conn:
             total = await conn.fetchval("SELECT count(DISTINCT symbol) FROM prism_reports")
-            behind = await conn.fetchval("SELECT count(*) FROM (SELECT symbol, min(COALESCE(card->>'technicalBarDate', report #>> '{technicalAssessment,asOf}')) AS bar "
+            behind = await conn.fetch("SELECT symbol FROM (SELECT symbol, min(COALESCE(card->>'technicalBarDate', report #>> '{technicalAssessment,asOf}')) AS bar "
                                          "FROM prism_reports GROUP BY symbol) t WHERE bar IS NULL OR bar < $1", target.isoformat())
-        return bool(total) and behind / total > BEHIND_SHARE
+        # the companies already asked for this session, with nothing newer, are no work (about a fifth of the reports: with them it was always true)
+        asked = await no_newer(store.redis, [r["symbol"] for r in behind], target)
+        return bool(total) and (len(behind) - len(asked)) / total > BEHIND_SHARE
 
     async def prism() -> Optional[bool]:
         from .. import prism as prism_mod

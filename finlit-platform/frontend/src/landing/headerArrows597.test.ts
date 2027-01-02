@@ -16,7 +16,7 @@ describe("task #597 / #651: no arrows beside the six marked header menus, the la
   });
   it("the header draws the arrow only where the data asks, and every menu keeps aria-haspopup", () => {
     const hdr = readFileSync(join(__dirname, "..", "components", "header", "SiteHeader.tsx"), "utf8");
-    expect(hdr).toContain('{m.label}{m.arrow && <HIcon name="chevron" size={16} className="flh-chev" />}');
+    expect(hdr).toContain('{x.arrow && <HIcon name="chevron" size={16} className="flh-chev" />}');
     expect(hdr).toContain('aria-haspopup="true"');
   });
   it("the landing page keeps no separate rule hiding header arrows", () => {

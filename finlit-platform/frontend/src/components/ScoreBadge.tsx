@@ -71,7 +71,7 @@ function Badge({ model, parts, of100, provisional, size = "md", className, after
 
 /** FinLit Prism's score badge: "58 Average", "81 Strong", "57 /100 Average" with room; `one`: "58.4 /100 Average" (the company report's header). */
 export function PrismBadge({ score, label, title, one = false, dp1 = false, ...rest }: Common & { title?: string | null; one?: boolean; /** task #659: one decimal, the word from the shown number */ dp1?: boolean }) {
-  return <Badge model="FinLit Prism" parts={dp1 ? prismBadgeParts1(score) : prismBadgeParts(score, label, one)} title={title} {...rest} />;
+  return <Badge model="Prism Fundamental" parts={dp1 ? prismBadgeParts1(score) : prismBadgeParts(score, label, one)} title={title} {...rest} />;
 }
 
 /** The Mutual Fund Score's badge: "72 Strong", "60 Average". */

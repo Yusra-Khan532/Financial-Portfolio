@@ -9,7 +9,7 @@ import {
   CATEGORY_TERM, COL_BY, RANGES, RANGE_LABEL, day, fallReading, move, pct, premiumReading, rangePosition, rangeReading, rupee, summaryOfSeries, traded, useEtf, useTray, volReading,
   MAX_COMPARE, type EtfDetail, type RangeKey,
 } from "../lib/etf";
-import { MINUS, nf } from "../lib/format";
+import { MINUS, fmtDate, nf } from "../lib/format";
 import { Blank, DataNote, ErrorState, GlossInfo, Skeleton, Tone } from "./common";
 import { EtfChart } from "./EtfChart";
 import { EtfHoldings } from "./Holdings";
@@ -193,7 +193,7 @@ export function EtfDetailPage() {
         <div className="card etf-sec" id="h-facts">
           <dl className="etf-facts">{d.facts.map((f) => (
             <div key={f.label}><dt>{f.label}{f.source && <small> ({f.source})</small>}</dt>
-              <dd>{f.unit === "INR" ? <>{traded(Number(f.value))} <GlossInfo name="Traded value (turnover)" fallback={COL_BY.turnover.help} /></> : String(f.value)}{f.note && <small className="faint"> {f.note}</small>}</dd></div>))}</dl>
+              <dd>{f.unit === "INR" ? <>{traded(Number(f.value))} <GlossInfo name="Traded value (turnover)" fallback={COL_BY.turnover.help} /></> : /^\d{4}-\d\d-\d\d$/.test(String(f.value)) ? fmtDate(String(f.value)) : String(f.value)}{f.note && <small className="faint"> {f.note}</small>}</dd></div>))}</dl>
         </div>
         <DataNote asOf={d.asOf} updatedAt={d.updatedAt} source={d.source} fold />   {/* tasks #593 / #627: the Disclaimer drop-down, as on every page */}
       </section>

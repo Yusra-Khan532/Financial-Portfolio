@@ -272,6 +272,25 @@ def dhan_window(now: Optional[datetime] = None) -> bool:
     return t.weekday() < 5 and SESSION[0] <= t.time() <= (dtime(15, 40))
 
 
+# Since 7 Dec 2026 the official close of the F&O shares comes from a closing auction (15:30 to 15:40, matched by 15:45; task #960): a level read before 15:50
+# can be from before its result, so it is never kept as the day's closing level
+FINAL_FROM = dtime(15, 50)
+CLOSING_UNTIL = dtime(23, 0)     # a closing reading that is still missing is tried again until then
+
+
+def is_close_reading(q: Dict[str, dict], now: datetime) -> bool:
+    """Are these levels, read now, the day's closing ones? Only once the closing auction is over. Pure."""
+    return bool(q) and now.astimezone(IST).time() >= FINAL_FROM
+
+
+def closing_due(dh: Optional[Dict[str, Any]], now: datetime) -> bool:
+    """Task #660 (O1): the day's closing levels are still to be read: it is a weekday evening and the saved copy holds no closing reading of today
+    (read from FINAL_FROM on, once the closing auction is over). A day the exchange is shut asks nothing."""
+    t, day = now.astimezone(IST), now.astimezone(IST).date().isoformat()
+    return (t.weekday() < 5 and FINAL_FROM <= t.time() <= CLOSING_UNTIL and (dh or {}).get("closed") != day
+            and ((dh or {}).get("final") or {}).get("d") != day)
+
+
 def exchange_of(code: str) -> str:
     return "BSE" if code.startswith("SNSX") else "NSE"
 
@@ -615,6 +634,8 @@ def readings(raw: Dict[Tuple[str, str], dict], ids: Dict[str, str], probe: Optio
     today = now.date().isoformat()
     held = {x["code"]: x for x in (feed or {}).get("items") or []}
     session = last_session((feed or {}).get("items") or [], now.date())   # a FinEdge row older than this is not the previous close
+    kept = (prev or {}).get("final") or {}                                # Dhan's closing levels of the last session, for a row FinEdge has not filed yet (O1)
+    kq = (kept.get("q") or {}) if session and kept.get("d") == session.isoformat() else {}
     last = (prev or {}).get("q") or {} if str((prev or {}).get("t") or "")[:10] == today else {}
     p = to_quote(raw.get(("NSE_EQ", str(probe))) or {}) if probe else {}
     trading = bool(p.get("asOf")) and p["asOf"][:10] == today
@@ -638,7 +659,7 @@ def readings(raw: Dict[Tuple[str, str], dict], ids: Dict[str, str], probe: Optio
             skipped.setdefault(why, []).append(code)
             continue
         pts, pct = q["change"], q["changePct"]
-        base = stored_prev(row, now.date(), session)
+        base = stored_prev(row, now.date(), session) or (kq.get(code) or {}).get("close")
         if base and (not q.get("previousClose") or abs(q["previousClose"] / base - 1) > PREV_TOL):
             # Dhan's previous close for a BSE index is, after the bell, often the day's own close (seen 16 Dec 2026: Sensex at 83,536.51
             # shown as -0.81 points, -0.00%, against an official 84,459.91 the day before), or missing: the move is worked out from the
@@ -661,6 +682,8 @@ async def _fetch_dhan(app) -> Dict[str, Any]:
     redis = app.state.store.redis
     try:
         prev = read_saved(raw)["v"] if (raw := await redis.get(DHAN_KEY)) else None
+        if (prev or {}).get("final"):
+            out["final"] = prev["final"]                              # the last closing levels stay until the next ones are read (O1)
         if (prev or {}).get("closed") == now.date().isoformat():
             return prev                                               # the exchange is shut today: no more calls until tomorrow
         dc, m = _dhan(app), await _dhan_ids(app)
@@ -677,6 +700,8 @@ async def _fetch_dhan(app) -> Dict[str, Any]:
         return {**out, "error": type(e).__name__}
     out["q"] = readings(got, m["ids"], m["probe"], feed, prev, now)
     p = to_quote(got.get(("NSE_EQ", str(m["probe"]))) or {}) if m["probe"] else {}
+    if is_close_reading(out["q"], now):
+        out["final"] = {"d": out["t"][:10], "q": out["q"]}
     if not out["q"] and p.get("asOf") and p["asOf"][:10] < out["t"][:10] and now.time() >= dtime(9, 30):
         out["closed"] = out["t"][:10]                                 # nothing traded by 09:30: a weekday holiday
     return out
@@ -690,12 +715,18 @@ def overlay(feed: Dict[str, Any], dh: Optional[Dict[str, Any]], now: datetime) -
     final = bool(dh) and dh["t"][:10] == now.date().isoformat() and datetime.fromisoformat(dh["t"]).time() >= SESSION[1] and not session_open(now)
     fresh = dh and ((session_open(now) and (now - datetime.fromisoformat(dh["t"])).total_seconds() <= DHAN_MAX_AGE) or final)
     q = (dh.get("q") or {}) if fresh else {}
+    # Task #660 (O1, 28 Dec 2026): FinEdge files the BSE indices days late (Sensex of 23 Dec on 29 Dec), and Dhan's closing levels were dropped at midnight.
+    # They now stay until the next ones, for each index whose FinEdge row is older than they are; a row of the same day is FinEdge's own official one.
+    kept = (dh or {}).get("final") or {}
+    kq = (kept.get("q") or {}) if kept.get("d") else {}
     items = []
     for x in feed["items"]:
-        r = q.get(x["code"])
+        r, src = q.get(x["code"]), "dhan"
+        if not r and str(x.get("date") or "") < str(kept.get("d") or ""):
+            r, src = kq.get(x["code"]), "close"                       # never "dhan": the pages call that live while the market is open
         if r:
             items.append({**x, "close": r["close"], "points": r["points"], "changePct": r["changePct"], "open": r["open"], "high": r["high"],
-                          "low": r["low"], "date": r["date"], "time": r["time"], "valDate": x["date"], "source": "dhan"})
+                          "low": r["low"], "date": r["date"], "time": r["time"], "valDate": x["date"], "source": src})
         else:
             items.append({**x, "time": None, "valDate": x["date"], "source": "finedge"})
     live = [x for x in items if x["code"] in feed["key"] and x["source"] == "dhan"]
@@ -709,7 +740,9 @@ def close_of(feed: Optional[Dict[str, Any]], dh: Optional[Dict[str, Any]], code:
     if not row:
         return None
     if day < now.date():
-        return stored_prev(row, now.date(), day)
+        kept = (dh or {}).get("final") or {}
+        late = ((kept.get("q") or {}).get(code) or {}).get("close") if kept.get("d") == day.isoformat() else None
+        return stored_prev(row, now.date(), day) or late              # FinEdge's own close first; Dhan's closing level when FinEdge has not filed it
     if session_open(now):
         return None                                                   # today's level is not a close yet
     top = next(x for x in overlay({**(feed or {}), "items": [row], "key": []}, dh, now)["items"])
@@ -746,6 +779,8 @@ async def indices(request: Request) -> Response:
                 dh = read_saved(raw)["v"] if raw else None
             except Exception:
                 dh = None
+            if closing_due(dh, datetime.now(IST)):                    # O1: the closing levels are not read yet
+                dh = await _cached(app, DHAN_KEY, DHAN_FRESH, lambda: _fetch_dhan(app), wait=False)
     return Response(json.dumps({**overlay(data, dh, datetime.now(IST)), "marketOpen": session_open()}), media_type="application/json",
                     headers={"Cache-Control": "public, max-age=30"})
 

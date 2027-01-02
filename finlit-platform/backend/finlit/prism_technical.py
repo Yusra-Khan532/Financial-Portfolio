@@ -27,7 +27,7 @@ import json
 import logging
 import statistics
 import time
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time as clock_time, timedelta, timezone
 from types import SimpleNamespace
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -47,7 +47,12 @@ SUB = "prism:technical"                  # the subject of the gateway token the 
 TARGET_KEY = "prism:tech:target"         # {"expected": day, "target": day, "at": epoch}: what the last run found to be the newest completed session
 NONEW_PREFIX = "prism:tech:nonew:"       # + symbol: Dhan holds nothing newer than the stored bar for it (suspended, or no session yet): do not ask again soon
 TRY_PREFIX = "prism:tech:try:"           # + symbol: a refresh of this company was started lately (the page-open refresh is rate limited by this)
-NONEW_SECONDS = 20 * 3600
+# 2 Jan 2027: the mark says which session it answers for and holds for that session only. It used to hold for 20 hours whatever the session: about 930
+# companies asked before the evening's candles were out were left out of the evening run (it ended "ok" in 11 s), and the marks of about 1,170 companies
+# that had not traded ran out overnight, so they counted as "behind" again and the bell said "Technical views stale" (1,686 of 5,879 reports).
+NONEW_FINAL_HOUR = 22                    # IST, on the session's own day: from here "nothing newer" is the final answer for that session
+NONEW_FINAL_SECONDS = 5 * 86400          # a final mark outlives a long weekend; the next session makes it void, not the clock
+NONEW_EARLY_SECONDS = 2 * 3600           # asked before then, or while Dhan was not answering: asked again soon
 TRY_SECONDS = 1800
 REFRESHING_SECONDS = 150                 # the page keeps asking again for this long after a refresh started
 TARGET_SECONDS = 36 * 3600
@@ -81,6 +86,25 @@ PAGE_REFRESH_SLOTS = 2                   # page-open refreshes at once, in this 
 _page_tasks: "set[asyncio.Task]" = set()
 
 STATEMENTS = ("consolidated", "standalone")
+
+
+# ------------------------------------------------------------------------------------------------ "nothing newer" marks
+async def mark_no_newer(redis, symbol: str, session: date, now: datetime, sure: bool = True) -> None:
+    """Dhan was asked for `session` and holds nothing newer for this company. `sure` False: the answer may be an outage, so it is asked again soon."""
+    final = sure and now.astimezone(IST) >= datetime.combine(session, clock_time(NONEW_FINAL_HOUR), IST)
+    await redis.set(NONEW_PREFIX + symbol, session.isoformat(), ex=NONEW_FINAL_SECONDS if final else NONEW_EARLY_SECONDS)
+
+
+async def no_newer(redis, symbols: List[str], session: date) -> List[str]:
+    """Those of `symbols` already asked for `session` (or a later one), with nothing newer to fetch. A mark for an earlier session does not count."""
+    out: List[str] = []
+    for i in range(0, len(symbols), 500):
+        part = symbols[i:i + 500]
+        for symbol, value in zip(part, await redis.mget([NONEW_PREFIX + s for s in part])):
+            value = value.decode() if isinstance(value, bytes) else value
+            if value and value[:4].isdigit() and value >= session.isoformat():      # "no_candles": a mark from before 2 Jan 2027, void
+                out.append(symbol)
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ what a stored row holds
@@ -213,7 +237,8 @@ async def refresh_symbol(app, symbol: str, now: datetime, target: Optional[date]
             log.warning("technical refresh: candles for %s not fetched: %s", symbol, type(exc).__name__)
             return Outcome.FAILED, "candles_error"
         if not candles or "stock" not in candles:
-            await store.redis.set(NONEW_PREFIX + symbol, "no_candles", ex=NONEW_SECONDS)     # nothing to fetch for it today: the next run does not start on it again
+            # nothing to fetch for it for this session: the next run does not start on it again
+            await mark_no_newer(store.redis, symbol, target or expected_session(now), now, sure=not await is_down(store.redis))
             return Outcome.UNAVAILABLE, "no_candles"
         try:        # the same fresh candles feed the chart-pattern scans, which otherwise wait for a full report rebuild (task #64, C6)
             from .presets import candles as pattern_candles
@@ -223,7 +248,7 @@ async def refresh_symbol(app, symbol: str, now: datetime, target: Optional[date]
         stored_bar = min((bar_date(_json(r["report"]), r["card"] and _json(r["card"])) or "0000-00-00") for r in rows)
         gap = any(not isinstance(((_json(r["report"]).get("technicalAssessment") or {}).get("longTerm") or {}).get("score"), (int, float)) for r in rows)   # no long-term score stored: recalculate even on the same bar
         if target is not None and not gap and not force and candles["stock"]["candles"][-1][0] <= stored_bar and stored_bar != "0000-00-00":
-            await store.redis.set(NONEW_PREFIX + symbol, stored_bar, ex=NONEW_SECONDS)       # Dhan has nothing newer for it: not asked again until tomorrow
+            await mark_no_newer(store.redis, symbol, target, now)       # Dhan has nothing newer for it: not asked again for this session
             return Outcome.SKIPPED, "no_new_bar"
         r = await _post(app, {"suppliedCandles": candles, "sharesCr": shares, "priority": "background"})
         if r is None or r.status_code != 200:
@@ -257,8 +282,8 @@ async def refresh_symbol(app, symbol: str, now: datetime, target: Optional[date]
         for statement, card, rating in recorded:            # today's views and the rating in force for the score chart (after the transaction: a failure there cannot undo the refresh)
             await prism.record_technical(store.pool, symbol, statement, card, rating)
         if not ready:
-            if gap:      # still no long-term score with today's candles: not asked again until tomorrow
-                await store.redis.set(NONEW_PREFIX + symbol, stored_bar, ex=NONEW_SECONDS)
+            if gap:      # still no long-term score with this session's candles: not asked again for it
+                await mark_no_newer(store.redis, symbol, target or expected_session(now), now)
             return Outcome.WITHHELD, withheld_reason(assessment)
         return (Outcome.UPDATED, "ok") if updated else (Outcome.SKIPPED, "no_report")
     except Exception as exc:        # one company must never stop the run
@@ -302,6 +327,7 @@ async def refresh(store, settings, *, limit: int = 2500, max_minutes: float = 45
         try:
             async for key in redis.scan_iter(match=NONEW_PREFIX + "*", count=200):
                 skip.append((key.decode() if isinstance(key, bytes) else key).rsplit(":", 1)[1])
+            skip = await no_newer(redis, skip, target)
         except Exception:
             skip = []
         todo = prism.in_shard(await pending(store, target, limit, [] if force else skip, force=force, symbols=symbols), shard)
@@ -410,7 +436,9 @@ async def refresh_on_open(app, symbol: str, state: Dict[str, Any]) -> bool:
         earlier = await redis.get(TRY_PREFIX + symbol)
         if earlier:                                      # started lately: still "refreshing" for a couple of minutes (the page asks again), never started twice
             return time.time() - float(earlier) < REFRESHING_SECONDS
-        if len(_page_tasks) >= PAGE_REFRESH_SLOTS or await is_down(redis) or await redis.exists(NONEW_PREFIX + symbol):
+        if len(_page_tasks) >= PAGE_REFRESH_SLOTS or await is_down(redis):
+            return False
+        if await no_newer(redis, [symbol], await current_target(redis)):
             return False
         if not await redis.set(TRY_PREFIX + symbol, str(time.time()), nx=True, ex=TRY_SECONDS):
             return False

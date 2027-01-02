@@ -44,7 +44,7 @@ import { PrismAiSummary, cardSummary } from "./PrismAiSummary";
 const R = { final: 58.1, label: "AVERAGE", status: "RATED", parts: { fundamental: 58, valuation: 35, quality: 79, risk: 86 }, confidence: 1 } as never;
 const PARTS = [
   { key: "fundamental", name: "Growth & Profitability", color: "", value: 58 }, { key: "valuation", name: "Valuation", color: "", value: 34.6 },
-  { key: "quality", name: "Quality", color: "", value: 79 }, { key: "risk", name: "Risk", color: "", value: 86 },
+  { key: "quality", name: "Quality", color: "", value: 79 }, { key: "risk", name: "Safety index", color: "", value: 86 },
 ];
 const hz = (score: number | null, rating: string) => ({ score, rating, status: "ready", horizon: null, availableCount: 1, requiredCount: 1, stageCapped: false, provisional: false, provisionalNote: null, uncappedScore: null, divisor: null, factors: [] });
 const TECH = { shortTerm: hz(38, "UPTREND"), longTerm: hz(-32, "DOWNTREND"), verdict: { label: null, tone: null } } as unknown as TechAssessment;
@@ -59,14 +59,14 @@ describe("AI summary under the FinLit Prism cards (task #228)", () => {
     const ps = cardSummary("Reliance Industries Ltd", R, PARTS, TECH);
     expect(ps.map((p) => [p.head, p.fig, p.band, p.tone, p.group])).toEqual([
       ["Overall", "58.1", "Average · Rated", "mixed", "score"],
-      ["Quality", "79", "Healthy", "good", "score"], ["Risk", "86", "Strong", "good", "score"],
+      ["Quality", "79", "Healthy", "good", "score"], ["Safety index", "86", "Strong", "good", "score"],
       ["Growth & Profitability", "58", "Average", "mixed", "score"], ["Valuation", "34.6", "Poor", "weak", "score"],
       ["Short-term trend", "+38", "Uptrend", "good", "price"], ["Long-term trend", "−32", "Downtrend", "weak", "price"],
       ["Alignment", undefined, "Bounce in a downtrend", "mixed", "price"],
     ]);
     expect(ps.map((p) => p.text)).toEqual([
       "Reliance Industries Ltd's business and finances read as mixed: some parts are sound while others weigh on it.",
-      "Borrowing is under control, interest is well covered and profits are backed by cash.",
+      "Borrowing is under control, interest is well covered and returns are sound.",
       "The share price has moved calmly, with smaller falls, ample trading and few pledged shares.",
       "Sales and profit growth and margins are middling.",
       "The share price looks high against its earnings and its own history.",
@@ -75,8 +75,8 @@ describe("AI summary under the FinLit Prism cards (task #228)", () => {
       "Price has risen in recent weeks, but the longer trend is still down.",
     ]);
     // rule 2: the range, the direction and what it is measured against; Risk's direction is said, never assumed
-    expect(ps[0].more).toMatch(/0 to 100 .*Strong 80 and above.*Poor below 35; higher is better \(a higher Risk score means lower risk\)/);
-    expect(ps.find((p) => p.head === "Risk")!.more).toMatch(/Why it matters: a higher Risk score means lower risk/);
+    expect(ps[0].more).toMatch(/0 to 100 .*Strong 80 and above.*Poor below 35; higher is better \(a higher Safety index means lower risk\)/);
+    expect(ps.find((p) => p.head === "Safety index")!.more).toMatch(/Why it matters: a higher Safety index means lower risk/);
     expect(ps.find((p) => p.head === "Valuation")!.more).toMatch(/Measures the share price against earnings.*not the health of the business/);
     expect(ps.find((p) => p.head === "Short-term trend")!.more).toMatch(/−100 to \+100.*Uptrend \+20 up to \+50.*not the business/);
     const all = ps.map((p) => [p.head, p.text, p.band, p.more].join(" ")).join(" ");
@@ -89,47 +89,47 @@ describe("AI summary under the FinLit Prism cards (task #228)", () => {
     for (const [v, band, tone] of [[80, "Strong", "good"], [79.9, "Healthy", "good"], [65, "Healthy", "good"], [64.9, "Average", "mixed"], [50, "Average", "mixed"],
       [49.9, "Weak", "weak"], [35, "Weak", "weak"], [34.9, "Poor", "weak"]] as const) {
       const ps = cardSummary("X", { ...(R as object), label: "STRONG", status: "PROVISIONAL" } as never, PARTS.map((p) => ({ ...p, value: v })), null);
-      expect(ps[0]).toMatchObject({ head: "Overall", band: "Strong · Provisional", text: "X's business and finances read as strong: most of what FinLit Prism measures is sound. A first view: some of the data it needs is missing." });
+      expect(ps[0]).toMatchObject({ head: "Overall", band: "Strong · Provisional", text: "X's business and finances read as strong: most of what Prism Fundamental measures is sound. A first view: some of the data it needs is missing." });
       expect(ps.slice(1).map((p) => [p.band, p.tone])).toEqual(Array(4).fill([band, tone]));
       expect(ps).toHaveLength(5);                                                // the overall pointer and one for each part, no trends without a view
     }
     const nr = cardSummary("X", { final: null, label: "NOT RATED", status: "NOT RATED", parts: {} } as never, PARTS.map((p) => ({ ...p, value: null })), null);
-    expect(nr).toEqual([{ head: "Overall", band: "Cannot be interpreted", tone: "na", group: "score", text: "X has no Prism score at the moment: too little of the data it needs is available." }]);
+    expect(nr).toEqual([{ head: "Overall", band: "Cannot be interpreted", tone: "na", group: "score", text: "X is not rated on Prism Fundamental at the moment: too little of the data it needs is available." }]);
     const gap = cardSummary("X", R, [...PARTS.slice(0, 3), { ...PARTS[3], value: null }], { ...TECH, shortTerm: hz(null, "") } as never);
-    expect(gap.find((p) => p.head === "Risk")).toMatchObject({ band: "Cannot be interpreted", tone: "na" });
-    expect(gap.find((p) => p.head === "Risk")!.fig).toBeUndefined();          // no figure is made up for a part without a score
+    expect(gap.find((p) => p.head === "Safety index")).toMatchObject({ band: "Cannot be interpreted", tone: "na" });
+    expect(gap.find((p) => p.head === "Safety index")!.fig).toBeUndefined();          // no figure is made up for a part without a score
     expect(gap.find((p) => p.head === "Short-term trend")).toMatchObject({ band: "Cannot be interpreted", text: "No score: a required price signal is missing." });
     expect(gap.find((p) => p.head === "Alignment")).toMatchObject({ band: "Cannot be interpreted", text: "It needs both trend scores." });
   });
 
-  it("task #382: the method's own reason under a sound or weak part, a profit streak as growth quarters out of those judged", () => {
+  it("task #382: the method's own reason under a sound or weak part", () => {
     const review = { parts: [
-      { key: "fundamental", name: "G", cons: [{ metric: "PROFIT_STREAK", label: "Profit streak", valueText: "1 growth quarters", summary: "Weighs on the assessment. 1 growth quarters across 10 comparable quarters. Loss-making quarters do not count as growth quarters." }] },
+      { key: "fundamental", name: "G", cons: [{ metric: "MARGIN_CHANGE", label: "Margin change", valueText: "−2.10 pp", summary: "Operating margins weakened. Something else." }] },
       { key: "quality", name: "Q", pros: [{ metric: "ROE", label: "ROE", valueText: "21.40%", summary: "Returns on equity are strong. Something else." }] },
       { key: "valuation", name: "V", cons: [{ metric: "PE_VS_HISTORY", label: "P/E vs own history", valueText: "48.20x", summary: "P/E is relatively high against the company's own history." }] }] };
     const ps = cardSummary("X", R, [{ ...PARTS[0], value: 40 }, ...PARTS.slice(1)], null, review as never);
-    expect(ps.find((p) => p.head === "Growth & Profitability")!.reason).toBe("Profit streak: growth in 1 of 10 quarters judged, each against the same quarter a year before; loss-making quarters do not count.");
+    expect(ps.find((p) => p.head === "Growth & Profitability")!.reason).toBe("Margin change (−2.10 pp): Operating margins weakened.");
     expect(ps.find((p) => p.head === "Quality")!.reason).toBe("ROE (21.40%): Returns on equity are strong.");
-    expect(ps.find((p) => p.head === "Valuation")!.reason).toBe("P/E vs own history (48.20x): P/E is relatively high against the company's own history.");
-    expect(ps.find((p) => p.head === "Risk")!.reason).toBeUndefined();         // no reason in the report: none made up
+    expect(ps.find((p) => p.head === "Valuation")!.reason).toBe("P/E vs own history (48.20×): P/E is relatively high against the company's own history.");
+    expect(ps.find((p) => p.head === "Safety index")!.reason).toBeUndefined();         // no reason in the report: none made up
   });
 
   it("draws each figure in bold with its band, the meaning below, an (i) that opens the detail, and the business apart from the price", () => {
     show();
     fireEvent.click(screen.getByRole("button", { name: /^Summarise$/ }));
     const box = screen.getByRole("region", { name: /summary of FinLit Prism for Reliance/ });
-    expect([...box.querySelectorAll(".pai2-g")].map((g) => g.textContent)).toEqual(["Business and finances: the FinLit Prism score", "Share price trend: the price, not the business"]);
+    expect([...box.querySelectorAll(".pai2-g")].map((g) => g.textContent)).toEqual(["Business and finances: Prism Fundamental", "Share price trend: the price, not the business"]);
     const items = box.querySelectorAll("ul.pai2-list > li.pai2-p");
     expect(items).toHaveLength(8);
-    expect([...box.querySelectorAll(".pai2-h > b")].map((b) => b.textContent)).toEqual(["Overall 58.1", "Quality 79", "Risk 86", "Growth & Profitability 58",
+    expect([...box.querySelectorAll(".pai2-h > b")].map((b) => b.textContent)).toEqual(["Overall 58.1", "Quality 79", "Safety index 86", "Growth & Profitability 58",
       "Valuation 34.6", "Short-term trend +38", "Long-term trend −32", "Alignment"]);
     expect(items[4].getAttribute("data-tone")).toBe("weak");
     expect(items[4].querySelector(".pai2-band")!.textContent).toBe("Poor");
-    const i = screen.getByRole("button", { name: "What Risk means" });
+    const i = screen.getByRole("button", { name: "What Safety index means" });
     expect(i.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(i);
     expect(i.getAttribute("aria-expanded")).toBe("true");
-    expect(items[2].querySelector(".pai2-more")!.textContent).toMatch(/a higher Risk score means lower risk/);
+    expect(items[2].querySelector(".pai2-more")!.textContent).toMatch(/a higher Safety index means lower risk/);
     expect([...box.querySelectorAll(".pai2-m b")].map((b) => b.textContent)).toEqual(["read as mixed"]);
   });
 

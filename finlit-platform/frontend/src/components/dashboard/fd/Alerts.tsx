@@ -184,7 +184,7 @@ export function AlertsBody({ d, h }: { d: AlertsData; h: Held }) {
           <span className="fd-seg fd-sm" role="group" aria-label="Order">{([["held", "Biggest holding"], ["new", "Newest"]] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={order === k} onClick={() => setOrder(k)}>{l}</button>)}</span></span>
       </div>
       {!d.ready ? <Waiting className="fd-wnone">Loading your alerts…</Waiting> : d.failed ? <p className="fd-wnone">Your triggered alerts could not be loaded. <RetryButton /></p>
-        : !list.length ? <p className="fd-empty fd-aempty"><Icon name="bell" size={16} />{f === "mine" ? "None set by you has triggered yet. An alert can watch a price, a FinLit Prism score, a results date or a new filing." : "No alert has triggered yet."} {f === "mine" || !d.own ? <Link to="/alerts">Create one</Link> : null}</p> : <>
+        : !list.length ? <p className="fd-empty fd-aempty"><Icon name="bell" size={16} />{f === "mine" ? "None set by you has triggered yet. An alert can watch a price, a Prism Fundamental score, a results date or a new filing." : "No alert has triggered yet."} {f === "mine" || !d.own ? <Link to="/alerts">Create one</Link> : null}</p> : <>
           <div className="fd-tbl fd-atb"><table aria-label="Your alerts">
             <thead><tr><th scope="col" className="l">Type</th><th scope="col" className="l">Stock</th><th scope="col" className="l">What happened</th><th scope="col" className="fd-hs">What you hold</th><th scope="col">Date</th><th scope="col"><span className="fd-sr">Open</span></th></tr></thead>
             <tbody>{list.slice(0, SHOW).map((g) => (

@@ -507,3 +507,49 @@ async def test_a_whole_history_or_a_failing_dhan_leaves_finedges_rows(monkeypatc
     b = (await c.get("/api/indices/SNSXSENSEX/history")).json()
     await settle()
     assert b["filled"] == 0 and len(b["rows"]) == 300 and len(fake.daily_asked) == 1                     # the failure is saved: not asked again at once
+
+
+def _late_feed():
+    r = {"points": 1.0, "changePct": 1.0, "open": 99.0, "high": 101.0, "low": 98.0}
+    return {"key": ["NIF50", "SNSXSENSEX"], "asOf": "2026-12-28", "items": [
+        {**r, "code": "NIF50", "name": "NIFTY 50", "exchange": "NSE", "close": 25390.65, "date": "2026-12-28"},
+        {**r, "code": "SNSXSENSEX", "name": "BSE SENSEX", "exchange": "BSE", "close": 82965.33, "date": "2026-12-23"}]}
+
+
+def test_660_o1_the_closing_level_of_an_index_filed_late_stays_after_midnight_and_is_never_called_live():
+    q = {c: {"close": v, "points": 5.0, "changePct": 0.1, "open": v, "high": v, "low": v, "time": "2026-12-28T15:52:00+05:30", "date": "2026-12-28"}
+         for c, v in (("NIF50", 25391.0), ("SNSXSENSEX", 83400.5))}
+    dh = {"t": "2026-12-28T15:52:00+05:30", "q": q, "final": {"d": "2026-12-28", "q": q}}
+    for now in (datetime(2026, 12, 29, 2, 0, tzinfo=IST), datetime(2026, 12, 29, 9, 20, tzinfo=IST)):
+        nif, sen = indices.overlay(_late_feed(), dh, now)["items"]
+        assert (nif["close"], nif["source"]) == (25390.65, "finedge")                    # FinEdge has filed that day: its official close stands
+        assert (sen["close"], sen["date"], sen["source"], sen["valDate"]) == (83400.5, "2026-12-28", "close", "2026-12-23")
+        assert indices.close_of(_late_feed(), dh, "SNSXSENSEX", datetime(2026, 12, 28).date(), now) == 83400.5
+    plain = indices.overlay(_late_feed(), {"t": dh["t"], "q": q}, datetime(2026, 12, 29, 2, 0, tzinfo=IST))["items"][1]
+    assert (plain["close"], plain["date"]) == (82965.33, "2026-12-23")                    # nothing kept: the old close under its own date
+
+
+def test_660_o1_the_closing_levels_are_asked_for_again_in_the_evening_only_until_they_are_held():
+    at = lambda h, m=0, d=28: datetime(2026, 12, d, h, m, tzinfo=IST)
+    old = {"t": "2026-12-28T15:20:00+05:30", "q": {}, "final": {"d": "2026-12-24", "q": {}}}
+    assert indices.closing_due(old, at(18)) and indices.closing_due(None, at(18))
+    assert not indices.closing_due({**old, "final": {"d": "2026-12-28", "q": {}}}, at(18))
+    assert not indices.closing_due({**old, "closed": "2026-12-28"}, at(18))               # the exchange was shut
+    assert not indices.closing_due(old, at(15, 45)) and indices.closing_due(old, at(15, 50))   # the closing auction is over first (task #960)
+    assert not indices.closing_due(old, at(12)) and not indices.closing_due(old, at(23, 30)) and not indices.closing_due(old, at(18, d=27))
+
+
+def test_660_o1_the_next_mornings_move_is_worked_out_from_the_kept_close():
+    q = {"SNSXSENSEX": {"close": 83400.0}}
+    got = {("IDX_I", "51"): {"last_price": 83483.4, "net_change": 0.0, "ohlc": {"open": 83400.0, "high": 83500.0, "low": 83300.0, "close": 83483.4},
+                             "last_trade_time": "29/12/2026 10:00:00"}}
+    out = indices.readings(got, {"SNSXSENSEX": "51"}, None, _late_feed(), {"t": "2026-12-28T15:52:00+05:30", "final": {"d": "2026-12-28", "q": q}},
+                           datetime(2026, 12, 29, 10, 0, tzinfo=IST))
+    assert (out["SNSXSENSEX"]["points"], out["SNSXSENSEX"]["changePct"]) == (83.4, 0.1)
+
+
+def test_660_o1_a_level_from_before_the_closing_auction_is_never_kept_as_the_close():
+    """31 Dec 2026: the 15:38 reading had Nifty 50 at 25,260.40, NSE's close was 25,309.90 (task #960)."""
+    q, at = {"NIF50": {"close": 25260.4}}, lambda h, m: datetime(2026, 12, 31, h, m, tzinfo=IST)
+    assert [indices.is_close_reading(q, at(15, m)) for m in (30, 38, 49, 50)] == [False, False, False, True]
+    assert not indices.is_close_reading({}, at(16, 0))

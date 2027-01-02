@@ -19,7 +19,7 @@ export const PRISM_SAMPLE: ShowcaseView = {
     { name: "Growth & Profitability", v: 58, word: "Average" },
     { name: "Valuation", v: 39, word: "Weak" },
     { name: "Quality", v: 79, word: "Healthy" },
-    { name: "Risk", v: 86, word: "Strong" },
+    { name: "Safety index", v: 86, word: "Strong" },
   ],
   tech: [
     { name: "Technical short term", span: "5–20 sessions", v: 29, word: "Uptrend" },
@@ -43,7 +43,7 @@ export const techPos = (v: number) => Math.max(0, Math.min(100, (v + 100) / 2));
 /** A part's word, on the Prism page's own bands (stock/prismCardLogic.partWord): Strong 80+, Healthy 65+, Average 50+, Weak 35+, Poor below. */
 export const partWordOf = (v: number): string => (v >= 80 ? "Strong" : v >= 65 ? "Healthy" : v >= 50 ? "Average" : v >= 35 ? "Weak" : "Poor");
 /** The four parts in the card's order: the reading's key and the name the card shows. */
-const PART_NAMES: [keyof ShowcaseReading["parts"], string][] = [["fundamental", "Growth & Profitability"], ["valuation", "Valuation"], ["quality", "Quality"], ["risk", "Risk"]];
+const PART_NAMES: [keyof ShowcaseReading["parts"], string][] = [["fundamental", "Growth & Profitability"], ["valuation", "Valuation"], ["quality", "Quality"], ["risk", "Safety index"]];
 const LABEL_WORD: Record<string, string> = { STRONG: "Strong", HEALTHY: "Healthy", AVERAGE: "Average", WEAK: "Weak", POOR: "Poor" };
 /** "2026-11-13" as "13 Nov 2026" (the date the reading was worked out, read as a calendar day). */
 export const dayText = (iso: string): string => {

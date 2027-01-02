@@ -45,7 +45,7 @@ describe("<ExploreTools />", () => {
     const panel = document.querySelector(".xt-panel")!;
     expect([...within(panel as HTMLElement).getByRole("list", { name: /what the platform is for/i }).querySelectorAll("li")].map((l) => l.textContent)).toEqual(["Screen & discover opportunities", "Analyse companies in depth", "Value with proven models"]);
     expect(within(panel as HTMLElement).getByRole("button", { name: /explore the platform/i })).toBeTruthy(); expect(within(panel as HTMLElement).getByRole("link", { name: /watch the tour/i }).getAttribute("href")).toBe("#tour");
-    expect([...panel.querySelectorAll(".xt-stats > div")].map((d) => `${d.querySelector("dd")!.textContent} ${d.querySelector("dt")!.textContent}`)).toEqual(["5,800+ Listed companies", "8,300+ Mutual funds", "350+ ETFs", "22 Sectors", "220+ Indices"]);
+    expect([...panel.querySelectorAll(".xt-stats > div")].map((d) => `${d.querySelector("dd")!.textContent} ${d.querySelector("dt")!.textContent}`)).toEqual(["5,600+ Listed companies", "8,300+ Mutual funds", "350+ ETFs", "22 Sectors", "220+ Indices"]);
   });
   it("a group button replaces the directory in the same place with that group's cards, a bar of six chips and a bottom bar", () => {
     view(); fireEvent.click(screen.getByRole("button", { name: /See the 6 Discover cards/ }));
@@ -184,7 +184,7 @@ describe("task #169: Reverse Valuation in Quant Lab", () => {
     for (const [id, group, title, badge, link, what] of want) { const c = at(id); expect([c.group, c.title, c.badge, c.link, c.what]).toEqual([group, title, badge, link, what]); expect(SHORT[id]).toBeTruthy(); }
     expect(at("mf-portfolio").points).toEqual(["Track latest NAV and historical returns", "Evaluate mutual fund health scores", "Compare 1, 3 and 5-year performance"]);
     expect(at("stress-lab").points).toEqual(["Test changes in crude, rupee and inflation", "Analyse the impact of interest rates and demand", "Explore possible earnings under different scenarios"]);
-    expect(at("browser-extension").points).toEqual(["Understand financial terms instantly", "View FinLit scores for listed companies", "Access FinLit Prism scores on a plan that has it"]);
+    expect(at("browser-extension").points).toEqual(["Understand financial terms instantly", "View FinLit scores for listed companies", "Access Prism Fundamental scores on a plan that has it"]);
     view();
     const learn = document.querySelector('.xt-row[data-group="learn"]') as HTMLElement;
     expect(within(learn).getByRole("link", { name: /Insights & Blog/ }).getAttribute("href")).toBe("/blog");   // the directory row says Insights & Blog; the card carries the team's title

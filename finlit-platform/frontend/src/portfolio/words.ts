@@ -22,6 +22,6 @@ export const SIZES_NOTE = "Sectors are NSE's. Sizes are FinLit's, by market valu
 export const GROUP_NOTE = "A group is shares that move closely together. Letters match the dark bars beside the grid.";
 export const GROUP_NOTE_LONG = "Found from each pair of shares, not from sector labels. A group is shares that move closely together; letters match the dark bars beside the grid.";
 export const NIFTY_NOTE = "Beta 1.00 means the list moved in line with the index. Bad weeks are the NIFTY 50's 10 worst weeks in the period shown.";
-export const TILT_FOOT_EXTRA = "Valuation: higher means cheaper. Risk: higher means lower risk.";
+export const TILT_FOOT_EXTRA = "Valuation: higher means cheaper. Safety index: higher means lower risk.";
 export const TABLE_FOOT = "Green is strong, orange fair and red weak, for the score and each part. \"Moves with rest\" is a share's average correlation with the other shares in the list. " + DISCLAIMER;
 export const LEGEND = ["0, unrelated", "0.05–0.2", "0.2–0.35", "0.35–0.5", "0.5–0.65", "0.65+, move almost as one"];

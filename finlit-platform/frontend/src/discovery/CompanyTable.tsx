@@ -88,7 +88,7 @@ export function groupSpans(keys: string[]): { g: string; n: number }[] {
 export const groupStarts = (keys: string[]): Set<string> => { const s = new Set<string>(); let prev = ""; for (const k of keys) { const g = groupOf(k); if (g !== prev && g !== "co") s.add(k); prev = g; } return s; };
 const GOLD_VIEWS = new Set(["uptrend", "prism"]);
 /** Task #303: the Sort dropdown's words; a sort keeps its own default direction (names A–Z, figures high first). */
-const SORT_NAME: Record<string, string> = { pr: "FinLit Prism", ev: "Most filings, 90 days", st: "Short-term trend", lt: "Long-term trend", r3m: "3-month move", r1y: "1-year move",
+const SORT_NAME: Record<string, string> = { pr: "Prism Fundamental", ev: "Most filings, 90 days", st: "Short-term trend", lt: "Long-term trend", r3m: "3-month move", r1y: "1-year move",
   hi: "Nearest its 52-week high", mc: "Largest company", cn: "Sector Rotation box", co: "Company A–Z", cls: "Sector · Industry", th: "Theme · Stage", stg: "Stage" };
 const ASC = new Set(["co", "th", "cls", "stg"]);
 
@@ -344,8 +344,8 @@ function Panel({ r }: { r: DRow }) {
       </section>
       <section className="dsc-bx dsc-read"><h4>FinLit’s reading</h4>
         <div className="dsc-tiles">
-          {c.prismOpen ? <Tile l={<>FinLit Prism <I k="prism" /></>} v={r.pr != null ? r.pr : "Not rated"} sub={r.pr != null ? r.pl : undefined} cls={r.pr != null ? "b-" + (r.pl ?? "").toLowerCase() : "nr"} />
-            : <LockTile l={<>FinLit Prism <I k="prism" /></>} />}
+          {c.prismOpen ? <Tile l={<>Prism Fundamental <I k="prism" /></>} v={r.pr != null ? r.pr : "Not rated"} sub={r.pr != null ? r.pl : undefined} cls={r.pr != null ? "b-" + (r.pl ?? "").toLowerCase() : "nr"} />
+            : <LockTile l={<>Prism Fundamental <I k="prism" /></>} />}
           <Tile l="Against peers" v={r.lead ? { leader: "Leader", in_line: "In line", laggard: "Laggard" }[r.lead] : "Not compared"}
             sub={r.lead ? r.ll : (r.ll ?? (c.d.leaders ? "No peer reading for this company" : "Peer labels are not published yet"))}
             cls={r.lead === "leader" ? "up" : r.lead === "laggard" ? "down" : "nr"} />

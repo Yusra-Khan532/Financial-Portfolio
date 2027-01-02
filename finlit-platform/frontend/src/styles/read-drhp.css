@@ -18,3 +18,5 @@
 .fh-funds--doc li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; } .fh-funds--doc .rdoc { max-width: 118px; text-align: right; }
 .fd-ipoli { display: flex; align-items: center; gap: 10px; } .fd-ipoli > a { flex: 1 1 0; min-width: 0; } .fd-ipoli > .rdoc { flex: none; max-width: 92px; }
 .dsh-ipod { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--d-line3); } .dsh-ipod > .dsh-ipo { flex: 1 1 0; min-width: 0; border-bottom: 0; } .dsh-ipod > .rdoc { flex: none; max-width: 110px; }
+/* under a phone's IPO row (ipoDashboard/PhoneIpos.tsx, task #660) */
+.pl660-it > .rdoc { margin: 0 14px 12px; } .lp660-ticked > .rdoc { grid-column: 2; margin-left: 0; justify-self: start; }

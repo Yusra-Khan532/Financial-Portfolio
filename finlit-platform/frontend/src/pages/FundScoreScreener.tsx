@@ -20,12 +20,14 @@ import { ScoreBar } from "../mf/ScoreBar";
 import { useFundFilters } from "../lib/mf";
 import { dataChip } from "../lib/fundChip";
 import { PageHeader } from "../components/PageHeader";
+import { ListHead, ListRow, SortList } from "../components/listpage/ListPage";
+import { useMedia } from "../components/header/shared";
 import { OwnModelMark } from "../components/OwnModelMark";   // task #542 item 56: beside the Score column's heading (it sat in the old score panel)
 import "../styles/fgx.css";
 import "../styles/scorescreen.css";
 import "../styles/mf.css";
 import "../styles/mfup.css";
-import { displayName } from "../lib/displayName";   // task #624 (MF-28): names from data in capitals, in title case as on /funds
+import { displayName, fundListName } from "../lib/displayName";   // task #624 (MF-28): names from data in capitals, in title case as on /funds
 import { planLabel } from "../mf/Bits";
 import { Info } from "../components/Info";
 import { MF_TIP, partTip } from "../lib/mfTips";
@@ -107,29 +109,38 @@ function Screener() {
   const sortVal = `${q.sort}:${q.dir}`;
   const link = (it: ScreenerItem) => (it.kind === "mf" ? `/funds/${it.code}` : `/etfs/${it.symbol}`);
   const runDate = list.data?.runDate ?? facets.data?.runDate;
+  // task #660 (F1): the phone's list pattern (components/listpage): title and count, one bar that stays, rows of name and score; the rest under the list
+  const phone = useMedia("(max-width: 767px)");
+  const tools = <FundTools chip={scoreChip(runDate, dataChip(filt.data))} />;
+  const views = (
+      <div className="seg" role="tablist" aria-label="View">
+        <button role="tab" aria-selected={q.tab === "table"} onClick={() => set({ tab: "table" })}>All funds</button>
+        <button role="tab" aria-selected={q.tab === "board"} onClick={() => set({ tab: "board", subs: q.subs.slice(0, 1) })}>Category leaderboard</button>
+      </div>);
   return (
     <div className="wrap mf mfu-page scr-wrap">
+      {phone ? <ListHead title="Mutual Fund Score screener" about={`Every scored fund's ${MF_SCORE_NAME}, with its four parts. ${MF_SCORE_NOTE}`}
+        line={<span role="status" aria-live="polite">{list.data ? `${total.toLocaleString("en-IN")} ${total === 1 ? "fund" : "funds"}` : q.tab === "board" ? "Category leaderboard" : list.isError ? "Could not load the funds" : "Loading the funds"}{runDate ? ` · scores of ${fmtDate(runDate)}` : ""}</span>} /> : <>
       <p className="mf-back"><Link to="/funds">← All mutual fund schemes</Link></p>
       {/* task #656 (layout item 1): the header card carries the fund tools' tabs (All funds · Mutual Fund Score screener · Compare · ETFs · SIP Pulse) and
           the data status chip under them, in place of its three quick links */}
       <PageHeader plan="gold" title="Mutual Fund Score screener" art="funds" learn={{ to: MF_METHOD_URL, label: "What the score means" }}
         stats={[{ icon: "layers", value: facets.data ? cats.length : null, label: "Categories" }, { icon: "calendar", value: runDate ? fmtDate(runDate) : null, label: "Scores worked out" }]}
         description={<>Every scored fund's {MF_SCORE_NAME}, with its four parts.</>} meta={MF_SCORE_NOTE}>
-        <FundTools chip={scoreChip(runDate, dataChip(filt.data))} />
-      </PageHeader>
-      <div className="seg" role="tablist" aria-label="View">
-        <button role="tab" aria-selected={q.tab === "table"} onClick={() => set({ tab: "table" })}>All funds</button>
-        <button role="tab" aria-selected={q.tab === "board"} onClick={() => set({ tab: "board", subs: q.subs.slice(0, 1) })}>Category leaderboard</button>
-      </div>
+        {tools}
+      </PageHeader></>}
+      {(!phone || q.tab === "board") && views}
       {q.tab === "board" ? <Board q={q} cats={cats} set={set} /> : (<>
         {/* task #656 ("Filters on top, presets reworked"): the left filter panel, the summary strip's Filters button and the search toolbar became the
             shared filter bar above the table (mf/ScoreBar.tsx): the preset screens as quick screen chips, the score filters in the filter row, the match
             count with the applied filters */}
-        <ScoreBar q={q} set={set} setQ={(n) => setSp(queryToParams(n), { replace: true })} facets={facets.data} total={list.data ? total : null} onReset={clearAll} />
+        <ScoreBar q={q} set={set} setQ={(n) => setSp(queryToParams(n), { replace: true })} facets={facets.data} total={list.data ? total : null} onReset={clearAll}
+          list={{ show: list.data ? `Show ${total.toLocaleString("en-IN")} funds` : "Show the funds", sort: <SortList value={sortVal} dir={q.dir} items={SORTS.map(([k, d, l]) => ({ v: `${k}:${d}`, label: l }))} plain
+            onPick={(v) => { const [k, d] = v.split(":"); set({ sort: k, dir: d as "asc" | "desc" }); }} /> }} />
         <section className="mfu-main card scr-main scr-full" aria-label="Results">
           <div className="sx-bulk">
             {/* "Table toolbar and table. Sort dropdown on the left" */}
-            <SortMenu value={sortVal} options={SORTS.map(([k, d, l]) => ({ v: `${k}:${d}`, label: l }))} onPick={(v) => { const [k, d] = v.split(":"); set({ sort: k, dir: d as "asc" | "desc" }); }} />
+            {!phone && <SortMenu value={sortVal} options={SORTS.map(([k, d, l]) => ({ v: `${k}:${d}`, label: l }))} onPick={(v) => { const [k, d] = v.split(":"); set({ sort: k, dir: d as "asc" | "desc" }); }} />}
             <p className="sr-only" role="status" aria-live="polite">{list.isLoading ? "Loading funds…" : list.isError ? "Could not load the funds." : `${total.toLocaleString("en-IN")} fund${total === 1 ? "" : "s"}`}</p>
             {list.isError && <p className="mf-count">Could not load the funds.</p>}
             <span className="sx-bulkb">
@@ -137,17 +148,23 @@ function Screener() {
               {/* task #660 part S (34-g1): a disabled Compare says why, in words beside it, tied to the button */}
               <button type="button" className="btn sm" disabled={compareCodes.length < 2} aria-describedby={compareCodes.length < 2 ? "scr-cmp-why" : undefined} onClick={() => nav(`/funds/compare?ids=${compareCodes.join(",")}`)}>Compare {compareCodes.length || ""} selected</button>
               {compareCodes.length < 2 && <span className="scr-cmp-why" id="scr-cmp-why">{compareCodes.length ? "Tick one more fund to compare" : "Tick two or more funds to compare"}</span>}
-              <button type="button" className="btn sm scr-cols660" aria-pressed={wide} onClick={() => setWide((w) => !w)}>{wide ? "Fewer columns" : "All columns (8 more)"}</button>
+              {!phone && <button type="button" className="btn sm scr-cols660" aria-pressed={wide} onClick={() => setWide((w) => !w)}>{wide ? "Fewer columns" : "All columns (8 more)"}</button>}
             </span>
           </div>
-            <HScroll className="scr-tw" label="results table"><table data-pin-head className="mf-table mfu-table scr-t sx-t">
+            {phone ? <ul className="pl660 lp660-list" aria-label="Funds">{(list.data?.items || []).map((it) => (
+              <ListRow key={it.key} to={link(it)} name={fundListName(it.name)} value={it.final != null ? <FundScoreBadge score={it.final} label={it.label} provisional={it.status === "PROVISIONAL"} size="sm" /> : scoreText(it.final)}
+                small={[planOf(it), it.categoryLabel, `Expense ${it.ter == null ? "–" : it.ter.toFixed(2) + "%"}`].filter(Boolean).join(" · ")}
+                right={<>3Y {it.r3y == null ? "–" : nf(it.r3y, 1) + "%"}</>}
+                lead={<label className="lp660-cb"><input type="checkbox" checked={picked.includes(it.key)} disabled={it.kind !== "mf" || (!picked.includes(it.key) && picked.length >= MAX_COMPARE)} onChange={() => tick(it)} aria-label={`Compare ${displayName(it.name)}, ${planOf(it)}`} /></label>} />))}
+              {list.data && list.data.items.length === 0 && <li className="pl660-call">No scored fund matches these filters.</li>}</ul>
+            : <HScroll className="scr-tw" label="results table"><table data-pin-head className="mf-table mfu-table scr-t sx-t">
               <caption className="sr-only">Funds with their Mutual Fund Score</caption>
               <thead><tr><th scope="col"><span className="sr-only">Compare</span></th><th scope="col" className="sx-n">#</th>{th("name", "Fund", false, "fp-l")}{th("final", <>Score<OwnModelMark /></>, true, "", MF_TIP.score)}{th("perf", "Performance", true, "", partTip("performance"))}{th("risk", "Risk", true, "", partTip("risk"))}{th("cost", "Cost", true, "", partTip("cost"))}{th("quality", "Quality", true, "", partTip("quality"))}{th("category", "Category", false, "", undefined, true)}{th("plan", "Plan", false, "", MF_TIP.plan, true)}{th("aum", "AUM ₹ Cr", true, "", MF_TIP.aum, true)}{th("age", "Age", true, "", MF_TIP.age, true)}{th("ter", "Expense %", true, "", undefined, true)}{th("r1y", "1Y %", true, "", undefined, true)}{th("r3y", "3Y %", true, "", undefined, true)}{th("r5y", "5Y %", true, "", undefined, true)}<th scope="col"><span className="sr-only">Open</span></th></tr></thead>
               <tbody>{(list.data?.items || []).map((it, i) => (
                 <tr key={it.key} className={picked.includes(it.key) ? "sx-sel" : ""}>
                   <td><input type="checkbox" checked={picked.includes(it.key)} disabled={it.kind !== "mf" || (!picked.includes(it.key) && picked.length >= MAX_COMPARE)} onChange={() => tick(it)} aria-label={`Compare ${displayName(it.name)}, ${planOf(it)}`} /></td>
                   <td className="sx-n">{(q.page - 1) * PAGE + i + 1}</td>
-                  <th scope="row" className="mf-name stick fp-l"><Link to={link(it)} title={displayName(it.name)}>{displayName(it.name)}</Link><small>{[it.amc?.replace(/\s*mutual fund\s*$/i, ""), planOf(it)].filter(Boolean).join(" · ")}</small></th>
+                  <th scope="row" className="mf-name stick fp-l"><Link to={link(it)} title={displayName(it.name)}>{fundListName(it.name)}</Link><small>{[it.amc?.replace(/\s*mutual fund\s*$/i, ""), planOf(it)].filter(Boolean).join(" · ")}</small></th>
                   <td className="num">{it.final != null ? <FundScoreBadge score={it.final} label={it.label} provisional={it.status === "PROVISIONAL"} size="sm" /> : <b className="mfs-pv b-na">{scoreText(it.final)}</b>}</td>
                   {PILLARS.map(([k]) => <td className="num" key={k}><b className={"mfs-pv b-" + wordBand(it.pillars[k])}>{it.pillars[k] || "—"}</b></td>)}
                   <td className={lt || undefined}>{it.categoryLabel}</td><td className={lt || undefined}>{it.plan}</td>
@@ -156,10 +173,11 @@ function Screener() {
                   <td className="fgx-go"><Link to={link(it)} aria-label={`Open ${it.name}`} tabIndex={-1}><Icon name="chevronRight" size={16} /></Link></td>
                 </tr>))}
                 {list.data && list.data.items.length === 0 && <tr><td colSpan={17} className="faint">No scored fund matches these filters.</td></tr>}
-              </tbody></table></HScroll>
+              </tbody></table></HScroll>}
             {pages > 1 && <nav className="mfu-pages" aria-label="Pages"><button className="btn sm" disabled={q.page <= 1} onClick={() => set({ page: q.page - 1 })}>Previous</button><span>Page {q.page} of {pages}</span><button className="btn sm" disabled={q.page >= pages} onClick={() => set({ page: q.page + 1 })}>Next</button></nav>}
             <p className="faint mf-fine">Blank cells are figures the fund house has not reported. {MF_SCORE_COMPLIANCE}</p>
-          </section></>)}
+          </section>
+          {phone && <div className="lp660-after">{views}<div className="card lp660-which"><h2>More fund tools</h2>{tools}<Link className="sp-link" to={MF_METHOD_URL}>What the score means →</Link></div></div>}</>)}
     </div>
   );
 }
@@ -183,7 +201,7 @@ function Board({ q, cats, set }: { q: SQuery; cats: { sub: string; label: string
           <ol className="mfu-lb-list">{d.items.map((it, i) => (
             <li key={it.key}>
               <span className="mfu-pos" aria-label={`Ranks ${i + 1} of ${d.items.length} on this score`}>{i + 1}</span>
-              <Link to={it.kind === "mf" ? `/funds/${it.code}` : `/etfs/${it.symbol}`} className="mfu-ln">{it.name}</Link>
+              <Link to={it.kind === "mf" ? `/funds/${it.code}` : `/etfs/${it.symbol}`} className="mfu-ln">{fundListName(it.name)}</Link>
               <span className="mfu-mini" aria-hidden="true">{PILLARS.map(([k, n]) => <i key={k} title={`${n} ${it.pillars[k] || "Not scored"}`} style={{ height: `${wordPos(it.pillars[k]) ?? 6}%`, background: bandVar(wordBand(it.pillars[k])) }} />)}</span>
               {it.final != null ? <FundScoreBadge score={it.final} label={it.label} size="sm" /> : <b className="mfs-pv b-na">{scoreText(it.final)}</b>}
             </li>))}</ol>

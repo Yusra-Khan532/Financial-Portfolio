@@ -54,7 +54,7 @@ describe("task #542: Markets today", () => {
     expect(document.querySelectorAll(".mkt-cols > .mkt-col")).toHaveLength(2);
   });
   it("item 20: the ticker tape is on every market page: the menu's Markets & economy pages and Markets today", () => {
-    for (const p of ["/markets", "/sectors", "/sectors/rotation", "/premium/markets", "/fii-dii", "/macro"]) expect(showsTape(p), p).toBe(true);
+    for (const p of ["/markets", "/sectors", "/sectors/rotation", "/premium/markets", "/fii-dii", "/macro", "/results", "/ipo", "/concalls", "/news", "/markets/seasonality"]) expect(showsTape(p), p).toBe(true);   // task #660 (27 Dec 2026, C9): these five had none
     expect(showsTape("/markets/anything")).toBe(false);
   });
 });

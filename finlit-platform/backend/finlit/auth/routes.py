@@ -27,7 +27,7 @@ from .. import wake
 from ..config import Settings
 from ..security import client_ip
 from . import crypto, mailer as mail
-from .entitlements import KEY_RANK, LIMITS, PAID_KEYS, PLANS, has, in_area, part_of, plan_key
+from .entitlements import KEY_RANK, LIMITS, OFF_SALE, PAID_KEYS, PLANS, has, in_area, part_of, plan_key
 from .service import ANON, Ctx, audit, cookie_name, create_session, current, forget_cached, renew_admin_session, revoke_all
 
 SYMBOL = re.compile(r"^[A-Z0-9&_.\-]{1,24}$")
@@ -118,8 +118,7 @@ def need_area(ctx: Ctx, area: str) -> None:
     """Task #410: the shares you own ("eq": equity portfolio, watchlists) open on Equity Portfolio, the combined plan, Gold and Platinum; the fund and
     ETF tools ("mf") on Mutual Fund + ETF, the combined plan, Gold and Platinum (goliveData)."""
     if not in_area(ctx, area):
-        name = "Equity Portfolio" if area == "eq" else "Mutual Fund + ETF"
-        raise fail(403, "plan_required", f"This is part of the {name}, combined, Gold and Platinum plans.", plan="equity" if area == "eq" else "mfetf")
+        raise fail(403, "plan_required", f"This is part of {part_of('equity' if area == 'eq' else 'mfetf')}.", plan="equity" if area == "eq" else "mfetf")
 
 
 # ------------------------------------------------------------------ models
@@ -445,6 +444,9 @@ class PrefsIn(BaseModel):
     # a "side" saved earlier, when it was the default, to the top bar once; frontend lib/prefs.ts NAV_V)
     navPosition: Literal["side", "top"] = "top"
     navV: int = Field(default=0, ge=0, le=99)
+    # the menus of 26 Dec 2026: pages the member pinned in the menu, by address, in the order pinned, so the pins follow them to every device (frontend
+    # lib/prefs.ts keeps the same pattern and the same eight)
+    navPins: List[Annotated[str, StringConstraints(pattern=r"^/[a-z0-9/#-]{1,60}$")]] = Field(default_factory=list, max_length=8)
     dashLayout: Optional[DashLayout] = None   # task #616: the dashboard's sections, persona, width, density, "In plain words" and the tour
 
 
@@ -1181,6 +1183,8 @@ async def put_prefs(request: Request, body: PrefsIn, ctx: Ctx = Depends(secure_c
 @router.post("/me/plan-request", status_code=201)
 async def plan_request(request: Request, body: PlanRequestIn, ctx: Ctx = Depends(secure_ctx)):
     pool = request.app.state.store.pool
+    if body.plan in OFF_SALE and ctx.plan_key != body.plan:      # task #959: a page left open from before asks for a plan that is no longer offered
+        raise fail(409, "plan_not_offered", "This plan is no longer offered. Gold and Platinum open everything it had.")
     if body.plan == "silver":
         body.plan = "gold"
     if ctx.plan_key == body.plan or KEY_RANK.get(ctx.plan_key, 0) > KEY_RANK[body.plan] or (ctx.plan_key == "combined" and body.plan in ("mfetf", "equity")):

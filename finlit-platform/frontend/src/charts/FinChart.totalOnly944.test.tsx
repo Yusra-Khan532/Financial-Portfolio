@@ -23,6 +23,6 @@ describe("the statements chart", () => {
   it("has no scale for a revenue and a margin that are not known at all", () => {
     const words = [...draw([null, null, null]).querySelectorAll("text")].map((x) => x.textContent);
     expect(words.filter((x) => x === "—").length).toBe(3);
-    expect(words.filter((x) => /^[\d.,]+$/.test(x || "")).length).toBe(3);   // the scale of net profit alone
+    expect(words.filter((x) => /^[\d.,]+$/.test(x || ""))).toEqual(["30", "20", "10", "0"]);   // the scale of net profit alone
   });
 });

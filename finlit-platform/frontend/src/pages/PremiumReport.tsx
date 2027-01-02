@@ -43,7 +43,7 @@ function Report({ symbol }: { symbol: string }) {
         <div className="pm-kpi"><small>Price</small><b>{q.price != null ? "₹" + nf(q.price) : MINUS}</b><i>{signed(q.changePct)} today</i></div>
         <div className="pm-kpi"><small>Market cap</small><b>{q.marketCapCr != null ? "₹" + cr(q.marketCapCr) + " Cr" : MINUS}</b></div>
         <div className="pm-kpi"><small>52-week range</small><b style={{ fontSize: "var(--fs-18)" }}>{d.range52.low != null ? nf(d.range52.low) : MINUS} to {d.range52.high != null ? nf(d.range52.high) : MINUS}</b></div>
-        <div className="pm-kpi"><small>FinLit Prism</small>{pzOk ? <PrismBadge score={pzOk.final as number} label={prismWord(pzOk)} of100 size="lg" /> : <b>{MINUS}</b>}{!pzOk && pz !== undefined && <i>{pz === "error" ? "Could not be loaded" : "Not rated yet"}</i>}</div>
+        <div className="pm-kpi"><small>Prism Fundamental</small>{pzOk ? <PrismBadge score={pzOk.final as number} label={prismWord(pzOk)} of100 size="lg" /> : <b>{MINUS}</b>}{!pzOk && pz !== undefined && <i>{pz === "error" ? "Could not be loaded" : "Not rated yet"}</i>}</div>
       </div>
       {d.thesis && <><h2>Summary</h2><p style={{ lineHeight: 1.65 }}>{d.thesis}</p></>}
       {pzOk?.parts && <><h2>The FinLit Prism parts <ChartHelp id="report-pillars" /></h2>
@@ -58,7 +58,7 @@ function Report({ symbol }: { symbol: string }) {
       <h2>Who owns it</h2>
       {o.data?.latest?.length ? <HScroll className="" label="table"><table className="pm-t"><thead><tr><th>Holder group</th><th className="n">Share %</th><th className="n">Change in a year</th></tr></thead>
         <tbody>{o.data.latest.map((x) => <tr key={x.key}><td>{x.label}</td><td className="n">{x.value != null ? nf(x.value) : MINUS}</td><td className="n">{x.change1yPts != null ? signed(x.change1yPts, 2, " pts") : MINUS}</td></tr>)}</tbody></table></HScroll> : <p className="muted">Shareholding data is not available for this company yet.</p>}
-      {p.data?.items?.length ? <><h2>Peers</h2><HScroll className="" label="table"><table className="pm-t"><thead><tr><th>Company</th><th className="n">FinLit Prism</th><th className="n">P/E</th></tr></thead>
+      {p.data?.items?.length ? <><h2>Peers</h2><HScroll className="" label="table"><table className="pm-t"><thead><tr><th>Company</th><th className="n">Prism Fundamental</th><th className="n">P/E</th></tr></thead>
         <tbody>{p.data.items.slice(0, 8).map((x) => <tr key={x.symbol}><td><Link to={`/premium/report/${x.symbol}`}>{x.name || x.symbol}</Link></td><td className="n">{pzOf(x.symbol) ?? MINUS}</td><td className="n">{x.pe != null ? nf(x.pe, 1) : MINUS}</td></tr>)}</tbody></table></HScroll></> : null}
       <p className="faint" style={{ marginTop: 28, fontSize: "var(--fs-13)" }}>Prepared from company filings and market data. Scores are research, not a recommendation to buy or sell. General information, not investment advice. Past performance is not a guide to future returns.</p>
     </article>

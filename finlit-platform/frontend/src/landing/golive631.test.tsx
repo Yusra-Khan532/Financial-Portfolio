@@ -73,14 +73,14 @@ describe("task #631 H11: Notify me", () => {
     const c = page();
     const stop = start({ signedIn: false, notify: vi.fn() });
     const a = notes(c);
-    expect(a.length).toBe(5);
+    expect(a.length).toBe(3);
     for (const x of a) { expect(x.getAttribute("href")).toBe("/login?mode=signup"); expect(x.dataset.notify).toBeUndefined(); }
     stop();
   });
   it("signed in, each plan's link opens the account's Plan tab with that plan picked (the page without its script)", () => {
     const c = page();
     const stop = start({ signedIn: true, notify: vi.fn() });
-    expect(notes(c).map((a) => a.getAttribute("href"))).toEqual(["gold", "platinum", "mfetf", "equity", "combined"].map((k) => `/account/plan?want=${k}`));
+    expect(notes(c).map((a) => a.getAttribute("href"))).toEqual(["gold", "platinum", "mfetf"].map((k) => `/account/plan?want=${k}`));
     expect(notes(c).some((a) => a.getAttribute("href") === "/login?mode=signup")).toBe(false);   // before the fix: every one went to sign-up
     stop();
   });
@@ -166,7 +166,7 @@ describe("task #631 H8: the plan table's buttons keep their side padding", () =>
 describe("task #631 PL2: the /plans summary agrees with the table", () => {
   it("is written from the plan data: each plan's tool count of the total", () => {
     const t = plansLede();
-    expect(t).toBe(`Free to start, with ${PLANS.cnt[0]} of ${PLANS.n} tools. Mutual Fund + ETF (${PLANS.cnt[1]} tools) and Equity Portfolio (${PLANS.cnt[2]}) are each built for one kind of investor, and the Combined plan brings the two together. Gold has ${PLANS.cnt[3]} of the ${PLANS.n} tools; Platinum has all ${PLANS.cnt[4]}.`);
+    expect(t).toBe(`Free to start, with ${PLANS.cnt[0]} of ${PLANS.n} tools. Mutual Fund + ETF (${PLANS.cnt[1]} tools) is built for people who invest through funds. Gold has ${PLANS.cnt[3]} of the ${PLANS.n} tools; Platinum has all ${PLANS.cnt[4]}.`);
     expect(t).not.toMatch(/open everything|one area each/);   // the audit's two wrong claims
   });
   it("says 'all' only for a plan that has every tool", () => {

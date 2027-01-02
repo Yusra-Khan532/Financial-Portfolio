@@ -6,6 +6,9 @@
 // Indian sectors and shares it reaches as links (Reaches, components/world/ReadingPane.tsx). Keys: "/" search, j and k move, Enter opens, Alt+Shift+F filters, Esc closes. On a phone the table is one column and the pane a full-screen
 // sheet. Behind the world_desk switch for members (403 desk_closed and the "not open yet" card), always open to administrators.
 // Data: lib/worldDesk.ts. Styles: styles/world-desk.css (wdk-). Describes; never advises.
+import { HeadFigures, useHeadWide } from "../components/HeadFigures";
+import { useGlobalMarkets } from "../components/world/LiveFallback";
+import { worldFigures } from "../lib/headFigures";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
@@ -182,6 +185,9 @@ function Row({ s, sel, onOpen, now }: { s: DeskStory; sel: boolean; onOpen: () =
   );
 }
 
+/** Task #660 (G4): the three largest markets in the title card, from the figures the desk's own parts read. */
+function Markets() { return <HeadFigures items={worldFigures(useGlobalMarkets())} />; }
+
 export function WorldDeskPage() {
   useDocTitle("Global Desk", DESK_LINE);
   const [params, setParams] = useSearchParams();
@@ -189,6 +195,7 @@ export function WorldDeskPage() {
   const status = useWorldStatus();
   const auth = useAuthMaybe();
   const signedIn = !!auth?.user;
+  const wide = useHeadWide();
   const phone = useMedia(PHONE);
   const hub = useMedia(HUB);
   const open = status.isError || !!status.data?.desk;
@@ -395,7 +402,7 @@ export function WorldDeskPage() {
     <WorldTContext.Provider value={T}>
       <div className={`wrap wdk wsx${sheet ? " wdk-sheet-on" : ""}${density === "compact" ? " wsx-compact" : ""}${hub ? " wsx-hub" : ""}`}>
         <PageHeader plan="free" title="Global Desk" eyebrow="World news, ranked for India" description={DESK_HEAD}
-          links={["/world/sources", "/world/drivers", "/world/calendar"]} learn={false} />
+          links={["/world/sources", "/world/drivers", "/world/calendar"]} learn={false} figures={wide && open && !closed ? <Markets /> : undefined} />
         {status.data?.adminOnly && <p className="wdk-admin" role="note">Administrators only: members see the desk once the Global Desk switch is on (Console › Data health › Feature switches).</p>}
         {(ready || hub) && <WorkspaceBar density={density} setDensity={setDensity} lang={lang} setLang={setLang} onKeys={() => setKeysOpen(true)} onReset={resetSizes} hub={hub} />}
         {T.lang === "hi" && <p className="wsx-langnote" lang="hi">{t("desk.langNote")}</p>}

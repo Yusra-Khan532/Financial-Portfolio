@@ -25,7 +25,7 @@ export function MoveTag({ m }: { m: Move }) {
 
 /** FinLit Prism as the one score badge (task #542, item 54: it read "WEAK 46.2"); a stored word with no number keeps the word, in sentence case. */
 export function PrismTag({ p }: { p: Prism }) {
-  if (!p.label) return <span className="sx-dash" title="No FinLit Prism score stored for this company">—</span>;
+  if (!p.label) return <span className="sx-dash" title="No Prism Fundamental score stored for this company">—</span>;
   if (p.score == null) return <span className="sx-dash" title="FinLit Prism stored a word but no score for this company">{sentenceWord(p.label)}</span>;
   return <PrismBadge score={p.score} label={p.label} size="sm" />;
 }

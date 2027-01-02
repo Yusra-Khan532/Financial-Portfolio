@@ -36,7 +36,10 @@ import { clearRecent, loadNames, loadPinned, loadRecent, loadSaved, pushRecent, 
 import { AskChatItem } from "./AskChatMenu";
 import { NOT_KEPT, clearChats, findChat, forgetQuestion, newChatId, saveChat, type SavedMsg } from "../lib/askChats";   // task #565
 import { SHOWN_STARTERS } from "../lib/questionBank";
+import { onTouch } from "../lib/touchWords";
 import "../styles/ask-ai.css";
+/** Task #660 (F11): the box's hint on a phone, short enough to be read whole at 344 px (the longer ones were cut in half). Null with a mouse. */
+const phoneHint = (company: string, ai: boolean): string | null => (!onTouch() ? null : ai ? "Ask about a company or fund" : company ? `Search ${company.slice(0, 12)}'s questions` : "Search the questions");
 import { CoLogo } from "./CoLogo";
 import { AskSuggest, suggestCount, useSuggestKeys } from "./AskSuggest";
 import { AskFollowups, safeFollowups } from "./AskFollowups";   // the qualitative answer shape (24 Dec 2026): follow-up chips
@@ -481,7 +484,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     if (!found && openCards && await cardAnswer(q)) return;
     if (!found && aiPlan) {
       const close = searchListed(q, company, 6, true);
-      setMsgs((m) => [...m, { role: "assistant", content: `Written answers to your own questions are part of the combined plan (${aiQuestionsText("combined")} a month), Gold (${aiQuestionsText("gold")} a month) and Platinum (${aiQuestionsText("platinum")} a month). The listed questions answer at once on every plan.` + (close.length ? " These are the closest to yours:" : ""), suggest: close, ai: { plans: true } }]);
+      setMsgs((m) => [...m, { role: "assistant", content: `Written answers to your own questions are part of Gold (${aiQuestionsText("gold")} a month) and Platinum (${aiQuestionsText("platinum")} a month). The listed questions answer at once on every plan.` + (close.length ? " These are the closest to yours:" : ""), suggest: close, ai: { plans: true } }]);
       return;
     }
     if (!found) {
@@ -588,7 +591,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
       <form className="aif-ask" onSubmit={send} role="search">
         <Icon name="search" />
         <textarea ref={topField} className="aif-in" value={text} onChange={(e) => { setText(e.target.value); setSgOpen(true); }} aria-label="Ask FinLit AI anything"
-          placeholder="Ask anything about a company, sector or investment concept…" autoComplete="off" {...comboProps("aif-sg-top")} />
+          placeholder={onTouch() ? "Ask about a company or fund…" : "Ask anything about a company, sector or investment concept…"} autoComplete="off" {...comboProps("aif-sg-top")} />
         {counter}
         <kbd className="aif-enter" aria-hidden="true">Enter</kbd>
         <button disabled={busy || !text.trim()} aria-label="Ask"><Icon name="arrow" /></button>
@@ -828,7 +831,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
           </div>}
           <form onSubmit={send}>
             <textarea ref={field} className="aif-in" value={text} onChange={(e) => { setText(e.target.value); setSgOpen(true); }} autoComplete="off" {...comboProps("aif-sg-bottom")}
-              placeholder={aiReady ? (company && view !== "home" ? `Ask anything, not just ${company}` : "Ask about a company, a fund or the market") : openCards ? "Ask a definition, a figure or a comparison, or search the questions" : company && view !== "home" ? `Search ${company}'s questions (e.g. debt, dividend, P/E)` : "Search the questions (e.g. P/E, cash flow, debt)"}
+              placeholder={phoneHint(company && view !== "home" ? company : "", aiReady) ?? (aiReady ? (company && view !== "home" ? `Ask anything, not just ${company}` : "Ask about a company, a fund or the market") : openCards ? "Ask a definition, a figure or a comparison, or search the questions" : company && view !== "home" ? `Search ${company}'s questions (e.g. debt, dividend, P/E)` : "Search the questions (e.g. P/E, cash flow, debt)")}
               aria-label={aiReady ? "Your question for FinLit AI" : "Search the listed questions"} />
             {counter}
             <kbd className="aif-enter" aria-hidden="true">Enter</kbd>

@@ -67,7 +67,7 @@ export function OwnCharts({ series }: { series: OwnSeries }) {
       <div className="ow-panels" data-chart>{models.map((m) => <Panel key={`${m.key}-${win}`} m={m} />)}</div>
       </ChartZoom>
       <div className="ow-foot-row">
-        <span className="ow-small ow-muted">{chartNote(series)} Hover, tap or use the arrow keys on a chart for a quarter.</span>
+        <span className="ow-small ow-muted">{chartNote(series)} Point at, tap or use the arrow keys on a chart for a quarter.</span>
         <span className="ow-actions">
           <button type="button" className="ow-btn" aria-expanded={table} aria-controls="ow-nums" onClick={() => setTable((t) => !t)}>{table ? "Hide the numbers" : "Show the numbers"}</button>
         </span>

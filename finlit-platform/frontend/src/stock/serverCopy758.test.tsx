@@ -92,7 +92,7 @@ describe("the server's text when the live report cannot load", () => {
     summary = () => { throw new TypeError("Failed to fetch"); };
     open(); await settle(60_000);
     expect(screen.getByText("This report is unavailable right now")).toBeTruthy();
-    expect(document.title).toBe("Madeup Works Ltd research · FinLit");
+    expect(document.title).toBe("Madeup Works research · FinLit");
   });
 });
 

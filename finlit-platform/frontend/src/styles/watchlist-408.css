@@ -505,3 +505,6 @@
 }
 /* task #660 (SW-2, Watchlists part): the slow note and the failed line above the list */
 .wl-list .wl-wait{margin:0 0 8px;font-size:var(--fs-13);color:var(--muted)}.wl-list .wl-err{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px}.wl-list .wl-err .wl-stl{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* task #660 (P13): on a phone the bin is not beside the bell, where it was hit by mistake; Remove is inside Details, two taps away. The name comes first */
+@media (max-width: 760px) { .wp .wl-list .wl-t .wl-ac .fp-wl-rm, .wl-t .fp-wl-rm { display: none; } .wl-sym b { overflow-wrap: anywhere; } }

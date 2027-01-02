@@ -16,16 +16,16 @@ const SRC = resolve(__dirname, "..");
 const read = (p: string) => readFileSync(join(SRC, p), "utf8");
 
 describe("1 · The sections' names", () => {
-  it("are the founder's list, 01 to 15 (04 to 07, 16 and 17 kept); 10 and 15 named for him", () => {
+  it("are the founder's list, 01 to 18 (25 Dec 2026: Forecast is 07, and News and filings by its own name)", () => {
     const want: Record<string, string> = {
       business: "Company description", notes: "Strengths and weaknesses", price: "Price, technicals and returns", quarter: "Latest quarterly results",
-      financials: "Profit & loss, balance sheet and cash flow", trends: "Sales, profit and cash over the years", segments: "Revenue by business segment",
+      financials: "Profit & loss, balance sheet and cash flow", trends: "Sales, profit and cash over the years", forecast: "Forecast of sales, profit and EPS", segments: "Revenue by business segment",
       ratios: "Financial ratios and history", dupont: "DuPont analysis", earnings: "Earnings quality and cash conversion", dividends: "Dividends and history",
       ownership: "Shareholding pattern", peers: "Comparison with peers", sector: "Industry analysis", macro: "Macro impact on the sector",
-      news: "Exchange filings and news", community: "Community discussions",
+      news: "News and filings", community: "Community discussions",
     };
     expect(HEADING).toEqual(want);
-    expect(Object.keys(want).map((id) => sectionNo(id))).toEqual(Array.from({ length: 17 }, (_, i) => String(i + 1).padStart(2, "0")));
+    expect(Object.keys(want).map((id) => sectionNo(id))).toEqual(Array.from({ length: 18 }, (_, i) => String(i + 1).padStart(2, "0")));
   });
   it("the section bar, the All sections panel and a phone's closed rows use a short form of the same name", () => {
     const bar = Object.fromEntries(NAV.map(([id, l]) => [id, l]));
@@ -55,7 +55,7 @@ describe("2 · The ratio key keeps inside its card, above the table", () => {
   });
   it("08's key is the head, Show all the foot", () => {
     const s = read("stock/Sections3.tsx");
-    expect(s).toContain('<HScroll className="" label="ratio history" head={<p className="faint tkey tkey-top">');   // the enlarged view is titled Ratio history
+    expect(s).toMatch(/<HScroll className="" zoomClass="cz-in" label="ratio history" head=\{/);   // the enlarged view is titled Ratio history
     expect(s).toMatch(/foot=\{\(hidden > 0[^\n]*<p className="rh-more">/);
     expect(s).not.toMatch(/<\/table>\{[^\n]*rh-more/);
   });
@@ -68,13 +68,13 @@ describe("2 · The ratio key keeps inside its card, above the table", () => {
 });
 
 describe("2b · An enlarged chart or table keeps its report section's styles", () => {
-  it("the view holds it inside empty copies of its ancestors up to the section: same tags and classes, no ids, drawn as nothing", () => {
+  it("the view holds it inside empty copies of its ancestors up to the section: same tags, classes and ids (25 Dec 2026: some section rules are written on the id), drawn as nothing", () => {
     document.body.innerHTML = '<section class="block ow" id="own" aria-label="x"><div class="card ow-card"><div class="cz cz-table"><div class="cz-slot"></div></div></div></section><div class="cz"><div class="cz-slot" id="out"></div></div>';
     const c = scopeChain(document.querySelector<HTMLElement>("section .cz-slot"))!;
     const names: string[] = []; for (let e: Element | null = c.outer; e; e = e.firstElementChild) names.push(e.tagName.toLowerCase() + "." + e.className);
     expect(names).toEqual(["section.block ow", "div.card ow-card", "div.cz cz-table", "div.cz-slot"]);
     expect(c.inner.className).toBe("cz-slot");
-    for (let e: Element | null = c.outer; e; e = e.firstElementChild) { expect(e.hasAttribute("data-cz-scope")).toBe(true); expect(e.id).toBe(""); expect(e.getAttribute("aria-label")).toBeNull(); }
+    for (let e: Element | null = c.outer; e; e = e.firstElementChild) { expect(e.hasAttribute("data-cz-scope")).toBe(true); expect(e.id).toBe(e === c.outer ? "own" : ""); expect(e.getAttribute("aria-label")).toBeNull(); }
     expect(scopeChain(document.getElementById("out"))).toBeNull();   // outside the company report: nothing copied, the view as before
     const css = read("styles/chartzoom.css");
     expect(css).toContain(".cz-body [data-cz-scope] { display: contents !important; }");

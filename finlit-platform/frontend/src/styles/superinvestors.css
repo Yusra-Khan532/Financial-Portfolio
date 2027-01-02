@@ -219,6 +219,7 @@ table.si-t thead th { font-size: var(--fs-12); font-weight: 600; color: var(--mu
 .sx-pc{padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--s1)}
 .sx-pc-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-weight:600}
 .sx-pc-h a{color:var(--text)}
+.sx-pc-h>a{flex:1 0 100%}   /* task #660 (P7): the company name has its own line; the code, size and filing date come below it */
 .sx-pc-h small{font-size:var(--fs-12);font-weight:400;color:var(--muted)}
 .sx-pc-p{margin-left:auto;font-weight:400}   /* the FinLit Prism tag at the right of the title line */
 /* two pairs a row, the label over its value (a card was one pair a line, 171 to 297 px tall) */
@@ -245,3 +246,6 @@ table.si-t thead th { font-size: var(--fs-12); font-weight: 600; color: var(--mu
 .sx-names { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 16px; }
 .sx-names a { display: flex; align-items: center; min-height: var(--ui-ctl-h); color: var(--text); font-size: var(--fs-14); overflow-wrap: anywhere; }
 @media (max-width: 640px) { .sx-names { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; } }
+
+/* task #660 (X6): a long investor name in the drop-down made the page wider than a 320 px screen */
+@media (max-width: 345px) { .sx-lab { max-width: 100%; min-width: 0; } .sx-lab .sx-sel { flex: 0 1 auto; min-width: 0; } }

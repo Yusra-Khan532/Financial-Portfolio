@@ -154,7 +154,7 @@ async def create_alert(request: Request, body: AlertIn, ctx: Ctx = Depends(secur
     if not meta or body.op not in meta["ops"]:
         raise fail(422, "bad_metric", "That condition does not apply to this metric.")
     if body.metric in eng.RETIRED:   # task #283: FinLit Prism is FinLit's only company score
-        raise fail(422, "retired_metric", "That score has been retired. Set the alert on the FinLit Prism score instead.")
+        raise fail(422, "retired_metric", "That score has been retired. Set the alert on Prism Fundamental instead.")
     if not eng.allowed(ctx.plan, body.metric):
         raise fail(403, "plan_required", plan_text(body.metric), plan=meta["tier"])
     keyword = (body.keyword or "").strip().lower() or None
@@ -251,7 +251,7 @@ async def patch_alert(request: Request, aid: str, body: AlertPatch, ctx: Ctx = D
         if "value" in fields and a["metric"] in eng.FIXED_TARGET:
             raise fail(422, "bad_value", "This alert has no target value to change.")
         if a["metric"] in eng.RETIRED and (fields.get("status") == "active" or "value" in fields):   # task #283: kept paused, with its reason
-            raise fail(422, "retired_metric", "This alert watched a retired score, so it stays paused. Delete it, or set a new alert on the FinLit Prism score.")
+            raise fail(422, "retired_metric", "This alert watched a retired score, so it stays paused. Delete it, or set a new alert on Prism Fundamental.")
         sets, args = [], []
         for k, v in fields.items():
             args.append(v)

@@ -25,7 +25,7 @@ describe("task #671: heading levels", () => {
     expect(src("etf/Detail.tsx")).toContain('<h3 id="h-chart" aria-level={2}>');
     expect(src("components/dashboard/NewsBlocks.tsx")).toContain('<h3 id="dsh-learn-bm" className="wod-bms-h" aria-level={2}>');
     expect(src("mf/report/sectionsB.tsx").match(/<h4 aria-level=\{3\}>/g)).toHaveLength(3);
-    expect(src("landing/golive.js")).toContain("<h3 aria-level=\"2\">Equity portfolio <span>+</span> mutual funds + ETFs</h3>");
+    expect(src("landing/golive.js")).toContain("<h3 aria-level=\"2\" id=\"fx-biz-t\">");
   });
 
   it("the fund page's FAQ is one region named 'Questions about this page', not two", () => {
