@@ -120,7 +120,9 @@ export function pinTable(t: HTMLTableElement): () => void {
       const r = real[i];
       if (!r || !m.style) return;
       const cs = getComputedStyle(r);
-      for (const p of LOOKS) m.style.setProperty(p, cs.getPropertyValue(p));
+      // "important": the copy sits outside the page's wrapper, where a site-wide !important rule (styles/finlit-premium.css centres every th) no longer has
+      // its exception for name columns, and would move their labels off their columns (task #849's find: "Company" 100 px to the right on /ipo/all)
+      for (const p of LOOKS) m.style.setProperty(p, cs.getPropertyValue(p), "important");
       if (m instanceof HTMLElement && /^(TH|TD)$/.test(m.tagName)) { m.style.position = isStuck(cs.position) ? "relative" : "static"; m.style.transform = "none"; }
     });
     // a tick box shows the real one's state (checked is a property, not copied by cloneNode)

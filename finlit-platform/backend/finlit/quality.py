@@ -113,6 +113,9 @@ def run(sections: Dict[str, dict], today: Optional[date] = None) -> dict:
     profile = summary.get("profile") or {}
     if settled_shares.built(profile, (summary.get("meta") or {}).get("symbol") or profile.get("symbol")):
         shares = profile["marketCapShares"] / 1e7
+    from . import share_classes
+    if share_classes.covers(profile.get("symbol")):      # task #956: the accounts' count is all shares of both classes, the market value this class's own
+        shares = None
     market_cap = quote.get("marketCapCr")
     if price and shares and market_cap:
         gap = _gap(price * shares, market_cap)

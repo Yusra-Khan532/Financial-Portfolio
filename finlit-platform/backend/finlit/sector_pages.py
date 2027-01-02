@@ -41,6 +41,7 @@ from statistics import median
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from . import sector_data as sd
+from .display_name import ABBREV
 from .sector_history import week_ends
 
 VERSION = 1
@@ -107,12 +108,7 @@ def _med(xs: Sequence[float]) -> Optional[float]:
 _LTD = re.compile(r"[\s,]+(?:ltd\.?|limited)\.?$", re.I)
 # Send-back of 18 Dec 2026 (point 5, "SKY GOLD AND DIAMONDS" on Sector Rotation's Today): a name the data writes all in capitals reads in title case, as
 # the site's one display helper writes it (frontend/src/lib/displayName.ts, task #542): the short forms the market writes in capitals stay so, and
-# "of", "and" and "the" inside a name read lower case. ABBREV is that helper's list word for word (tests/test_sector_pages753.py checks they match).
-ABBREV = frozenset(("SBI ICICI HDFC UTI IDFC LIC DSP HSBC PGIM PPFAS JM WOC NJ BOI ETF ETFS PSU IT ITI ELSS IDCW FMCG ESG MNC US NRI CPSE PSE BFSI AMC "
-                    "ITC NHPC NTPC SRF LNG ONGC GAIL IRCTC NMDC BHEL PI KPR CMS ABB MRF UPL ACC BEL BPCL HPCL IOC IGL MGL NCC RBL HCL TCS AU "
-                    "ESAB RHI CG KEI JSW JK SKF ZF TTK EID GE TD T&D IPCA SBFC CSB PB DLF PVR IRB MOIL NBCC SJVN RVNL IRFC HUDCO REC PFC BSE CDSL MCX CAMS HAL BDL GRSE DCB IIFL LG "
-                    "MIM BLW KFIN NSE CESC GMR IEX LTIM TVS DOMS PNB IDBI UCO BOB AIA VIP KNR PNC EPL PTC GHCL TTML ZEE NLC MMTC KIMS SAIL INOX ICRA CRISIL NIIT MTAR "
-                    "LT BSES CCL GNFC GSFC GSPL KEC NOCIL PCBL RITES SIS TBO IREDA").split())
+# "of", "and" and "the" inside a name read lower case. ABBREV (display_name.py, one list for the server) is that helper's list word for word (tests/test_sector_pages753.py checks they match).
 _SHOUT = re.compile(r"[A-Z]{3}")
 _INNER_SMALL = re.compile(r"(?<=\S)(\s+)(Of|And|The)(?=\s)")
 _CAP_AFTER = re.compile(r"(^|[-(&./])([a-z])")

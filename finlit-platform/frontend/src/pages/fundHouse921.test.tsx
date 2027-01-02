@@ -24,6 +24,16 @@ const open = (path: string, el = <FundHousePage />) => render(<QueryClientProvid
   <MemoryRouter initialEntries={[path]}><Routes><Route path="/funds/house/:slug" element={el} /><Route path="/funds" element={<FundHouses />} /></Routes></MemoryRouter></QueryClientProvider>);
 
 describe("a fund house", () => {
+  it("lists a fund without a Direct Growth plan in a last group, outside the count (task #922)", async () => {
+    get.mockImplementationOnce(async () => ({ ...HOUSE, others: [{ code: 300, name: "Alpha Bond Fund Regular Growth", category: "Liquid" }] }) as never);
+    open("/funds/house/alpha");
+    const last = await screen.findByRole("region", { name: "Funds without a Direct Growth plan" });
+    expect(within(last).getByRole("link").getAttribute("href")).toBe("/funds/300");
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "bond" } });
+    expect(screen.getByRole("status").textContent).toBe("0 of 14");
+    expect(screen.queryByText(/No fund of this house matches/)).toBeNull();
+    expect(within(screen.getByRole("region", { name: "Funds without a Direct Growth plan" })).getAllByRole("link")).toHaveLength(1);
+  });
   it("lists its funds by type, each linked, with the disclaimer and no figure that ranks them", async () => {
     open("/funds/house/alpha");
     const equity = await screen.findByRole("region", { name: "Equity" });

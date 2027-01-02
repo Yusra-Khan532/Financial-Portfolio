@@ -23,10 +23,11 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from .screener.catalog import visitor_count
+from .display_name import display_name
 from .normalize.glossary import TERMS
 from .normalize.sanity import NO_SALES_RATIOS, TOTAL_ONLY, TOTAL_ONLY_RATIOS, no_sales_section, unsold_of
 from .report_format import day_text
-from . import datastory, seo_md, seo_pages, share_pictures
+from . import datastory, fundnames, seo_md, seo_pages, share_pictures
 from .learn import crawlhtml
 from .screener import trading
 
@@ -603,8 +604,8 @@ def _parts(lines: List[str]) -> List[str]:
     return [x for i, x in enumerate(lines) if x and not (isinstance(x, Heading) and (i + 1 == len(lines) or isinstance(lines[i + 1], Heading)))]
 
 
-def _body(h1: str, paragraphs: List[str], links: List[Tuple[str, str]], current: str = "", extra: str = "", lead: str = "", lead_links: Tuple[str, ...] = ()) -> str:
-    """`lead` is the page's own content (search growth, Phase 1): it comes straight after the opening text, before the site's shared links. `lead_links` are the addresses
+def _body(h1: str, paragraphs: List[str], links: List[Tuple[str, str]], current: str = "", extra: str = "", lead: str = "", lead_links: Tuple[str, ...] = (), top: str = "") -> str:
+    """`top` comes straight under the heading (task #922: a fund's plan and its other plans). `lead` is the page's own content (search growth, Phase 1): it comes straight after the opening text, before the site's shared links. `lead_links` are the addresses
     and link texts it already uses, so the shared blocks do not repeat them."""
     paragraphs = list(paragraphs)
     seen_text = " ".join(paragraphs).lower()
@@ -612,9 +613,9 @@ def _body(h1: str, paragraphs: List[str], links: List[Tuple[str, str]], current:
         paragraphs[0] = f"{h1}. {paragraphs[0]}"      # the heading's words are said in the text too
     taken: set = set(lead_links)
     nav = "".join(f'<li><a href="{_e(u)}">{_e(n)}</a></li>' for n, u in links if u not in taken and n.lower() not in taken and not taken.update((u, n.lower())))
-    for href, text in _links_in(lead + extra):   # task #665: the shared block repeats no address or link text the page already has
+    for href, text in _links_in(top + lead + extra):   # task #665: the shared block repeats no address or link text the page already has
         taken.update((href, text.lower()))
-    return ('<main data-seo="1" style="max-width:760px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif">' + f"<h1>{_e(h1)}</h1>"
+    return ('<main data-seo="1" style="max-width:760px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif">' + f"<h1>{_e(h1)}</h1>" + top
             + "".join(f"<h2>{_e(p)}</h2>" if isinstance(p, Heading) else f"<p>{_e(p)}</p>" for p in paragraphs)
             + lead + f'<nav aria-label="Main pages"><ul>{nav}</ul></nav>' + extra + _explore(current, taken) + "</main>")
 
@@ -663,6 +664,8 @@ def render_static(base: str, path: str, listed: str = "") -> Rendered:
     if own is None:
         return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras + [SITE_NOTE], NAV, p), "index", pg.title)   # the note: task #687
     lead, used = seo_pages.lead_html(own)
+    if not p:   # task #666: the home page says first who runs it, in the words of the About page, the JSON-LD and llms.txt; assistants that run no scripts quote this
+        lead = f"<h2>What is {SITE_NAME}?</h2><p>{_e(ABOUT_FIRST)}</p><p>{_e(DISAMBIGUATION)}</p>" + lead
     return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras, NAV, p, lead=lead + listed + f"<p>{_e(SITE_NOTE)}</p>", lead_links=used), "index", pg.title)
 
 
@@ -809,8 +812,8 @@ def _month_text(d: Any) -> str:
 
 def fund_facts(code: int, row: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
     """(sentences, own HTML with links, the addresses it links) for /funds/<code>: what the stored row holds about this scheme, each figure with its date."""
-    name, amc, cat = row["name"], row["amc"], row["category"]
-    plan = " ".join(x for x in (row.get("plan") if row.get("plan") != "Unspecified" else "", row.get("option_class") if row.get("option_class") != "Other" else "") if x)
+    name, amc, cat = display_name(row["name"]), row["amc"], row["category"]
+    plan = fundnames.plan_words({**row, "name": ""})
     nav, nav_day = row.get("nav"), row.get("nav_date")
     short = cat.split(" - ")[-1]
     out = [f"{name} is {'an' if short[:1].lower() in 'aeiou' else 'a'} {short} scheme from {amc}" + (f" ({plan} plan)." if plan else ".")]
@@ -875,21 +878,31 @@ def fund_facts(code: int, row: Dict[str, Any]) -> Tuple[List[str], str, Tuple[st
             own += (f'<p>The <a href="{_e(u)}">Growth option of the same fund and plan</a> (scheme code {int(g["code"])}) returned, before payouts: '
                     + _e("; ".join(gr)) + ".</p>")
             used.append(u)
-    kin = [k for k in row.get("kin") or [] if k.get("code") and k.get("plan")][:6]
-    if kin:
-        items = []
-        for k in kin:
-            u = f"/funds/{int(k['code'])}"
-            what = ", ".join(x for x in (f"{k['plan']} plan" if k["plan"] != "Unspecified" else "", k.get("option_label") or "") if x) or f"scheme code {int(k['code'])}"
-            navk = f" (NAV Rs {k['nav']:,.4f} on {day_text(k['nav_date'])})" if _num(k.get("nav")) and isinstance(k.get("nav_date"), date) else ""
-            items.append(f'<a href="{_e(u)}">{_e(what)}</a>{_e(navk)}')
-            used.append(u)
-        own += "<p>Other plans and options of the same fund on FinLit: " + "; ".join(items) + ".</p>"
     terms = _fund_terms(row, bool(rets), bool(vols))
     if terms:
         own += "<p>Terms on this page, explained in the FinLit glossary: " + ", ".join(_term_link(t, TERMS[t]["term"]) for t in terms) + ".</p>"
         used += [f"/glossary/{t}" for t in terms]
     return _parts(out), own, tuple(used)
+
+
+def fund_top(code: int, row: Dict[str, Any]) -> Tuple[str, Tuple[str, ...]]:
+    """(HTML, the addresses it links) of the lines under a fund's heading (task #922): its plan, option and expense ratio, and a link to every other live plan
+    of the fund. It was the first six: 642 pages of funds with more plans were linked from no page."""
+    plan, option, ter = str(row.get("plan") or ""), fundnames.option_words(row.get("option_class"), row.get("option_label")), _num(row.get("ter"))
+    said = [f"{plan} plan" if plan in ("Direct", "Regular") else "", f"{option} option" if option else ""]
+    line = ", ".join(x for x in said if x)
+    line = (line[:1].upper() + line[1:] + "." if line else "") + (f" Expense ratio {ter:.2f}% a year." if ter is not None else "")
+    items, used = [], []
+    kin = [k for k in row.get("kin") or [] if k.get("code")]
+    words = [fundnames.plan_words({**k, "name": ""}) for k in kin]
+    for k, w in zip(kin, words):
+        u, n = f"/funds/{int(k['code'])}", int(k["code"])
+        what = (w + (f" ({n})" if words.count(w) > 1 else "")) if w else f"scheme code {n}"
+        navk = f" (NAV Rs {k['nav']:,.4f} on {day_text(k['nav_date'])})" if _num(k.get("nav")) and isinstance(k.get("nav_date"), date) else ""
+        items.append(f'<a href="{_e(u)}">{_e(what)}</a>{_e(navk)}')
+        used.append(u)
+    out = f"<p>{_e(line.strip())}</p>" if line.strip() else ""
+    return out + ("<p>Other plans of this fund: " + "; ".join(items) + ".</p>" if items else ""), tuple(used)
 
 
 def _fund_terms(row: Dict[str, Any], rets: bool, vols: bool) -> List[str]:
@@ -905,40 +918,7 @@ def _fund_terms(row: Dict[str, Any], rets: bool, vols: bool) -> List[str]:
     return list(dict.fromkeys(t for t in want if t and t in TERMS))
 
 
-# What AMFI's scheme names carry in brackets that is not the fund's name: a former name, or a note on segregated portfolios
-_FUND_ASIDE = re.compile(r"erstwhile|former|known? as|earlier|previous|segregated portfolio", re.I)
-
-
-def fund_short_name(name: str) -> str:
-    """The scheme's name for a search title: without "(erstwhile ...)", "(formerly ...)" and the notes on segregated portfolios. The page itself says the
-    whole name. A bracket AMFI never closes ("(Formerly Union Tax Saver (ELSS) Fund") runs to the end; every other bracket is part of the name."""
-    out, i = "", 0
-    while i < len(name):
-        if name[i] == "(":
-            depth, j = 0, i
-            while j < len(name):
-                depth += (name[j] == "(") - (name[j] == ")")
-                j += 1
-                if depth == 0:
-                    break
-            if _FUND_ASIDE.search(name[i:j]):
-                i = j
-                continue
-        out += name[i]
-        i += 1
-    return " ".join(out.split()).rstrip(" -,&") or name
-
-
-def fund_title(code: int, row: Dict[str, Any]) -> str:
-    """A fund's search title: always the whole name, so no two funds share one (26 Dec 2026: cut at 46 characters, 53 funds of the sitemap shared 23 titles,
-    and others ended in "(erstwhile" or "Fund of"). The words after the name give way first; a few very long names make a title over 70 characters.
-    `twins`: other active schemes AMFI lists under the very same name, plan and kind of option; then the scheme code tells them apart."""
-    name = fund_short_name(row["name"]) + (f" ({code})" if row.get("twins") else "")
-    fof = re.sub(r"\bFund of Funds?\b", "FoF", name, flags=re.I)
-    for t in (f"{name} NAV, Returns and Details | {BRAND}", f"{name} NAV and Returns | {BRAND}", f"{name} NAV | {BRAND}", f"{fof} NAV and Returns | {BRAND}", f"{fof} NAV | {BRAND}"):
-        if len(t) <= 70:
-            return t
-    return f"{fof} | {BRAND}"
+fund_short_name, fund_title = fundnames.short_name, fundnames.title      # task #922: how a fund page is called (fundnames.py)
 
 
 def render_fund(base: str, code: int, row: Dict[str, Any]) -> Rendered:
@@ -947,21 +927,21 @@ def render_fund(base: str, code: int, row: Dict[str, Any]) -> Rendered:
     Task #665 (part 6): the page's own words (fund_facts) say every stored figure of the scheme, so the page is more than the site's shared links."""
     if row.get("etf"):
         return moved(f"/etfs/{quote(str(row['etf']), safe='')}")
-    name, amc, cat = row["name"], row["amc"], row["category"]
+    name, amc = fundnames.heading(code, row), row["amc"]            # task #922: the plan and the option are part of the page's name
     title = fund_title(code, row)
     nav = row.get("nav")
-    nav_txt = f"Latest NAV Rs {nav:,.4f} on {day_text(row['nav_date'])}." if nav and row.get("nav_date") else "The latest NAV is not available yet."
-    desc = f"{name}: {cat} from {amc}. {nav_txt} Returns, risk and holdings described from public data. Information only, not investment advice."
-    if len(desc) > 160:
-        desc = desc[:157].rsplit(" ", 1)[0] + "..."
+    nav_txt = f"NAV Rs {nav:,.4f} on {day_text(row['nav_date'])}." if nav and row.get("nav_date") else "The latest NAV is not available yet."
+    desc = fundnames.described(code, row, nav_txt)
     facts, own, used = fund_facts(code, row)
+    top, kin = fund_top(code, row)
+    used += kin
     house = row.get("house")            # task #921 (PR D): {slug, name} of its fund house's page, when the house has one
     ld = [_crumbs(base, [("Mutual funds", "/funds")] + ([(house["name"], f"/funds/house/{house['slug']}")] if house else []) + [(name, f"/funds/{code}")]),
           {"@context": "https://schema.org", "@type": "InvestmentFund", "name": name, "url": f"{base}/funds/{code}", "description": desc, "provider": {"@type": "Organization", "name": amc}}]
     ok = bool(row.get("active"))
-    card = share_pictures.fund(code, row, " ".join(x for x in (row.get("plan"), row.get("option_class")) if x and x not in ("Unspecified", "Other")))
+    card = share_pictures.fund(code, {**row, "name": display_name(row["name"])}, fundnames.plan_words({**row, "name": ""}))
     return Rendered(200, _head(base, f"funds/{code}", title, desc, ok, ld, "article", share_pictures.address(card)),
-                    _body(name, facts, NAV, f"funds/{code}", lead=own + f"<p>{_e(MF_NOTE)}</p>", lead_links=used), "index" if ok else "noindex", title, card=card)
+                    _body(name, facts, NAV, f"funds/{code}", lead=own + f"<p>{_e(MF_NOTE)}</p>", lead_links=used, top=top), "index" if ok else "noindex", title, card=card)
 
 
 def render_fund_house(base: str, h: Dict[str, Any]) -> Rendered:
@@ -973,7 +953,8 @@ def render_fund_house(base: str, h: Dict[str, Any]) -> Rendered:
     first = f"{name} has {n} {funds} on FinLit in the Direct plan with the Growth option: {kinds}."
     desc = _fit(first, "Open any for its NAV, returns, risk and cost.", "Information only.")
     lead = "".join(f"<h2>{_e(g['label'])} ({len(g['funds'])})</h2><ul>" + "".join(
-        f'<li><a href="/funds/{f["code"]}">{_e(f["name"])}</a> · {_e(f["category"])}</li>' for f in g["funds"]) + "</ul>" for g in h["groups"])
+        f'<li><a href="/funds/{f["code"]}">{_e(display_name(f["name"]))}</a> · {_e(f["category"])}</li>' for f in g["funds"]) + "</ul>"
+        for g in h["groups"] + ([{"label": fundnames.OTHERS, "funds": h["others"]}] if h.get("others") else []))
     paras = [first, "Each name opens the fund's page: its NAV, past returns, risk, size and expense ratio, each with its date. The Regular plan and the payout options are linked from there.",
              "The list is A to Z within each type, not a ranking."]
     ld = [_crumbs(base, [("Mutual funds", "/funds"), (name, "/" + path)]),
@@ -1066,7 +1047,7 @@ def company_facts(sections: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         return None
     meta, prof, quote_ = s.get("meta") or {}, s.get("profile") or {}, s.get("quote") or {}
     dq = s.get("dataQuality") or {}
-    out: Dict[str, Any] = {**({"capNote": prof["marketCapNote"]} if prof.get("marketCapNote") else {}), "legal": prof.get("name"), "nse": prof.get("nse"), "bse": prof.get("bse"), "isin": meta.get("isin"), "industry": prof.get("industry"),
+    out: Dict[str, Any] = {**({"capNote": prof["marketCapNote"]} if prof.get("marketCapNote") else {}), "legal": prof.get("legalName") or prof.get("name"), "nse": prof.get("nse"), "bse": prof.get("bse"), "isin": meta.get("isin"), "industry": prof.get("industry"),
                            "basic": prof.get("subIndustry") or prof.get("sector"), "macro": prof.get("macroSector"), "website": prof.get("website"),
                            "statement": meta.get("statement") or dq.get("statement"), "built": str(meta.get("generatedAt") or "")[:10] or None,
                            "priceAsOf": dq.get("priceAsOf"), "fundamentalsAsOf": dq.get("fundamentalsAsOf"), "isBank": bool(dq.get("isBank"))}
@@ -1317,6 +1298,7 @@ DESC_MAX_COMPANY = 155
 def render_company(base: str, symbol: str, name: str, sector: Optional[str], facts: Optional[Dict[str, Any]] = None, group: Optional[Dict[str, str]] = None) -> Rendered:
     sym = symbol.upper()
     f = facts or {}
+    waiting = bool(f.get("waiting"))           # task #955: a share FinLit added itself, without statements yet: noindex until it has them
     missing = str(f.get("missing") or "")      # task #663: no figures at all, and why (seofacts.why_none)
     if missing:
         f = {}
@@ -1395,7 +1377,8 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     body = _body(f"{short} share price, financials and results" if lead else f"{name} ({sym}) share analysis", [intro] if lead else [intro, DISCLAIMER], NAV, f"stocks/{sym}",
                  lead=lead, lead_links=tuple(links))
     card = share_pictures.company(sym, short, codes.replace(", ", " · "), ind, f)
-    return Rendered(200, _head(base, f"stocks/{sym}", title, desc, True, ld, "article", share_pictures.address(card)), body, "index", title, card=card)
+    return Rendered(200, _head(base, f"stocks/{sym}", title, desc, not waiting, ld, "article", share_pictures.address(card), follow=waiting), body,
+                    "noindex" if waiting else "index", title, card=card, follow=waiting)
 
 
 NEAR_TERMS = 6

@@ -29,7 +29,7 @@ from datetime import date, datetime
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
-from . import seo, settled_shares
+from . import seo, settled_shares, share_classes
 
 log = logging.getLogger(__name__)
 IST = ZoneInfo("Asia/Kolkata")
@@ -53,15 +53,33 @@ def pick(statements: Iterable[str], consolidated: bool) -> Optional[str]:
     return want if want in got else next(iter(sorted(got)), None)
 
 
+def has_figures(f: Optional[Dict[str, Any]]) -> bool:
+    """Is there one real figure of the company in these facts? Task #953: a report can be stored and hold none (every statement empty, no price: the
+    provider had nothing for it); its page then showed no figure and no reason. The name, the industry and the peers are no figures of its own."""
+    f = f or {}
+    if any(f.get(k) for k in ("price", "high52", "low52", "metrics", "owners", "dividend")):
+        return True
+    return any(v is not None for part in ("quarter", "years") for key in ("revenue", "profit") for v in ((f.get(part) or {}).get(key) or []))
+
+
+def has_statements(financials: Any) -> bool:
+    """Does the stored report hold one figure in any statement? A young company's two or three years are too few for this page's tables, and yet
+    its report is not empty."""
+    f = financials if isinstance(financials, dict) else {}
+    tables = [t for part in ("yearly", "quarterly") for t in (f.get(part) or {}).values() if isinstance(t, dict)]
+    return any(v is not None for t in tables for row in (t.get("rows") or {}).values() if isinstance(row, list) for v in row)
+
+
 async def stored(conn: Any, symbol: str, consolidated: bool) -> Optional[Dict[str, Any]]:
     """The kept facts record of a company that has no stored report, or None."""
     rows = await conn.fetch("SELECT statement, facts FROM seo_facts WHERE symbol = $1", symbol)
     by = {r["statement"]: r["facts"] for r in rows}
-    statement = pick(by, consolidated)
-    if statement is None:
-        return None
-    facts = by[statement]
-    return json.loads(facts) if isinstance(facts, (str, bytes)) else facts
+    while by:       # a record without a figure is no record (task #953): the other basis is asked before the page is left without
+        facts = by.pop(pick(by, consolidated))
+        facts = json.loads(facts) if isinstance(facts, (str, bytes)) else facts
+        if has_figures(facts):
+            return facts
+    return None
 
 
 # Task #664 (S4): what in a facts record moves with the price, so it is no change of the page's own figures: the price itself, its day, the 52-week
@@ -220,6 +238,8 @@ async def why_none(conn: Any, sym: str) -> str:
         return f"its last load, on {day}, did not pass FinLit's accuracy checks, so its figures are held back."
     if row and row["status"] == "failed":
         return f"its last load, on {day}, did not complete. It is tried again."
+    if row and row["status"] in ("ok", "warnings"):     # task #953: loaded, and nothing in it
+        return f"its last load, on {day}, brought no figures that this page can show."
     return "its statements have not been loaded yet."
 
 
@@ -234,7 +254,7 @@ async def page(app: Any, symbol: str) -> Optional[tuple]:
     if hit:
         return value
     async with app.state.store.pool.acquire() as conn:
-        row = await conn.fetchrow("SELECT name, sector, has_consolidated FROM companies WHERE symbol = $1", sym)
+        row = await conn.fetchrow("SELECT name, sector, has_consolidated, provider_codes ? 'added' AS added FROM companies WHERE symbol = $1", sym)
         facts, group = None, None
         if row:
             try:    # search growth, Phase 1: the company's own stored figures; any failure here leaves the page with its name and sector, never an error
@@ -250,6 +270,8 @@ async def page(app: Any, symbol: str) -> Optional[tuple]:
                 log.warning("seo reason not read for %s", sym.replace("\r", "").replace("\n", ""), exc_info=True)
     if facts and not facts.get("missing"):
         facts = await with_identity(app, sym, facts)
+    if row and row.get("added") and not (facts or {}).get("fundamentalsAsOf") and not (facts or {}).get("quarter"):
+        facts = {**(facts or {}), "waiting": True}       # task #955: not offered to search engines yet (exchange_shares.NO_STATEMENTS)
     value = (row["name"], row["sector"], facts, group) if row else None
     seo.remember(sym, value)    # type: ignore[arg-type]
     return value
@@ -293,12 +315,25 @@ async def with_identity(app, sym: str, facts: dict) -> dict:
 async def company_facts(conn, sym: str, consolidated: bool) -> tuple:
     """The facts the crawler HTML shows, from the same stored sections the report reads, trimmed to what a visitor who is not signed in is sent
     (redact_section at the visitor's plan), so the page never says more than the app shows that visitor. One query, a second for the kept record
-    when no report is stored, a third for the score row when neither is; the parsed facts are small (about 2 KB)."""
+    when no report is stored, a third for the score row when neither is; the parsed facts are small (about 2 KB). A stored report without one figure
+    counts as none stored (task #953)."""
     from .auth.entitlements import redact_section
     from .auth.service import ANON
     rows = await conn.fetch("SELECT statement, section, body FROM snapshots WHERE symbol = $1 AND section = ANY($2::text[])", sym, list(SECTIONS))
-    statement = pick({r["statement"] for r in rows if r["section"] == "summary"}, consolidated)
-    if statement is None:
+    facts, left = None, {r["statement"] for r in rows if r["section"] == "summary"}
+    while left and facts is None:
+        statement = pick(left, consolidated)
+        left.discard(statement)
+        sections = {}
+        for r in rows:
+            if r["statement"] == statement:
+                body = r["body"] if isinstance(r["body"], (bytes, bytearray)) else str(r["body"]).encode()
+                body, _ = settled_shares.guard_body(r["section"], bytes(body), "", sym)      # task #935: read past store.get_section, so its guard is laid here
+                body, _ = share_classes.guard_body(r["section"], bytes(body), "", sym)                    # and task #956's
+                sections[r["section"]] = redact_section(r["section"], json.loads(body), ANON.plan)
+        facts = seo.company_facts(sections)
+        facts = facts if has_figures(facts) or has_statements(sections.get("financials")) else None
+    if facts is None:
         # task #663: no stored report (the bulk scoring keeps only a score row, the prune drops reports nobody opened): the facts kept on their own
         facts = await stored(conn, sym, consolidated)
         if facts is None:
@@ -306,15 +341,7 @@ async def company_facts(conn, sym: str, consolidated: bool) -> tuple:
             facts = from_score(row) if row else None
         if facts is None:
             return None, None
-        facts = settled_shares.on_facts(facts, sym)
-    else:
-        sections = {}
-        for r in rows:
-            if r["statement"] == statement:
-                body = r["body"] if isinstance(r["body"], (bytes, bytearray)) else str(r["body"]).encode()
-                body, _ = settled_shares.guard_body(r["section"], bytes(body), "", sym)      # task #935: read past store.get_section, so its guard is laid here
-                sections[r["section"]] = redact_section(r["section"], json.loads(body), ANON.plan)
-        facts = seo.company_facts(sections)
+        facts = share_classes.on_facts(settled_shares.on_facts(facts, sym), sym)
     try:
         from . import sector_api
         group = sector_api.group_of(sym)
