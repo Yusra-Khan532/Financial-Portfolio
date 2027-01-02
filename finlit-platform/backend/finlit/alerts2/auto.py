@@ -23,7 +23,7 @@ from .text import IST, clock, crore, day, long_day, number, pct, updown
 RESULT_SHOWN_DAYS = 5          # results filed longer ago than this are not news
 LATE_FILING_DAYS = 60          # a shareholding filed after the day's message goes in the next weekly message
 BIG_DEAL_LINES = 12
-PLAN_NAME = {"mfetf": "Mutual Fund + ETF", "equity": "Equity Portfolio", "combined": "Combined", "gold": "Gold", "platinum": "Platinum"}
+PLAN_NAME = {"mfetf": "Mutual Fund + ETF", "gold": "Gold", "platinum": "Platinum"}          # task #959: a plan no longer offered is not named, "your paid plan"
 
 
 class Member(NamedTuple):
@@ -234,7 +234,7 @@ async def plan_expiring(conn: Any, ms: List[Member], now: datetime, opts: Dict[s
         step = 7 if 5 <= left <= 7 else 1 if 0 <= left <= 1 else None
         if step is None:
             continue
-        plan = PLAN_NAME.get(plan_key(m.key), "FinLit")
+        plan = PLAN_NAME.get(plan_key(m.key), "paid")
         when = {0: "today", 1: "tomorrow"}.get(left, f"in {left} days")
         out.append(_event(m, m.auto["plan_expiring"], "plan_expiring", f"Your {plan} plan ends {when}", f"It ends on {long_day(end)}. After that, alerts above the Free limit will be paused. Nothing is deleted.", f"plan:{end}:{step}",
                           ("finlit_plan_expiring", [plan, long_day(end)]), link="/plans", counts=False))

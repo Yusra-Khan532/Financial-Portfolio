@@ -336,6 +336,9 @@ async def test_plan_that_ends(w):
         await jobs.hourly(w.store, at(9, d=date(2026, 12, d)))
     assert [(r["created_at"].astimezone(IST).day, r["title"]) for r in await w.sent()] == [(23, "Your Platinum plan ends in 7 days"), (29, "Your Platinum plan ends tomorrow")]
     assert {m["counts"] for m in await w.queue()} == {False} and (await w.sent())[0]["user_id"] == u
+    old = await w.member("old", until=at(23, 0, date(2026, 12, 30)), plan="equity")                       # task #959: no longer offered, so not named; the notice still comes
+    await jobs.hourly(w.store, at(10, d=date(2026, 12, 29)))
+    assert [r["title"] for r in await w.sent(old)] == ["Your paid plan ends tomorrow"]
 
 
 # ------------------------------------------------------------------------------------------------------------------ weekly and monthly
