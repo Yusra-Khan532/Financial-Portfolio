@@ -35,10 +35,11 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
-          cache: pip
-          cache-dependency-path: finlit-platform/backend/finlit/world/offload/runners/writer-requirements.txt
       - name: Lint the offload workflows (counts only in public logs)
         run: python -m finlit.world.offload.lint
+      # Built on this machine in every run, so setup-python keeps no pip cache (2 Jan 2027): llama.cpp compiles for the processor it is built on, and GitHub's
+      # machines are of several kinds. The pip cache gave a build from one kind to another, and the run ended at once with "Illegal instruction"
+      # (exit 132; each of the own writer's four runs from 31 Dec to 2 Jan). The build takes 2 to 4 minutes of the run's time.
       - name: Install the model runner (llama-cpp-python, MIT)
         run: python -m pip install -q -r finlit/world/offload/runners/writer-requirements.txt
       - name: Write the answers and send them
