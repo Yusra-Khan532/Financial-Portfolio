@@ -80,7 +80,9 @@ export type FundDetail = Facts & {
   /** Task #656: the NAV in use across all schemes; a live scheme with an older navDate shows it in amber. */
   navLatest?: string | null;
   returns: Record<"1m" | "6m" | "1y" | "3y" | "5y", Ret>; retDate?: string | null; risk: Risk; returnsNote: string | null; series: Partial<Record<RangeKey, Points>>; history: HistoryInfo;
-  family: { code: number; name: string; plan: string; optionClass: string; option: string; nav: number | null; navDate: string | null; active: boolean }[];
+  family: { code: number; name: string; plan: string; optionClass: string; option: string; nav: number | null; navDate: string | null; active: boolean; words?: string }[];
+  /** Task #922: the page's heading and tab title, as the server's own page says them (backend fundnames.py): the fund's name, then its plan and option. */
+  heading?: string; pageTitle?: string;
   notAvailable?: { items: string[]; reasons?: Record<string, string>; why: string } | null;   // task #281: only what is missing for this scheme; null when nothing is
   growthReturns?: GrowthReturns | null; growthReturnsWhy?: string | null;   // task #281: an IDCW option's same-plan Growth option, labelled
   etfSymbol?: string | null;   // task #542 (item 14): set when this scheme is an ETF; its one page is /etfs/<symbol>
