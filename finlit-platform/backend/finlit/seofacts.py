@@ -223,6 +223,41 @@ async def why_none(conn: Any, sym: str) -> str:
     return "its statements have not been loaded yet."
 
 
+# Task #948: a company without a report is a real company all the same (RBL Bank, whose figures the accuracy check holds back): what FinLit does hold of it.
+KNOWN_PEERS, KNOWN_FILINGS = 6, 6
+WHO_SQL = ("SELECT c.nse_code, c.bse_code, k.macro_sector, k.sector, k.industry, k.basic_industry FROM companies c LEFT JOIN company_classification k ON k.symbol = c.symbol "
+           "WHERE c.symbol = $1")
+LISTED_SQL = ("SELECT ig_id, name, listing_date FROM ipo_gmp WHERE listing_date <= current_date AND (nse = $1 OR bse = NULLIF($2, '')) ORDER BY listing_date DESC LIMIT 1")
+# the largest companies of its own basic industry that have a report, named A to Z on the page: no order of size is said
+PEERS_SQL = ("SELECT symbol, name FROM (SELECT c.symbol, c.name, max(s.market_cap) AS cap FROM company_classification k JOIN companies c ON c.symbol = k.symbol "
+             "JOIN scores s ON s.symbol = c.symbol AND s.model = 'v1' WHERE k.basic_industry = $1 AND c.symbol <> $2 AND c.symbol !~* '-RE[0-9]*$' "
+             "GROUP BY 1, 2 ORDER BY cap DESC NULLS LAST, 1 LIMIT $3) x ORDER BY lower(name), symbol")
+FILINGS_SQL = ("SELECT title, link, item_date FROM feed_items WHERE symbol = $1 AND source = 'Exchange filing' AND item_date <= current_date ORDER BY item_date DESC, id DESC LIMIT $2")
+
+
+async def known(conn: Any, sym: str) -> Dict[str, Any]:
+    """What is held of a company that has no figures: its symbols, its place in NSE's classification, its listing from the IPO record, companies of the same
+    basic industry and its latest exchange filings. Never a figure. A part that cannot be read is left out; never raises."""
+    out: Dict[str, Any] = {}
+
+    async def part(name: str, read: Any) -> Any:
+        try:
+            return await read
+        except Exception:
+            log.warning("seo: %s of %s not read", name, sym.replace("\r", "").replace("\n", ""), exc_info=True)
+            return None
+    who = await part("classification", conn.fetchrow(WHO_SQL, sym))
+    if who:
+        out.update({"nse": who["nse_code"] or None, "bse": who["bse_code"] or None, "macro": who["macro_sector"], "sector": who["sector"], "industry": who["industry"], "basic": who["basic_industry"]})
+        if who["basic_industry"]:
+            out["peers"] = [(r["symbol"], r["name"]) for r in await part("peers", conn.fetch(PEERS_SQL, who["basic_industry"], sym, KNOWN_PEERS)) or []]
+    ipo = await part("listing", conn.fetchrow(LISTED_SQL, sym, (who["bse_code"] if who else None) or ""))
+    if ipo:
+        out["listing"] = {"id": ipo["ig_id"], "name": ipo["name"], "day": ipo["listing_date"].isoformat()}
+    out["filings"] = [(r["item_date"].isoformat(), r["title"], r["link"]) for r in await part("filings", conn.fetch(FILINGS_SQL, sym, KNOWN_FILINGS)) or []]
+    return out
+
+
 # ---------------------------------------------------------------- the company page's facts, as the crawler page and the report's answers read them
 async def page(app: Any, symbol: str) -> Optional[tuple]:
     """A company page's (name, sector, facts, group), or None for an unknown symbol: the stored report first, else the kept record, else its score row's
@@ -245,11 +280,14 @@ async def page(app: Any, symbol: str) -> Optional[tuple]:
             facts = await with_next_results(conn, sym, facts)
         if row and not facts:
             try:
-                facts = {"missing": await why_none(conn, sym)}
+                facts = {"missing": await why_none(conn, sym), "known": {}}
+                facts["known"] = await known(conn, sym)      # apart: the reason above stays whatever fails here
             except Exception:
-                log.warning("seo reason not read for %s", sym.replace("\r", "").replace("\n", ""), exc_info=True)
+                log.warning("seo reason or what is held not read for %s", sym.replace("\r", "").replace("\n", ""), exc_info=True)
     if facts and not facts.get("missing"):
         facts = await with_identity(app, sym, facts)
+    elif facts:
+        facts["known"] = await with_identity(app, sym, facts.get("known") or {})
     value = (row["name"], row["sector"], facts, group) if row else None
     seo.remember(sym, value)    # type: ignore[arg-type]
     return value

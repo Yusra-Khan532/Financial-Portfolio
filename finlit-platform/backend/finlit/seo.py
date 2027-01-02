@@ -1314,12 +1314,44 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
 DESC_MAX_COMPANY = 155
 
 
+def _codes(sym: str, held: Dict[str, Any]) -> str:
+    """ "NSE: RBLBANK, BSE: 540065", from the exchange codes held."""
+    nse, bse = held.get("nse"), held.get("bse")
+    return ", ".join(x for x in (f"NSE: {nse}" if nse else "", f"BSE: {bse}" if bse else "") if x) or (f"BSE: {sym}" if sym.isdigit() else f"NSE: {sym}")
+
+
+def _company_known(name: str, sym: str, held: Dict[str, Any], missing: str) -> Tuple[str, str, List[str]]:
+    """(first paragraph, own HTML, the addresses it links) of a company without a report (task #948, seofacts.known): never a figure."""
+    short, basic, links = short_name(name), held.get("basic") or held.get("industry"), []      # type: str, Any, List[str]
+    levels = [x for x in dict.fromkeys((held.get("macro"), held.get("sector"), held.get("industry"), held.get("basic"))) if x]
+    intro = f"{held.get('legal') or name} ({_codes(sym, held)}) is a listed Indian company" + (f" in the {basic} industry" if basic else "") + f". No figures are shown for {short} yet: {missing} This is what FinLit holds of it."
+    lead = "<h2>The company on the exchange</h2>"
+    if levels:
+        lead += f"<p>In the National Stock Exchange's classification it stands under {_e(' > '.join(levels))}.</p>"
+    if held.get("isin"):
+        lead += f"<p>The ISIN of its share is {_e(held['isin'])}.</p>"
+    if held.get("listing"):
+        x = held["listing"]
+        links.append(f"/ipo/{int(x['id'])}")
+        lead += f'<p>It was listed on {say_day(_day(x["day"]))}, after its <a href="{links[-1]}">{_e(x["name"])} IPO</a>.</p>'
+    if held.get("filings"):
+        def item(day: str, title: str, link: Any) -> str:
+            text = _e(_clip(" ".join(str(title).split()), 200))
+            return f"<li>{say_day(_day(day))}: " + (f'<a href="{_e(link)}" rel="nofollow noopener">{text}</a>' if str(link or "").startswith("https://") else text) + "</li>"
+        lead += "<h2>Its latest exchange filings</h2><ul>" + "".join(item(*x) for x in held["filings"]) + "</ul>"
+    if held.get("peers"):
+        lead += f"<h2>Other companies in {_e(basic)}, A to Z</h2><ul>" + "".join(f'<li><a href="/stocks/{_e(s)}">{_e(short_name(n))} ({_e(s)})</a></li>' for s, n in held["peers"]) + "</ul>"
+        links += [f"/stocks/{s}" for s, _ in held["peers"]]
+    return intro, lead + "<p>From the exchanges' lists and the company's own filings; no figure is shown. Information only, not investment advice.</p>", links
+
+
 def render_company(base: str, symbol: str, name: str, sector: Optional[str], facts: Optional[Dict[str, Any]] = None, group: Optional[Dict[str, str]] = None) -> Rendered:
     sym = symbol.upper()
     f = facts or {}
     missing = str(f.get("missing") or "")      # task #663: no figures at all, and why (seofacts.why_none)
+    held: Dict[str, Any] = {}
     if missing:
-        f = {}
+        held, f = f.get("known") or {}, {}
     short = short_name(name)
     m = f.get("metrics") or {}
     # task #631 DC1: the figures are dated by the quote they come from (its own day); the report's build day was used first, so a price
@@ -1366,6 +1398,9 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
             desc = f"{short} ({nse}): " + ", ".join(nums) + (f" ({say_day(price_day)})" if price_day else "") + ". Results, growth, owners and peers, described from filings."
     else:
         desc = f"{name} ({sym}){where}: financial statements, ratios, peers, ownership and a plain-English reading of its financial health. Information only, not investment advice."
+    if held.get("basic"):       # no price and no results on it, so its title does not promise them
+        title = _title(f"{short} ({sym}): Listing, Filings and Similar Companies | {BRAND}", f"{short}: Listing, Filings and Similar Companies | {BRAND}", f"{short}: Listing and Filings | {BRAND}")
+        desc = _fit(f"{name} ({_codes(sym, held)}) is in NSE's {held['basic']} industry.", "Its listing, filings and similar companies.", "Figures are not shown yet; the page says why.")
     if len(desc) > DESC_MAX_COMPANY:
         desc = desc[:DESC_MAX_COMPANY - 3].rsplit(" ", 1)[0] + "..."
     corp: Dict[str, Any] = {"@type": "Corporation", "name": short, "legalName": f.get("legal") or name, "tickerSymbol": f"NSE:{f.get('nse') or sym}"}
@@ -1392,8 +1427,12 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
         intro += f" It formerly traded as {' and '.join(f['formerly'])}."
     if missing:
         intro += f" No figures are shown for {short} yet: {missing}"
-    body = _body(f"{short} share price, financials and results" if lead else f"{name} ({sym}) share analysis", [intro] if lead else [intro, DISCLAIMER], NAV, f"stocks/{sym}",
-                 lead=lead, lead_links=tuple(links))
+    if any(held.get(k) for k in ("basic", "industry", "filings", "listing", "nse", "bse")):       # task #948: a real company without a report: what is known of it instead
+        intro, lead, links = _company_known(name, sym, held, missing)
+        body = _body(f"{name} ({sym}): what FinLit holds", [intro], NAV, f"stocks/{sym}", lead=lead, lead_links=tuple(links))
+    else:
+        body = _body(f"{short} share price, financials and results" if lead else f"{name} ({sym}) share analysis", [intro] if lead else [intro, DISCLAIMER], NAV, f"stocks/{sym}",
+                     lead=lead, lead_links=tuple(links))
     card = share_pictures.company(sym, short, codes.replace(", ", " · "), ind, f)
     return Rendered(200, _head(base, f"stocks/{sym}", title, desc, True, ld, "article", share_pictures.address(card)), body, "index", title, card=card)
 
