@@ -29,7 +29,7 @@ from datetime import date, datetime
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
-from . import seo, settled_shares
+from . import seo, settled_shares, share_classes
 
 log = logging.getLogger(__name__)
 IST = ZoneInfo("Asia/Kolkata")
@@ -234,7 +234,7 @@ async def page(app: Any, symbol: str) -> Optional[tuple]:
     if hit:
         return value
     async with app.state.store.pool.acquire() as conn:
-        row = await conn.fetchrow("SELECT name, sector, has_consolidated FROM companies WHERE symbol = $1", sym)
+        row = await conn.fetchrow("SELECT name, sector, has_consolidated, provider_codes ? 'added' AS added FROM companies WHERE symbol = $1", sym)
         facts, group = None, None
         if row:
             try:    # search growth, Phase 1: the company's own stored figures; any failure here leaves the page with its name and sector, never an error
@@ -250,6 +250,8 @@ async def page(app: Any, symbol: str) -> Optional[tuple]:
                 log.warning("seo reason not read for %s", sym.replace("\r", "").replace("\n", ""), exc_info=True)
     if facts and not facts.get("missing"):
         facts = await with_identity(app, sym, facts)
+    if row and row.get("added") and not (facts or {}).get("fundamentalsAsOf") and not (facts or {}).get("quarter"):
+        facts = {**(facts or {}), "waiting": True}       # task #955: not offered to search engines yet (exchange_shares.NO_STATEMENTS)
     value = (row["name"], row["sector"], facts, group) if row else None
     seo.remember(sym, value)    # type: ignore[arg-type]
     return value
@@ -306,13 +308,14 @@ async def company_facts(conn, sym: str, consolidated: bool) -> tuple:
             facts = from_score(row) if row else None
         if facts is None:
             return None, None
-        facts = settled_shares.on_facts(facts, sym)
+        facts = share_classes.on_facts(settled_shares.on_facts(facts, sym), sym)
     else:
         sections = {}
         for r in rows:
             if r["statement"] == statement:
                 body = r["body"] if isinstance(r["body"], (bytes, bytearray)) else str(r["body"]).encode()
                 body, _ = settled_shares.guard_body(r["section"], bytes(body), "", sym)      # task #935: read past store.get_section, so its guard is laid here
+                body, _ = share_classes.guard_body(r["section"], bytes(body), "", sym)                    # and task #956's
                 sections[r["section"]] = redact_section(r["section"], json.loads(body), ANON.plan)
         facts = seo.company_facts(sections)
     try:

@@ -11,7 +11,7 @@ import math
 from datetime import date, datetime
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from .. import acc_checks, compare_fields, settled_shares
+from .. import acc_checks, compare_fields, settled_shares, share_classes
 from ..advanced.derive import latest as ax_latest
 from ..normalize.common import consecutive_quarters, months_apart
 from ..normalize.duplicates import guard_financials
@@ -162,6 +162,8 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     # 22 Dec 2026 (for #899): a lender's report stored before #1845 is worked out with its operating profit after interest (normalize/lender_basis.py)
     from ..normalize.lender_basis import restate_sections
     sections = restate_sections(sections)
+    symbol = ((sections.get("summary") or {}).get("profile") or {}).get("symbol")
+    sections = share_classes.restate_sections(sections, symbol)      # task #956
     summary = sections.get("summary") or {}
     # task #907: a period that copies an earlier one's figures is blank here too (a report stored before the check included), so no quarter figure,
     # YoY, QoQ or TTM is worked out from it; this runs every minute for every company (screener/jobs.refresh_metrics_for)
@@ -202,9 +204,11 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     capex0 = _n(abs(_last(capex_r))) if _last(capex_r) is not None else None
     market_cap = _n(quote.get("marketCapCr")) or _n(profile.get("marketCapCr")) or latest.get("market_cap")
     price = _n(quote.get("price"))
+    two_classes = share_classes.covers(symbol)
+    value = share_classes.whole_value(symbol, price, market_cap) if two_classes else market_cap      # task #956: what a multiple is worked out from
     held_back = profile.get("marketCapSource") == "checking"      # task #935: the share count is being checked, so nothing is built on it
     if held_back:
-        market_cap = None
+        market_cap = value = None
 
     out["market_cap"], out["price"] = market_cap, price
     out["revenue"], out["net_profit"], out["total_assets"] = rev0, np0, assets0
@@ -217,7 +221,7 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     out["book_value_ps"] = _div(eq0, shares)
     net_debt = _sub(debt0, cash0 or 0.0) if debt0 is not None else None   # borrowings less cash: the same definition the report's EV/EBITDA uses
     out["net_debt"] = net_debt
-    out["enterprise_value"] = _add(market_cap, net_debt) if market_cap is not None and net_debt is not None else None
+    out["enterprise_value"] = _add(market_cap, net_debt) if market_cap is not None and net_debt is not None and not two_classes else None
     out["borrowings"], out["cash"], out["equity"], out["fcf"], out["cfo"] = debt0, cash0, eq0, fcf0, cfo0
 
     # ---------------- returns
@@ -248,7 +252,7 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
         pe = out["pe"]; pb = out["pb"]
     out["ev_sales"] = _div(out["enterprise_value"], rr0)
     out["ev_cfo"] = _div(out["enterprise_value"], cfo0) if cfo0 and cfo0 > 0 else None
-    out["price_cfo"] = _div(market_cap, cfo0) if cfo0 and cfo0 > 0 else None
+    out["price_cfo"] = _div(value, cfo0) if cfo0 and cfo0 > 0 else None
     out["sales_ps"] = _div(rr0, shares)
     out["fcf_ps"] = _div(fcf0, shares)
     out["cash_ps"] = _div(cash0, shares)
@@ -258,7 +262,7 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     out["graham_value"] = graham
     out["graham_upside"] = _div(_sub(graham, price), price, 100) if graham and price else None
     out["earnings_yield"] = _div(1.0, pe, 100) if pe and pe > 0 else None
-    out["fcf_yield"] = _div(fcf0, market_cap, 100)
+    out["fcf_yield"] = _div(fcf0, value, 100)
     vh = (ratios.get("valuationHistory") or {}).get("rows") or {}
     # yearly readings of P/E, P/B and P/S (newest last): averages over the last 3, 5 and 7 years, and the 5-year median
     medians: Dict[str, Num] = {}
@@ -272,7 +276,8 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     out["pe_median_5y"] = medians.get("pe")
     out["pe_vs_median_5y"] = _pct_diff(pe, medians.get("pe"))
     out["pb_vs_median_5y"] = _pct_diff(pb, medians.get("pb"))
-    out["price_to_tangible"] = _div(market_cap, assets0)
+    fits = not two_classes or share_classes.equity_fits(symbol, (bs.get("periodEnds") or [None])[-1])
+    out["price_to_tangible"] = _div(value, assets0) if fits else None
 
     if no_sales_multiple(pl, qpl):   # task #940: no revenue from operations in the period P/S is measured on
         out["ps"] = None
