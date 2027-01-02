@@ -4,7 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 import { apiGet, type ApiError } from "./api";
 
 export type HouseBrief = { slug: string; name: string; count: number };
-export type FundHouse = HouseBrief & { groups: { label: string; funds: { code: number; name: string; category: string }[] }[]; disclaimer: string };
+export type FundHouse = HouseBrief & { groups: { label: string; funds: { code: number; name: string; category: string }[] }[];
+  /** Task #922: one plan, named, of each fund that has no Direct Growth plan; not in `count`. */
+  others?: { code: number; name: string; category: string }[]; disclaimer: string };
 
 const HOUR = 3_600_000;
 export const useFundHouses = () =>

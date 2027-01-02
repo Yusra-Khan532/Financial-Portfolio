@@ -22,8 +22,9 @@ export function FundHousePage() {
   const missing = q.isError && q.error.status === 404;
   useDocTitle(h ? `${h.name}: all funds` : missing ? "Fund house not found" : "Fund house",
     h ? `The ${h.count} Direct plan Growth funds of ${h.name} on FinLit, by type. Open any for its NAV, returns, risk and cost. Information only.` : undefined);
-  const groups = (h?.groups ?? []).map((g) => ({ ...g, all: g.funds.length, funds: words ? g.funds.filter((f) => `${f.name} ${f.category}`.toLowerCase().includes(words)) : g.funds })).filter((g) => g.funds.length);
-  const shown = groups.reduce((n, g) => n + g.funds.length, 0);
+  const others = h?.others?.length ? [{ label: "Funds without a Direct Growth plan", funds: h.others, extra: true }] : [];   // task #922: they had no link anywhere; not in the count
+  const groups = [...(h?.groups ?? []).map((g) => ({ ...g, extra: false })), ...others].map((g) => ({ ...g, all: g.funds.length, funds: words ? g.funds.filter((f) => `${f.name} ${f.category}`.toLowerCase().includes(words)) : g.funds })).filter((g) => g.funds.length);
+  const shown = groups.reduce((n, g) => n + (g.extra ? 0 : g.funds.length), 0);
   return (
     <>
       <PageHeader wrap plan="free" art="funds" back={<Link to="/funds">← Mutual funds</Link>} links={["/funds", "/funds/compare", "/etfs"]}
@@ -43,7 +44,7 @@ export function FundHousePage() {
               <h2>{g.label} <span className="faint">({g.all})</span></h2>
               <ul className="fh-funds">{g.funds.map((f) => <li key={f.code}><Link to={`/funds/${f.code}`}>{displayName(f.name)}</Link> <span className="faint">{f.category}</span></li>)}</ul>
             </section>))}
-          {words && !shown && <p className="faint">No fund of this house matches “{find.trim()}”.</p>}
+          {words && !groups.length && <p className="faint">No fund of this house matches “{find.trim()}”.</p>}
           <p className="faint">A to Z within each type, not a ranking.</p>
         </>}
       </div>

@@ -49,7 +49,7 @@ from .config import MF_EXCLUDED_AMCS, MF_FEATURED_AMCS
 from .store import dumps, etag_for
 from .background import etag_matches
 from .mfscreen import spec as screen_spec
-from . import mfaum   # task #497: the AUM watch
+from . import fundnames, mfaum   # task #497: the AUM watch
 
 log = logging.getLogger("finlit.mf")
 router = APIRouter(prefix="/api/mf")
@@ -2535,13 +2535,14 @@ async def detail_payload(app, row) -> dict:
     days, navs, complete, source, note = await load_series(app, row)
     m = metrics_for(days, navs, complete) if days and row["option_class"] == "Growth" and row["active"] else None
     async with app.state.store.pool.acquire() as conn:
-        kin = await conn.fetch("SELECT code, name, plan, option_class, option_label, nav, nav_date, active, isin FROM mf_schemes WHERE family = $1 AND code <> $2 ORDER BY plan, option_class, name LIMIT 40",
+        kin = await conn.fetch("SELECT code, name, plan, option_class, option_label, nav, nav_date, active, isin FROM mf_schemes WHERE family = $1 AND code <> $2 ORDER BY plan, option_class, name, code LIMIT 60",
                                row["family"], row["code"])
         facts = await _facts(conn)
         from .mf_lineage import notes as lineage_notes
         earlier = await lineage_notes(conn, row["code"])   # task #281: the history includes an earlier code's NAVs (a takeover gave the scheme a new code)
         gsib = (await growth_siblings(conn, [row["code"]])).get(row["code"]) if row["option_class"] != "Growth" else None
         etf = await conn.fetchval(f"SELECT ({ETF_OF_SCHEME}) FROM mf_schemes s WHERE s.code = $1", row["code"])  # nosec B608 - a fixed sub-query; the code is bound
+    called = {**dict(row), "twins": fundnames.twins(dict(row), [dict(k) for k in kin if k["active"]])}      # task #922: the page's name, as the server's page says it
     empty = {"value": None, "kind": "absolute", "from": None, "why": returns_note(row, source, bool(days))}
     ret = returns_json(m) if m else {k: {**empty, "kind": "cagr" if mo > 12 else "absolute"} for k, mo, _ in HORIZONS}
     if not m:
@@ -2560,10 +2561,11 @@ async def detail_payload(app, row) -> dict:
                         "points": len(days), "complete": complete, "note": note if source != "amfi" else (earlier["note"] if earlier and days else None),
                         "earlier": earlier if days else None},
             "family": [{"code": k["code"], "name": k["name"], "plan": k["plan"], "optionClass": k["option_class"], "option": k["option_label"], "nav": k["nav"],
-                        "navDate": iso(k["nav_date"]), "active": k["active"], "isin": k["isin"] or None} for k in kin],   # task #183: each option by its ISIN
+                        "navDate": iso(k["nav_date"]), "active": k["active"], "isin": k["isin"] or None, "words": fundnames.plan_words({**dict(k), "name": ""})} for k in kin],   # task #183: each option by its ISIN
             "growthReturns": gsib, "growthReturnsWhy": NO_GROWTH_SIBLING if row["option_class"] != "Growth" and gsib is None else None,   # task #281
             "sip": sip_block(row),   # task #484: the SIP return (XIRR) on the fund's own page, the same figures as the list and the screener
             "notAvailable": await scheme_not_available(app, row),
+            "heading": fundnames.heading(row["code"], called), "pageTitle": fundnames.title(row["code"], called),
             "etfSymbol": etf,   # task #542 (item 14): set for an ETF; the app opens /etfs/<symbol>, its one page
             **facts,
             "navLatest": facts["dataDate"],   # task #656: the NAV in use, so a live scheme still on an older NAV shows its date in amber
@@ -2866,8 +2868,8 @@ async def detail(request: Request, code: str) -> Response:
         hot = await store.redis.get(f"mf:hot:d:{code}")   # a hot scheme: finished page, no database work
     except Exception:
         hot = None
-    if hot is not None and b'"etfSymbol"' not in (hot if isinstance(hot, bytes) else str(hot).encode()):
-        hot = None   # task #542 (item 14): a page built before the ETF link was added is rebuilt below (the nightly hot set catches up)
+    if hot is not None and any(k not in (hot if isinstance(hot, bytes) else str(hot).encode()) for k in (b'"etfSymbol"', b'"pageTitle"')):
+        hot = None   # task #542 (item 14), task #922: a page built before the ETF link or the page's name was added is rebuilt below (the nightly hot set catches up)
     if hot is not None:
         return Response(content=hot, media_type="application/json", headers={"Cache-Control": CACHE_HEADER, "ETag": etag_for(hot), "X-MF-Path": "hot"})
 

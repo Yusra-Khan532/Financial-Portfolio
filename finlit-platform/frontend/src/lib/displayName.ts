@@ -8,7 +8,7 @@
 import { nameCase } from "../portfolio/shared/words";
 
 /** Words that are short forms: they stay in capitals whatever case the data used. Fund houses, banks and index words first, then listed companies. */
-export const ABBREV = new Set(("SBI ICICI HDFC UTI IDFC LIC DSP HSBC PGIM PPFAS JM WOC NJ BOI ETF ETFS PSU IT ITI ELSS IDCW FMCG ESG MNC US NRI CPSE PSE BFSI AMC " +
+export const ABBREV = new Set(("SBI ICICI HDFC UTI IDFC LIC DSP HSBC PGIM PPFAS JM WOC NJ BOI BNP ETF ETFS PSU IT ITI ELSS IDCW FMCG ESG MNC US NRI CPSE PSE BFSI AMC " +
   "ITC NHPC NTPC SRF LNG ONGC GAIL IRCTC NMDC BHEL PI KPR CMS ABB MRF UPL ACC BEL BPCL HPCL IOC IGL MGL NCC RBL HCL TCS AU " +
   "ESAB RHI CG KEI JSW JK SKF ZF TTK EID GE TD T&D IPCA SBFC CSB PB DLF PVR IRB MOIL NBCC SJVN RVNL IRFC HUDCO REC PFC BSE CDSL MCX CAMS HAL BDL GRSE DCB IIFL LG " +
   "MIM BLW KFIN NSE CESC GMR IEX LTIM TVS DOMS PNB IDBI UCO BOB AIA VIP KNR PNC EPL PTC GHCL TTML ZEE NLC MMTC KIMS SAIL INOX ICRA CRISIL NIIT MTAR " +
@@ -29,7 +29,7 @@ function wordCase(w: string): string {
 /** True when a name is written all in capitals (at least three capital letters in a row and no lower-case letter). */
 export const isShouting = (s: string): boolean => s === s.toUpperCase() && /\p{Lu}{3}/u.test(s);
 
-/** A fund or company name for display: "SBI HEALTHCARE OPPORTUNITIES FUND" → "SBI Healthcare Opportunities Fund", "ICICI PRUDENTIAL SILVER ETF" →
+/** A fund or company name for display (the server does the same: backend display_name.py, task #922): "SBI HEALTHCARE OPPORTUNITIES FUND" → "SBI Healthcare Opportunities Fund", "ICICI PRUDENTIAL SILVER ETF" →
  *  "ICICI Prudential Silver ETF", "NIPPON INDIA ETF NIFTY BEES" → "Nippon India ETF Nifty BeES", "Bank Of Baroda" → "Bank of Baroda". */
 export function displayName(raw: string | null | undefined): string {
   const n = String(raw ?? "").replace(/\s+/g, " ").trim();

@@ -18,6 +18,20 @@ async function load(bar: string, sent?: string) {
 beforeEach(() => vi.resetModules());
 afterEach(() => { cleanup(); document.head.innerHTML = ""; window.history.replaceState(null, "", "/"); });
 
+describe("a title the server writes with the page's data (a fund's page, task #922)", () => {
+  it("is the whole tab title after an in-app navigation; the visit figures keep the page's own name", async () => {
+    await load("/funds", "/funds");
+    const { useDocTitle, pageTitle } = await import("./title");
+    const Page = ({ whole }: { whole?: string }) => { useDocTitle("HSBC Midcap Fund", undefined, whole); return null; };
+    window.history.pushState(null, "", "/funds/151034");
+    const { rerender } = render(<Page />);
+    expect([document.title, pageTitle()]).toEqual(["HSBC Midcap Fund · FinLit", "HSBC Midcap Fund · FinLit"]);
+    rerender(<Page whole="HSBC Midcap Fund Regular Growth NAV and Returns | FinLit" />);
+    expect(document.title).toBe("HSBC Midcap Fund Regular Growth NAV and Returns | FinLit");
+    expect(pageTitle()).toBe("HSBC Midcap Fund · FinLit");
+  });
+});
+
 describe("the canonical address", () => {
   it.each([["/stocks/tcs", "/stocks/TCS"], ["/stocks/TCS/", "/stocks/TCS"], ["/stocks/TCS?tab=peers", "/stocks/TCS"], ["/companies/A", "/companies/a"], ["/", "/"],
     ["/stocks/M&M", "/stocks/M&M"], ["/stocks/M%26M", "/stocks/M&M"], ["/some-page", "/its-own-canonical"]])("%s keeps the server's %s on the first load", async (bar, sent) => {
