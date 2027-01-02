@@ -66,6 +66,6 @@ describe("29 Dec, N1: the score beside the chart has one decimal and the word of
     const { container } = render(<ScoreChip v={scoreView({ rated: true, final, label: "HEALTHY" } as never)} />);
     expect(container.textContent).toContain(n);
     expect(container.textContent).toContain(word);
-    expect(container.querySelector("[title]")?.getAttribute("title")).toBe(`FinLit Prism ${n} out of 100: ${word}. Higher is better.`);
+    expect(container.querySelector("[title]")?.getAttribute("title")).toBe(`Prism Fundamental ${n} out of 100: ${word}. Higher is better.`);
   });
 });
