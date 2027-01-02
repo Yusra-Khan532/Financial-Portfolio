@@ -16,33 +16,9 @@ from datetime import date, datetime, timezone
 from typing import Dict, List, Optional
 
 IGNORES: List[Dict[str, str]] = [
-    {
-        # Published 22 Dec 2026 00:26 UTC. Every Pillow release (1.0 to 13.0.0) is affected and no fixed release exists yet: the fix is merged
-        # upstream (python-pillow/Pillow PR #10641, commit f1d7ae17) but not released. REPLACE THIS ENTRY WITH THE PILLOW UPGRADE THE DAY 13.0.1
-        # (or any fixed release) SHIPS: pin it in backend/requirements.txt and delete this entry.
-        "id": "GHSA-rr9w-vmjp-9cg9",
-        "alias": "CVE-2026-137940",
-        "file": "finlit-platform/backend/requirements.txt",
-        "until": "2027-01-04",
-        "why": ("Pillow ImageMath integer divide/modulo (INT32_MIN by -1) can crash the process. Not reachable from FinLit: no FinLit code imports PIL "
-                "(guarded by tests/test_audit_ignores.py), Pillow comes only through reportlab and pdfplumber, and neither they nor any other "
-                "installed package outside PIL's own ImageMath.py uses ImageMath. No fixed Pillow release exists yet; checked again on 28 Dec 2026 "
-                "at 16:18 UTC: PyPI's newest is still 13.0.0 and the advisory lists no fixed release, so the date moved to 4 Jan 2027 (one week); "
-                "13.0.1 or any fixed release replaces this entry."),
-    },
-    {
-        # The same advisory reaches site-api through reportlab 4.5.1 (pillow>=9.0.0). Added the same day, with the same date and the same rule:
-        # replace it with the Pillow upgrade the day a fixed release ships.
-        "id": "GHSA-rr9w-vmjp-9cg9",
-        "alias": "CVE-2026-137940",
-        "file": "finlit-platform/site-api/backend/requirements.txt",
-        "until": "2027-01-04",
-        "why": ("Pillow ImageMath integer divide/modulo (INT32_MIN by -1) can crash the process. Not reachable from site-api: no site-api code "
-                "imports PIL (guarded by tests/test_audit_ignores.py), Pillow comes only through reportlab, and no installed package outside "
-                "PIL's own ImageMath.py uses ImageMath. No fixed Pillow release exists yet; checked again on 28 Dec 2026 at 16:18 UTC: PyPI's "
-                "newest is still 13.0.0 and the advisory lists no fixed release, so the date moved to 4 Jan 2027 (one week); 13.0.1 or any fixed "
-                "release replaces this entry."),
-    },
+    # Empty. The Pillow advisory GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940), ignored for the backend and site-api from 22 Dec 2026, ended on
+    # 2 Jan 2027 with its fix: both requirements files pin pillow==13.1.0, the first fixed release. An entry added here needs its file, its
+    # date and why, and the owner's decision.
 ]
 
 
