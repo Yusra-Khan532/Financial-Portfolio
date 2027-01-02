@@ -9,7 +9,20 @@ Kept by the coordinating session; it is rewritten at least once a day and after 
 state to #796. The newest version on `main` wins.
 
 
-## 30 Dec 2026, 05:25 IST: company answers are live behind their switch; investing questions come next (read first)
+## 2 Jan 2027, 21:05 IST: three days lost to the weekly limit; investing answers go on (read first)
+
+Newer than the sections below where they differ.
+- **Nothing of ours moved from 30 Dec 19:00 IST to 2 Jan 20:30 IST.** The weekly limit cut every chat off in mid-work. WRITER, AI-CONTENT and C2 were restarted at 21:00; the other chats stay paused until the owner says so.
+- **Company answers:** 70 of 70 built, live since 30 Dec 06:30 IST, switch `ask_explain_company` OFF. Waiting: the owner's screenshot of the switch card, then one step at a time, then the Multibagg comparison.
+- **Landed on 30 Dec (main 498e0f85d):** #2936, #2944, #2946, #2947, #2943 with what they carried.
+- **Next group, one release:** #2952 (AI-CONTENT, batches 31 to 33) -> #2953 (C2, batch 34, merges #2952's final head) -> #2951 (WRITER) -> batches 35 and 36. Against main 9539e9452 only `learn/data/concepts/B46.json` clashes: keep main's Prism sentence. Then the joined tree, a new meaning index, both hundreds through `/api/ask`, the unspent questions, the whole suite, and a new date for the owner.
+- **#2951 at 95b3a1b03 is NOT approved:** its floor of 0.78 lost five right answers. Ruling: floor 0.80; above 0.86 only a product, a differing sector or the plain kind refuses a row; the looser 0.80 to 0.86 rule is a second commit, kept only at 3 right or more for each wrong. Measure every matching rule both ways: held-out wordings AND the whole chain.
+- **The outage of 30 Dec is explained (#796, notes 7993 and 7996):** under 400 MB free, so the release restarted the only website container in place. The owner lifted the merge hold on 1 Jan. Every separate release can cost about two minutes, so merge a group in one go, outside market hours, and write on #796 first. The website's container also hit its memory limit on 1 Jan at 09:58 IST.
+- **2 Jan, 20:46 to 20:59 IST:** slow answers (up to 25 s without one); 280 MB free, the container at 551 of 600 MB swap, waiting for the disk.
+- **Pillow:** 13.1.0 (2 Jan) fixes GHSA-rr9w-vmjp-9cg9, tested with the published crash test. C2 pins it and removes the exception that ends on 4 Jan.
+- **Server tests on main run in 12 groups** since #3003 (`scripts/ci_shards.py`).
+
+## 30 Dec 2026, 05:25 IST: company answers are live behind their switch; investing questions come next
 
 Newer than the sections below where they differ.
 - **Live: c7eb851c8** since 04:48 IST (#2914, #2927, #2921, #2925). `ask_explain_company` is OFF until the owner turns it on, on the coordinator's one-at-a-time steps. `ask_explain` stays OFF.
