@@ -532,7 +532,8 @@ TASKS: Dict[str, OffloadTask] = {t.name: t for t in (
                      "(beta and correlation over 60 and 250 sessions)",
                 runner="github", workflow="offload-world-betas.yml",
                 export=export_betas, validate=validate_betas, write=write_betas, summary=summary_betas, compute=betas.compute,
-                fallback_text="the betas of the 100 largest companies by market value"),
+                # 2 Jan 2027: built ahead, like analog-stats: 13 to 67 s in the web route on six runs, each statement against the website's 10 s limit
+                fallback_text="the betas of the 100 largest companies by market value", precompute=True),
     # Part 14a (docs/WORLD.md D65-D68): dispatched by its own job, impact-stats, on weekday nights only (the sector job has the mornings and the
     # weekend nights, docs/JOBS.md 4b); its freshness counts weekday hours, its promise is one snapshot after each trading day.
     OffloadTask(name=factors.TASK, title="Factor statistics of sectors and companies",
@@ -542,7 +543,8 @@ TASKS: Dict[str, OffloadTask] = {t.name: t for t in (
                 export=export_factor_betas, validate=validate_factor_betas, write=write_factor_betas, summary=summary_factor_betas,
                 compute=factors.compute, deadline_min=150, fresh_h=30.0, stale_h=54.0, fallback_limit=100,
                 fallback_text="the statistics of the 35 sectors and the 100 largest companies", part=14, job="impact-stats",
-                sla_kind="session", sla_h=16.0, weekday_age=True,
+                # 2 Jan 2027: built ahead: 16 to 27 s in the web route, and on 1 Jan at 18:53 UTC all four tries ended on the 503 of its time limit
+                sla_kind="session", sla_h=16.0, weekday_age=True, precompute=True,
                 when="Sent on weekday nights (Monday to Friday, from 23:00 IST; the sector job has the mornings and the weekend nights) by the "
                      "impact-stats job"),
 )}

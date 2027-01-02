@@ -349,8 +349,11 @@ async def test_opening_a_stale_report_starts_one_background_refresh_per_company_
     assert await pt.refresh_on_open(app, "TQY", {"stale": False}) is False           # current: nothing to do
     await pt.asyncio.sleep(0.05)
     assert calls == ["TQX"]
+    await pt.mark_no_newer(store.redis, "TQZ", await pt.current_target(store.redis), pt.datetime.now(pt.IST))
+    assert await pt.refresh_on_open(app, "TQZ", stale) is False                      # Dhan holds nothing newer for it for this session
     await store.redis.set(pt.NONEW_PREFIX + "TQZ", "2026-10-16", ex=60)
-    assert await pt.refresh_on_open(app, "TQZ", stale) is False                      # Dhan holds nothing newer for it
+    assert await pt.refresh_on_open(app, "TQZ", stale) is True                       # that answer was about an earlier session: asked again
+    await pt.asyncio.sleep(0.05)
     await store.redis.set("prism:candles:down", "1", ex=60)
     assert await pt.refresh_on_open(app, "TQW2", stale) is False                     # Dhan was found down a moment ago
     await store.redis.delete("prism:candles:down")
