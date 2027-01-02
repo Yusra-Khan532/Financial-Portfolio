@@ -139,6 +139,7 @@ export function mountSipPulse(host, data, opts = {}) {
   // ------------------------------------------------------------------------------------------ state
   // task #660 (F3): on a phone sections 2 to 5 are one line each with their main figure; the ones opened stay open. A link to a section opens it.
   const isPhone = () => !!win.matchMedia && win.matchMedia("(max-width: 720px)").matches;
+  const tourOpened = new Set();   // sections only the tour opened
   const opened = new Set(win.location && win.location.hash ? [win.location.hash.slice(1)] : []);
   const S = { tm: "r1", pick: best ? best.s : SECT[0] ? SECT[0].s : "", sort: "aum", dir: -1 };
   let popPinned = null, tourOn = false, tourI = 0, tourSteps = [], io = null, lastW = 0, tourMoving = false, tourEl = null, tourRaf = 0, stopWait = null;
@@ -694,7 +695,7 @@ export function mountSipPulse(host, data, opts = {}) {
       head.classList.add("spl-foh"); body.hidden = !open; head.after(body);
     });
   }
-  const openPart = (id) => { if (isPhone() && !opened.has(id)) { opened.add(id); render(false); } };
+  const openPart = (id) => { tourOpened.delete(id); if (isPhone() && !opened.has(id)) { opened.add(id); render(false); } };
   function render(anim = true) {
     readColours();
     const sy = win.scrollY;
@@ -770,7 +771,19 @@ export function mountSipPulse(host, data, opts = {}) {
     if (!win.requestAnimationFrame) { tourCheck(); return; }
     tourRaf = win.requestAnimationFrame(() => { tourRaf = 0; tourCheck(); });
   }
-  function startTour() { if (isPhone() && NAV.some(([k]) => k !== "spl-ov" && !opened.has(k))) { NAV.forEach(([k]) => opened.add(k)); render(false); } tourSteps = TOUR.filter((s) => $(s.sel)); if (!tourSteps.length) return; tourOn = true; tourI = 0; hidePop(); tourStep(); }
+  // On a phone the tour opens the folded sections it walks through, and folds them again when it ends (task #660 F3: on a first visit "Skip tour" left
+  // all of them open, 17 screens instead of 7). A section on the screen at that moment stays open, and so does one the reader opened.
+  const shut = () => NAV.map(([k]) => k).filter((k) => k !== "spl-ov" && !opened.has(k));
+  function foldAgain(el, sel) {
+    if (!tourOpened.size) return;
+    const top = el ? el.getBoundingClientRect().top : 0;
+    const seen = (b) => { const r = b.getBoundingClientRect(); return r.bottom > 0 && r.top < win.innerHeight && r.bottom > r.top; };
+    tourOpened.forEach((k) => { const body = doc.getElementById(k + "-body"); if (!body || !(body.contains(el) || seen(body))) opened.delete(k); });
+    tourOpened.clear(); render(false);
+    const now = el && $(sel), by = now ? now.getBoundingClientRect().top - top : 0;
+    if (Math.abs(by) > 1) win.scrollTo(0, win.scrollY + by);   // what stood on the screen stays where it was
+  }
+  function startTour() { if (isPhone() && shut().length) { shut().forEach((k) => { opened.add(k); tourOpened.add(k); }); render(false); } tourSteps = TOUR.filter((s) => $(s.sel)); if (!tourSteps.length) return; tourOn = true; tourI = 0; hidePop(); tourStep(); }
   function tourStep() {
     $$(".spl-tour-hl").forEach((x) => x.classList.remove("spl-tour-hl")); const st = tourSteps[tourI]; const el = $(st.sel); el.classList.add("spl-tour-hl"); tourEl = el;
     if (stopWait) stopWait();
@@ -787,10 +800,12 @@ export function mountSipPulse(host, data, opts = {}) {
     stopWait = afterScroll(win, show);
   }
   function endTour() {
+    const at = tourEl, sel = tourSteps[tourI] && tourSteps[tourI].sel;
     tourOn = false; tourMoving = false; tourEl = null; if (stopWait) { stopWait(); stopWait = null; }
     if (tourRaf && win.cancelAnimationFrame) win.cancelAnimationFrame(tourRaf); tourRaf = 0;
     $$(".spl-tour-hl").forEach((x) => x.classList.remove("spl-tour-hl")); spot.hide();
     pop.classList.remove("spl-tour", "spl-popin"); pop.style.visibility = ""; pop.removeAttribute("aria-label"); hidePop();
+    foldAgain(at, sel);
   }
 
   // ------------------------------------------------------------------------------------------ theme and width
@@ -809,7 +824,7 @@ export function mountSipPulse(host, data, opts = {}) {
   return {
     startTour,
     destroy() {
-      endTour(); spot.remove(); cleanups.forEach((f) => f()); timers.forEach((t) => win.clearTimeout(t)); win.clearTimeout(rz); win.clearTimeout(hovT);
+      tourOpened.clear(); endTour(); spot.remove(); cleanups.forEach((f) => f()); timers.forEach((t) => win.clearTimeout(t)); win.clearTimeout(rz); win.clearTimeout(hovT);
       if (io) io.disconnect(); if (mo2) mo2.disconnect(); if (ro) ro.disconnect();
       host.replaceChildren(); host.classList.remove("spl");
     },

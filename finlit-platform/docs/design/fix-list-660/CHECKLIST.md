@@ -86,7 +86,7 @@ The team's width check is `npm run layout-guard` (`ui-check` reads colours and s
 | Point | Cause | Change | Proof |
 |---|---|---|---|
 | O6 | The home page promised WhatsApp and email alerts; emails are off and no test WhatsApp has been recorded as received | Both promises are gone; the "Every pillar" line changes on the day #930 goes live | list660p.test |
-| F4 | Buttons and links of 14 to 30 px | 40 px for a finger; an i keeps its small ring with its 44 px area | Browser: measured on nine pages |
+| F4 | Buttons and links of 14 to 30 px | 40 px for a finger; an i keeps its small ring with its 44 px area. 2 Jan 2027: the live check measured eighteen pages and found about 150 controls still under 40 px (Discover's tabs, Block deals' companies, the ETF page's lists, SIP calculator); they have it too | Browser: eighteen pages, by touching each control; list660p.test |
 | F6 | 10 to 11.5 px text | 12 px at least on Block deals (23% was smaller) and Discover (3%); News is with #752 | Browser: 0% |
 | F7, G2 | Boxes under 16 px on phones and iPads | 16 px on every touch screen up to 1024 px | Browser at 820 px, twelve pages |
 | F9 | The + button came back while the page still moved, so it crossed what stood below it | It hides while the page moves; its whole circle is measured | Browser, scrolling up: Companies 3 and Compare 5 crossings before, none after |
@@ -114,7 +114,9 @@ The team's width check is `npm run layout-guard` (`ui-check` reads colours and s
 | M9 | On a phone each section grew as it loaded (Market today 619 to 1,228 px) | Each starts with its last height, or a measured one on the first visit | heldHeight.test; browser as a Gold member: 4 px at most |
 | S2 | The first request of the day worked out the whole answer (BANKBEES 5.7 s) | The last answer is served at once and refreshed behind it. The Global Desk's two are closed to members, so they stay for its own task | test_last_answer_660 |
 
-Still open: M14 (two rules for "Ltd" disagree: the owner decides), S3 (see below); X4, P11 (preview made, waits for the owner); F1, F2, F3, P16, G4 (preview first).
+Approved on 29 Dec 2026, built in pull request 2969, seen on the live site on 2 Jan 2027: X4, P11, F1, G4, M14 (names without Ltd or Limited) and F3. In F3 the live check found one fault: SIP Pulse's first-visit tour opened every section on a phone and left them open (17 screens instead of 7); the tour now folds them again when it ends (fold660.test, browser).
+
+Still open: S3 (see below); F2 waits for the parts of #929; P16 is with #751.
 
 # The lists of 27 December 2026 (notes 7309 and 7518)
 

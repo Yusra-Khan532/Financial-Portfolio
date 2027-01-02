@@ -212,6 +212,9 @@ describe("task #660, Group 5: other screens", () => {
     expect(src("styles/block-bulk-deals751.css")).toContain("--ui-fs-10: 12px; --ui-fs-10-5: 12px; --ui-fs-11: 12px; --ui-fs-11-5: 12px;");
     expect(src("styles/discover715.css")).toContain("--ui-fs-11: 12px;");
     expect(src("styles/mobile-app.css")).toMatch(/\.mc-seg button, \.r7-links a,[^{]*\{ display: inline-flex; align-items: center; min-height: 40px; \}/);
+    const more = src("styles/mobile-app.css").split("the live check of 2 January 2027")[1];
+    for (const c of [".d7-tabs .d7-tab", ".sip-tabs button", ".etf-ranges-btns .chip-b", ".fn-sm", ".mfi-toggle"]) expect(more, c).toMatch(new RegExp(c.replace(/\./g, "\\.") + "[^{]*\\{ min-height: 40px; \\}"));
+    expect(more).toMatch(/\.r7-unlock, \.spl-px\)::after \{ content: ""; position: absolute; inset: -12px -4px; \}/);
   });
   it("O6: the home page promises no WhatsApp and no email", () => {
     const h = src("landing/r926/page.html"); expect(h).not.toMatch(/WhatsApp/); expect(h).not.toMatch(/>[^<]*\b[Ee]mail\b[^<]*</);

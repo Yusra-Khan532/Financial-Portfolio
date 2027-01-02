@@ -518,3 +518,8 @@
   .ipd .ipd-head--figs > :is(.ipd-crumbs, .ipd-h1) { grid-column: 1; }
   .ipd .ipd-head--figs > :is(.ipd-flt, .ipd-meta) { grid-column: 1 / -1; justify-self: stretch; }
 }
+/* task #660 (F4, 2 Jan 2027): a link inside a line keeps its look; the area a finger can use is 40 px */
+@media (max-width: 1024px) and (pointer: coarse) {
+  .ipd .ipd-lnk { position: relative; }
+  .ipd .ipd-lnk::after { content: ""; position: absolute; inset: -12px -4px; }
+}
