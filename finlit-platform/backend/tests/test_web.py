@@ -86,8 +86,24 @@ async def test_build_files_go_out_as_their_brotli_copy_when_the_browser_takes_br
     assert robots.text == "User-agent: *" and "content-encoding" not in robots.headers
 
 
-def test_the_server_build_writes_the_brotli_copies():
+def test_a_release_stores_only_what_changed():
+    """2 Jan 2027 (the disk alert): a `chown -R finlit /app` stored everything under /app twice, and the models, copied after the code, were stored
+    again by every release: about 437 MB a release, packed, where about 101 MB was new."""
+    import re
     from pathlib import Path
     docker = (Path(__file__).resolve().parents[2] / "Dockerfile").read_text()
+    last = docker[docker.rindex("\nFROM "):]
+    steps = [x for x in last.splitlines() if not x.startswith("#")]
+    assert not any("chown -R" in x and "/app" in x for x in steps)
+    after = steps[next(i for i, x in enumerate(steps) if "useradd" in x) + 1:]
+    copies = [x for x in after if x.startswith("COPY")]
+    assert copies and all(x.startswith("COPY --chown=finlit:root ") for x in copies)
+    at = {m: i for i, x in enumerate(copies) for m in re.findall(r"(\./models/\w+|\./finlit|\./web)$", x)}
+    assert max(i for m, i in at.items() if "models" in m) < min(at["./finlit"], at["./web"]) and sum("models" in m for m in at) == 4
+
+
+def test_the_server_build_writes_the_brotli_copies():
+    from pathlib import Path
+    docker = (Path(__file__).resolve().parents[2] / "Dockerfile").read_text().replace("--chown=finlit:root ", "")     # each COPY sets its owner (2 Jan 2027)
     assert "node scripts/precompress.mjs dist/assets" in docker
     assert docker.index("vite build") < docker.index("precompress.mjs") < docker.index("COPY --from=web /web/dist ./web")

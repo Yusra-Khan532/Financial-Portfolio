@@ -311,7 +311,7 @@ def test_the_page_wording_describes_and_never_advises():
 
 def test_the_image_builds_the_model_and_ships_without_it_when_the_export_fails():
     from pathlib import Path
-    text = (Path(__file__).resolve().parents[2] / "Dockerfile").read_text()
+    text = (Path(__file__).resolve().parents[2] / "Dockerfile").read_text().replace("--chown=finlit:root ", "")     # each COPY sets its owner (2 Jan 2027)
     assert "python /tmp/export_embed_model.py /models/embed || (echo" in text and "COPY --from=sentiment /models/embed ./models/embed" in text
     assert '"/app/models/embed"' in Path(embed.__file__).read_text()                                  # where the image puts it (WORKDIR /app)
 

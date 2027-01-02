@@ -116,8 +116,8 @@ class SystemResources:
 
 @dataclass
 class DiskBell:
-    """When the bell says the disk is almost full (2 Jan 2027). One reading used to be enough, so a release, which holds a third image for a few minutes
-    before the cleaning removes the oldest, rang it and was "resolved" minutes later; the mail (hostalerts.py) already waited. Now: at the alert level for
+    """When the bell says the disk is almost full (2 Jan 2027). One reading used to be enough, so a release, whose backup and third
+    image fill the disk until the cleaning, rang it and was "resolved" minutes later; the mail (hostalerts.py) already waited. Now: at the alert level for
     AFTER_S without a break, or at once where jobs stop writing. Over when it is CLEAR_BELOW under the level, so it does not ring for every wobble."""
     since: Optional[datetime] = None
     open: Optional[bool] = None          # None: a new supervisor, which reads the open alerts once

@@ -56,20 +56,24 @@ COPY backend/requirements.txt .
 RUN pip install -r requirements.txt
 COPY site-api/backend/requirements.txt /tmp/site-requirements.txt
 RUN python -m venv /opt/site-venv && /opt/site-venv/bin/pip install -r /tmp/site-requirements.txt
-COPY backend/finlit ./finlit
+# 2 Jan 2027: the disk of the server. Every release stored about 437 MB (packed) that it did not need to: a `chown -R finlit /app` at the end wrote a
+# second copy of everything under /app (218 MB), and the models below (118 MB) came after the code, so each release stored them again although they
+# had not changed. Now every COPY sets its owner itself, and what changes least comes first. Keep both: no recursive chown of /app, models before code.
+RUN useradd --create-home finlit && mkdir -p models tests site-api && chown finlit /app requirements.txt models tests site-api
+COPY --chown=finlit:root --from=sentiment /models/sentiment ./models/sentiment
+COPY --chown=finlit:root --from=sentiment /models/embed ./models/embed
+COPY --chown=finlit:root --from=sentiment /models/rerank ./models/rerank
+COPY --chown=finlit:root --from=sentiment /models/meaning ./models/meaning
+COPY --chown=finlit:root backend/tests/fixtures ./tests/fixtures
+COPY --chown=finlit:root backend/finlit_technicals ./finlit_technicals
+COPY --chown=finlit:root backend/scripts ./scripts
+COPY --chown=finlit:root site-api/backend ./site-api/backend
+COPY --chown=finlit:root backend/finlit ./finlit
 # task #791: the checked per-industry files of unlisted companies (A12a writes them, the `unlisted` job loads them; finlit/unlisted/files.py)
-COPY docs/learn-deep/unlisted ./finlit/unlisted/files
-COPY backend/finlit_technicals ./finlit_technicals
-COPY backend/scripts ./scripts
-COPY backend/tests/fixtures ./tests/fixtures
-COPY site-api/backend ./site-api/backend
-COPY --from=web /web/dist ./web
-COPY --from=sentiment /models/sentiment ./models/sentiment
-COPY --from=sentiment /models/embed ./models/embed
-COPY --from=sentiment /models/meaning ./models/meaning
-COPY --from=sentiment /models/rerank ./models/rerank
-COPY deploy/start.sh deploy/scheduler.sh deploy/jobs.sh ./
-RUN chmod +x start.sh scheduler.sh jobs.sh && useradd --create-home finlit && chown -R finlit /app
+COPY --chown=finlit:root docs/learn-deep/unlisted ./finlit/unlisted/files
+COPY --chown=finlit:root --from=web /web/dist ./web
+COPY --chown=finlit:root deploy/start.sh deploy/scheduler.sh deploy/jobs.sh ./
+RUN chmod +x start.sh scheduler.sh jobs.sh
 # task #326: the scores export folder; a new named volume mounted here takes this owner, so the job (user finlit) can write it
 RUN mkdir -p /data/exports/scores && chown -R finlit /data/exports
 # task #682: the website's old build files; a new named volume mounted here takes this owner (finlit/asset_archive.py)
